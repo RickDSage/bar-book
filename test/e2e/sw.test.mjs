@@ -19,6 +19,6 @@ test("the rules .txt opens as text once the app is installed, and the app still 
   assert.match(await p.textContent("body"), /^rules_version = '2';/);
   await c.setOffline(true);
   await p.goto(site.url + "?x=1");
-  assert.equal(await p.title(), "Black Tap Bar Book");
+  assert.equal(await p.title(), "Bar Book");
   await c.close();
 });

@@ -1,5 +1,5 @@
 // The Wednesday dry run, simulated: a whole night on the real devices' screen sizes, with real taps.
-// Emily on an old iPhone (XS Max size), Hassan (a manager) on an Android, Pema on a small Android for the floor, the
+// Erin on an old iPhone (XS Max size), Harry (a manager) on an Android, Priya on a small Android for the floor, the
 // bar iPad as the station, and Maintenance on a laptop. They join by name and code, 86 and bring back, lose signal,
 // count stock, close with a take-over, photos from the iPad, send with photos and just save, export and import, check
 // Ready for Friday, and the morning shift opens to last night's handover. Every step checks every screen still fits,
@@ -30,7 +30,7 @@ const found = [];
 async function device(kind, { fresh = false } = {}) {
   const c = await DEV[kind].b().newContext({ ...DEV[kind].o, timezoneId: "Europe/London", locale: "en-GB" });
   if (kind === "ipad") await c.addInitScript(() => Object.defineProperty(navigator, "maxTouchPoints", { get: () => 5 }));
-  if (!fresh) await c.addInitScript(() => { try { if (localStorage.getItem("btbar.introSeen") == null) (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify(Object.fromEntries(["", ":Kadir", ":Emily", ":Hassan", ":Pema", ":Angel"].flatMap((n) => [["bar" + n, 99], ["floor" + n, 99]]))))); } catch {} });
+  if (!fresh) await c.addInitScript(() => { try { if (localStorage.getItem("btbar.introSeen") == null) (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify(Object.fromEntries(["", ":Kai", ":Erin", ":Harry", ":Priya", ":Aria"].flatMap((n) => [["bar" + n, 99], ["floor" + n, 99]]))))); } catch {} });
   // Stand in for the share sheet: what was shared is kept to look at.
   await c.addInitScript(() => { navigator.canShare = () => true; navigator.share = (d) => { (window.shared ||= []).push({ text: d.text, files: (d.files || []).map((f) => f.name) }); return Promise.resolve(); }; });
   const p = await c.newPage();
@@ -107,18 +107,18 @@ async function joinByTaps(p, name, { pin, start = "#w-ok" } = {}) {
 after(() => { console.log(`\n${found.length} things found:\n` + [...new Set(found)].join("\n")); if (HARVEST) fs.writeFileSync(HARVEST, JSON.stringify([...HARVESTED], null, 1)); });
 test("the dry run: a whole night and the morning after, on every kind of screen", { timeout: 900000 }, async () => {
   await resetEmulators();
-  // Maintenance on the laptop: logs in, sets Hassan's own code.
+  // Maintenance on the laptop: logs in, sets Harry's own code.
   const D = await device("laptop");
   await D.click("#w-ok"); await wait(D, () => LIVE.ready);
   await D.evaluate((pw) => LIVE.api.login("olly", pw), OWNER_PW); await wait(D, () => LIVE.owner);
-  await D.evaluate((pin) => LIVE.api.setSenior("Hassan", String(pin)), SENIOR_PIN);
+  await D.evaluate((pin) => LIVE.api.setSenior("Harry", String(pin)), SENIOR_PIN);
   await look(D, "laptop logged in");
 
   const E = await device("iphone"), H = await device("android"), P = await device("small"), I = await device("ipad");
-  await joinByTaps(E, "Emily");
-  await joinByTaps(H, "Hassan", { pin: SENIOR_PIN });
-  await joinByTaps(P, "Pema", { start: "#w-floor" });
-  await joinByTaps(I, "Kadir", { start: "#w-ipad" });
+  await joinByTaps(E, "Erin");
+  await joinByTaps(H, "Harry", { pin: SENIOR_PIN });
+  await joinByTaps(P, "Priya", { start: "#w-floor" });
+  await joinByTaps(I, "Kai", { start: "#w-ipad" });
   for (const p of [E, H, P, I, D]) await wait(p, () => LIVE.staff.length >= 5);
   for (const [p, w] of [[E, "after join"], [H, "after join"], [P, "after join (floor)"], [I, "station after join"]]) await look(p, w);
 
@@ -175,13 +175,13 @@ test("the dry run: a whole night and the morning after, on every kind of screen"
   await E.evaluate(() => closeSheet()); await E.waitForTimeout(300);
   await wait(H, () => LIVE.reports.some((r) => r.side === "bar" || /bar/i.test(r.title || "")), null, 30000);
 
-  // Pema just saves the floor handover.
+  // Priya just saves the floor handover.
   await P.evaluate(() => { setMode("floor"); show("tally"); }); await tap(P, ".ptabs [data-pane=send]"); await look(P, "floor handover pane");
   P.answer = "No camera here"; await P.click("#t-save"); await P.waitForSelector("#ho-sent", { timeout: 15000 }); await look(P, "floor just saved");
-  // Pema can't delete Emily's handover; Hassan can.
+  // Priya can't delete Erin's handover; Harry can.
   const bar = await H.evaluate(() => LIVE.reports.find((r) => r.side === "bar")?.id);
-  await P.evaluate((id) => openLink(`#at=rep:${id}`), bar); await P.waitForSelector("#rep", { timeout: 15000 }); await look(P, "Emily's handover on Pema's phone");
-  assert.equal(await P.$$eval("#rep [data-rep-del]", (x) => x.length), 0, "not Pema's to delete");
+  await P.evaluate((id) => openLink(`#at=rep:${id}`), bar); await P.waitForSelector("#rep", { timeout: 15000 }); await look(P, "Erin's handover on Priya's phone");
+  assert.equal(await P.$$eval("#rep [data-rep-del]", (x) => x.length), 0, "not Priya's to delete");
   await P.evaluate(() => closeSheet());
   await H.evaluate((id) => openLink(`#at=rep:${id}`), bar); await H.waitForSelector("#rep", { timeout: 15000 }); await look(H, "handover on the manager's phone");
   assert.equal(await H.$$eval("#rep [data-rep-del]", (x) => x.length), 1, "a manager can delete it");
@@ -243,24 +243,24 @@ test("the dry run: a whole night and the morning after, on every kind of screen"
   await look(E, "after Clear everything (staff)");
   const afterE = await E.evaluate(() => ({ open: rsOpen().map((r) => r.item), out: [...outNow()], ticked: Object.values(MODE_LISTS).flat().flatMap(touched).length, draft: rsF.detail, undo: !!document.querySelector("#undo-clear") }));
   if (JSON.stringify(afterE) !== JSON.stringify({ open: ["Tonic"], out: [], ticked: 0, draft: "", undo: true })) found.push(`iphone · Clear everything left: ${JSON.stringify(afterE)}`);
-  // Hassan clears once his phone has heard about Emily's clear, as he would see it: a clear made from an older view is refused.
+  // Harry clears once his phone has heard about Erin's clear, as he would see it: a clear made from an older view is refused.
   await wait(H, () => !outNow().size && rsOpen().length === 1);
   H.answer = ""; await H.evaluate(() => { show("tally"); }); await tap(H, "#clear-all"); await H.waitForTimeout(3000);
   await look(H, "after Clear everything (manager)");
   const hl = await H.evaluate(() => ({ open: rsOpen().map((r) => [r.item, r.status, r.askedUid === LIVE.uid]), admin: LIVE.admin, toast: $("#toast").textContent, undo: !!document.querySelector("#undo-clear") })); if (hl.open.length) found.push(`android · a manager's Clear everything left: ${JSON.stringify(hl)}`);
 
-  // The morning: Angel opens Bar Book at 10am; the bar's morning shows last night's handover with its photos.
+  // The morning: Aria opens Bar Book at 10am; the bar's morning shows last night's handover with its photos.
   const A = await device("iphone");
   await A.clock.setFixedTime(new Date(Date.now() + 9 * 36e5));
   await A.reload();
-  await joinByTaps(A, "Angel");
+  await joinByTaps(A, "Aria");
   await A.evaluate(() => { setMode("bar"); show("tally"); }); await tap(A, ".ptabs [data-pane=morning]"); await A.waitForTimeout(1500);
   await look(A, "morning after");
   const mt = await A.evaluate(() => document.querySelector("#tally")?.innerText || "");
   if (!/Last night's handover/.test(mt)) found.push(`iphone · morning: no "Last night's handover": ${mt.slice(0, 300)}`);
   const ph = A.locator("[data-rp-photos]"); if (await ph.count()) { await ph.click(); await A.waitForTimeout(1500); await look(A, "morning photos"); } else found.push("iphone · morning: no Show photos button");
 
-  // Every Manager card on Hassan's phone and the laptop, including export, import and Ready for Friday.
+  // Every Manager card on Harry's phone and the laptop, including export, import and Ready for Friday.
   for (const p of [H, D]) {
     const cards = await p.evaluate(() => mgCards().map((c) => c[0]));
     for (const k of cards) { await p.evaluate((k) => openAt(k), k); await p.waitForTimeout(500); await p.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true))); await look(p, `manager card ${k}`); }

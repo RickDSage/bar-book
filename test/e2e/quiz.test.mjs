@@ -19,7 +19,7 @@ const waitToast = (p, re) => p.waitForFunction((s) => new RegExp(s).test(documen
 // A phone logged out, with live.js stopped, on a Friday evening.
 async function open() {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, timezoneId: "Europe/London" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = [];
@@ -48,7 +48,7 @@ test("tonight's quiz is the same ten questions on every phone, shows the right a
     assert.equal(await text(p, "#plead"), "Ten questions from our own specs.");
     assert.deepEqual(await p.evaluate(() => [$("#pcard").hidden, $("#ppool").hidden, $("#pquiz").hidden]), [true, true, false]);
     assert.equal(await text(p, "#pquiz"), "TONIGHT'S QUIZ The same 10 questions for everyone tonight. Start tonight's quiz "
-      + "PRACTICE QUIZ Ten questions from one part of the menu. Signatures Classics Shots & bombs Everything Start a practice quiz");
+      + "PRACTICE QUIZ Ten questions from one part of the menu. Creations Classics Shots & bombs Everything Start a practice quiz");
     await p.click('#pquiz [data-qz="night"]');
   }
   const qs = await questions(A);
@@ -117,9 +117,9 @@ test("tonight's quiz is the same ten questions on every phone, shows the right a
   await B.click('#pquiz [data-qz="practice"]');
   assert.equal(await B.evaluate(() => qz.qs.length === 10 && qz.qs.every((q) => POOLS["Shots & bombs"](D.find((d) => d.id === q.id)))), true);
   await B.click('#pquiz [data-qz="home"]');
-  await B.click('#pquiz [data-pool="Signatures"]');
+  await B.click('#pquiz [data-pool="Creations"]');
   await B.click('#pquiz [data-qz="practice"]');
-  assert.deepEqual(await B.evaluate(() => [qz.qs.length, new Set(qz.qs.map((q) => `${q.id} ${q.kind}`)).size, qz.qs.every((q) => POOLS.Signatures(D.find((d) => d.id === q.id)))]), [10, 10, true]);
+  assert.deepEqual(await B.evaluate(() => [qz.qs.length, new Set(qz.qs.map((q) => `${q.id} ${q.kind}`)).size, qz.qs.every((q) => POOLS.Creations(D.find((d) => d.id === q.id)))]), [10, 10, true]);
   for (const p of [A, B]) assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390, "nothing wider than the screen");
   assert.deepEqual([A.errs, B.errs], [[], []]);
 });

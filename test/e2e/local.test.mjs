@@ -10,7 +10,7 @@ after(async () => { await browser.close(); site.close(); });
 
 async function open({ start = "#w-ok", at, width = 390, recent } = {}) {
   const c = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 2, isMobile: true, timezoneId: "Europe/London", colorScheme: "dark" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = [];
@@ -150,7 +150,7 @@ test("allergen tiles include sulphites, and oat milk shows under gluten", async 
   assert.match(sul, /Negroni/); assert.match(sul, /Aperol Spritz/);
   await p.click("[data-al=Gluten]");
   const glu = await p.$eval("#allist", (e) => e.innerText);
-  assert.match(glu, /The Paddington/); assert.match(glu, /The Boilermaker/);
+  assert.match(glu, /Lunchbox/); assert.match(glu, /The Boilermaker/);
   assert.deepEqual(p.errs, []);
 });
 

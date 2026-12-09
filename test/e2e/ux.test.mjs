@@ -11,7 +11,7 @@ after(async () => { await browser.close(); site.close(); });
 
 test("the drinks search finds pages, and the section counts follow it", async () => {
   await resetEmulators();
-  const { S } = await team(browser, site, [["S", "Kadir"]]);
+  const { S } = await team(browser, site, [["S", "Kai"]]);
   await S.click('nav.tabs [data-tab="drinks"]'); await S.click('#subnav [data-tab="drinks"]');
   await S.fill("#q", "handover");
   await S.waitForSelector('#quick [data-goto="send"]');
@@ -37,7 +37,7 @@ test("the drinks search finds pages, and the section counts follow it", async ()
 
 test("Send on WhatsApp is the first Team card, with tonight's report, the handover and your own messages", async () => {
   await resetEmulators();
-  const { S } = await team(browser, site, [["S", "Kadir"]]);
+  const { S } = await team(browser, site, [["S", "Kai"]]);
   await S.click('nav.tabs [data-tab="notices"]');
   assert.equal(await S.$eval("#tm-cards details.tcard:not(.since)", (d) => d.dataset.card), "quick");
   assert.match(await S.$eval('[data-card="quick"] summary', (e) => e.textContent), /^Send on WhatsAppTonight's report, the handover/);
@@ -50,7 +50,7 @@ test("Send on WhatsApp is the first Team card, with tonight's report, the handov
 
 test("an incident write-up stays off the team's database", async () => {
   await resetEmulators();
-  const { S } = await team(browser, site, [["S", "Kadir"]]);
+  const { S } = await team(browser, site, [["S", "Kai"]]);
   await S.evaluate(() => { show("notices"); openAt("incident"); });
   await S.waitForSelector('#tc-incident [data-send="incident"]');
   assert.equal(await S.$("#inc-mgr"), null);
@@ -59,7 +59,7 @@ test("an incident write-up stays off the team's database", async () => {
 
 test("the bar station hands over and has the kinds of drink", async () => {
   await resetEmulators();
-  const { S } = await team(browser, site, [["S", "Kadir"]]);
+  const { S } = await team(browser, site, [["S", "Kai"]]);
   await S.setViewportSize({ width: 1180, height: 820 });
   await S.evaluate(() => show("station"));
   await S.waitForSelector('#sx-live [data-st-go="send"]');
@@ -75,7 +75,7 @@ test("the bar station hands over and has the kinds of drink", async () => {
 
 test("My pay: a payslip typed in by hand is saved like a read one, on the phone only", async () => {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, timezoneId: "Europe/London" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
   await p.goto(site.url); await p.click("#w-ok");

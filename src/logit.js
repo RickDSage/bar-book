@@ -115,13 +115,13 @@ function logHoHtml() {
 // One entry, straight after Log it and send.
 SHARE.log = () => {
   const e = lgLast; if (!e) return null;
-  return { what: "Logged", title: `Black Tap Soho · ${sideName(e.side)} · ${LOG_NAME[e.what]}`, head: [`Logged by ${e.name} at ${hhmm(new Date(e.at))}`],
+  return { what: "Logged", title: `Bar Book · ${sideName(e.side)} · ${LOG_NAME[e.what]}`, head: [`Logged by ${e.name} at ${hhmm(new Date(e.at))}`],
     parts: [{ id: "log", label: LOG_NAME[e.what], one: true, lines: [e.label] }] };
 };
 // Everything logged tonight, both sides, by kind.
 SHARE.logs = () => {
   const xs = logsOf(); if (!xs.length) return null;
-  return { what: "Tonight's log", title: `Black Tap Soho · tonight's log · ${dayName(shiftDay())}`, head: [plural(xs.length, "thing") + " logged"],
+  return { what: "Tonight's log", title: `Bar Book · tonight's log · ${dayName(shiftDay())}`, head: [plural(xs.length, "thing") + " logged"],
     parts: LOG_KINDS.filter(([k]) => LOG_SAVED.includes(k)).map(([id, label]) => ({ id, label, lines: xs.filter((e) => e.what === id).map((e) => `${sideName(e.area)}: ${logLine(e)}`) })).filter((p) => p.lines.length) };
 };
 document.head.insertAdjacentHTML("beforeend", `<style>

@@ -195,7 +195,7 @@ describe("joining the team with the team code", () => {
   // The join it allows, which sets the count back to 0.
   const joinOnly = (uid, extra = {}, reset = true) => {
     const d = db(uid), b = writeBatch(d);
-    b.set(doc(d, "staff", uid), { name: "Kadir", role: "staff", code: TEAM_CODE, at: now(), ...extra });
+    b.set(doc(d, "staff", uid), { name: "Kai", role: "staff", code: TEAM_CODE, at: now(), ...extra });
     if (reset) b.set(doc(d, "gate", "team"), { tries: 0, lastTry: now() });
     return b.commit();
   };
@@ -206,7 +206,7 @@ describe("joining the team with the team code", () => {
     assert.equal(await gateTries(), 0);
     await assertSucceeds(getDocs(collection(db("phone1"), "issues")));
     // A new name keeps the same code, with no guess.
-    await assertSucceeds(setDoc(doc(db("phone1"), "staff", "phone1"), { name: "Kadir B", role: "staff", code: TEAM_CODE, at: now() }));
+    await assertSucceeds(setDoc(doc(db("phone1"), "staff", "phone1"), { name: "Kai B", role: "staff", code: TEAM_CODE, at: now() }));
   });
   test("a join with no counted guess, a wrong guess, or an old guess someone has guessed since is refused", async () => {
     await fails(joinOnly("phone1"), "no guess");
@@ -222,12 +222,12 @@ describe("joining the team with the team code", () => {
   });
   test("a wrong code, another role, another phone's record or extra fields are refused", async () => {
     for (const [why, extra] of [["wrong code", { code: "999999" }], ["manager", { role: "manager" }], ["owner", { role: "owner" }],
-      ["no name", { name: " " }], ["long name", { name: "x".repeat(31) }], ["phone's clock", { at: daysAgo(1) }], ["extra field", { username: "kadir" }]]) {
+      ["no name", { name: " " }], ["long name", { name: "x".repeat(31) }], ["phone's clock", { at: daysAgo(1) }], ["extra field", { username: "kai" }]]) {
       await assertSucceeds(guess("phone1", extra.code ?? TEAM_CODE));
       await fails(joinOnly("phone1", extra), why);
     }
     await assertSucceeds(guess("phone1", TEAM_CODE));
-    await assertFails(setDoc(doc(db("phone1"), "staff", "phone2"), { name: "Kadir", role: "staff", code: TEAM_CODE, at: now() }));
+    await assertFails(setDoc(doc(db("phone1"), "staff", "phone2"), { name: "Kai", role: "staff", code: TEAM_CODE, at: now() }));
     await assertFails(getDoc(doc(db("phone1"), "config", "team")));
   });
   test("10 wrong codes free for the whole team, then one every 5 minutes, then none from 30 until the owner unlocks joining", async () => {
@@ -252,9 +252,9 @@ describe("joining the team with the team code", () => {
   test("can't make themselves the owner or a manager by changing their record", async () => {
     await join("phone1");
     await assertFails(updateDoc(doc(db("phone1"), "staff", "phone1"), { role: "manager" }));
-    await assertFails(setDoc(doc(db("phone1"), "staff", "phone1"), { name: "Kadir", username: "kadir", role: "manager" }));
-    await assertFails(setDoc(doc(db("phone1"), "staff", "phone1"), { name: "Kadir", role: "manager", code: TEAM_CODE, at: now(), pin: "mia-manager" }));
-    await assertFails(setDoc(doc(db("phone1"), "staff", "phone1"), { name: "Kadir", role: "owner", code: TEAM_CODE, at: now(), pin: "owner" }));
+    await assertFails(setDoc(doc(db("phone1"), "staff", "phone1"), { name: "Kai", username: "kai", role: "manager" }));
+    await assertFails(setDoc(doc(db("phone1"), "staff", "phone1"), { name: "Kai", role: "manager", code: TEAM_CODE, at: now(), pin: "mia-manager" }));
+    await assertFails(setDoc(doc(db("phone1"), "staff", "phone1"), { name: "Kai", role: "owner", code: TEAM_CODE, at: now(), pin: "owner" }));
     await assertFails(updateDoc(doc(db("mgr1"), "staff", "mgr1"), { role: "owner" }));
   });
   test("only the owner sets the team code, 4 to 8 numbers, and nobody reads it", async () => {
@@ -311,17 +311,17 @@ describe("seniors: the owner sets a 4 digit code, the server counts every guess"
   const readTries = async (id) => { let t; await seed(async (s) => { t = (await getDoc(doc(s, "seniors", id))).data().tries; }); return t; };
 
   test("only the owner adds a senior, with a properly hashed code; only the owner reads codes; the team reads names", async () => {
-    await assertSucceeds(add("owner1", "illias", "Illias", "5555"));
-    await assertFails(add("mgr1", "hassan", "Hassan", "6666"));
-    await assertFails(add("staff1", "hassan", "Hassan", "6666"));
-    await assertFails(add("owner1", "hassan", "Hassan", "6666", { tries: 3 }));
-    await assertFails(add("owner1", "Bad Id", "Hassan", "6666"));
-    await assertFails(setDoc(doc(db("owner1"), "pins", "illias"), { salt: SALT, hash: "6666" }));
-    await assertFails(setDoc(doc(db("owner1"), "seniors", "hassan"), { name: "Hassan", tries: 0, lastTry: now() }));
-    await assertSucceeds(getDoc(doc(db("owner1"), "pins", "illias")));
-    for (const uid of ["mgr1", "staff1"]) await assertFails(getDoc(doc(db(uid), "pins", "illias")));
+    await assertSucceeds(add("owner1", "isla", "Isla", "5555"));
+    await assertFails(add("mgr1", "harry", "Harry", "6666"));
+    await assertFails(add("staff1", "harry", "Harry", "6666"));
+    await assertFails(add("owner1", "harry", "Harry", "6666", { tries: 3 }));
+    await assertFails(add("owner1", "Bad Id", "Harry", "6666"));
+    await assertFails(setDoc(doc(db("owner1"), "pins", "isla"), { salt: SALT, hash: "6666" }));
+    await assertFails(setDoc(doc(db("owner1"), "seniors", "harry"), { name: "Harry", tries: 0, lastTry: now() }));
+    await assertSucceeds(getDoc(doc(db("owner1"), "pins", "isla")));
+    for (const uid of ["mgr1", "staff1"]) await assertFails(getDoc(doc(db(uid), "pins", "isla")));
     await assertSucceeds(getDocs(collection(db("staff1"), "seniors")));
-    await assertFails(updateDoc(doc(db("mgr1"), "seniors", "illias"), { name: "Someone" }));
+    await assertFails(updateDoc(doc(db("mgr1"), "seniors", "isla"), { name: "Someone" }));
     await assertFails(getDocs(collection(db("phone9"), "seniors")));
   });
   test("a staff phone can't become a senior by writing its record, without a counted guess, or with a wrong code", async () => {
@@ -382,14 +382,14 @@ describe("seniors: the owner sets a 4 digit code, the server counts every guess"
     await assertSucceeds(deleteDoc(doc(db("owner1"), "staff", "old1")));
   });
   test("the owner sets their own code under 'owner'; picking it and typing it makes a phone the owner's, counted and locked the same", async () => {
-    await assertFails(add("mgr1", "owner", "Derek", "7777"));
-    await assertSucceeds(add("owner1", "owner", "Derek", "7777"));
+    await assertFails(add("mgr1", "owner", "Dana", "7777"));
+    await assertSucceeds(add("owner1", "owner", "Dana", "7777"));
     await assertSucceeds(guess("staff1", "owner", "1234", 1));
-    await assertFails(unlock("staff1", "owner", "Derek"));
+    await assertFails(unlock("staff1", "owner", "Dana"));
     await assertSucceeds(guess("staff1", "owner", "7777", 2));
     // Not as a manager, and not under another name.
-    await assertFails(unlock("staff1", "owner", "Derek"));
-    const asOwner = (uid, name = "Derek") => {
+    await assertFails(unlock("staff1", "owner", "Dana"));
+    const asOwner = (uid, name = "Dana") => {
       const d = db(uid), b = writeBatch(d);
       b.update(doc(d, "staff", uid), { name, role: "owner", pin: "owner", at: now() });
       b.update(doc(d, "seniors", "owner"), { tries: 0, lastTry: now() });
@@ -398,10 +398,10 @@ describe("seniors: the owner sets a 4 digit code, the server counts every guess"
     await assertFails(asOwner("staff1", "Someone"));
     await assertSucceeds(asOwner("staff1"));
     assert.equal(await readTries("owner"), 0);
-    // Owner powers: reads codes, reads Tell Derek, sets codes and the team code.
+    // Owner powers: reads codes, reads App feedback, sets codes and the team code.
     await assertSucceeds(getDoc(doc(db("staff1"), "pins", "mia-manager")));
     await assertSucceeds(getDocs(query(collection(db("staff1"), "tells"), orderBy("at", "desc"), limit(200))));
-    await assertSucceeds(add("staff1", "hassan", "Hassan", "6666"));
+    await assertSucceeds(add("staff1", "harry", "Harry", "6666"));
     // A senior's code can't make a phone the owner's.
     await assertSucceeds(guess("staff2", "mia-manager", "4821", 1));
     await assertFails(updateDoc(doc(db("staff2"), "staff", "staff2"), { name: "Mia Manager", role: "owner", pin: "mia-manager", at: now() }));
@@ -414,24 +414,59 @@ describe("seniors: the owner sets a 4 digit code, the server counts every guess"
   });
   test("an owner-coded phone needs the current team code and the owner's code to still be set", async () => {
     await seed(async (s) => {
-      await setDoc(doc(s, "staff", "ownph"), { name: "Derek", role: "owner", code: TEAM_CODE, pin: "owner", at: Timestamp.now() });
+      await setDoc(doc(s, "staff", "ownph"), { name: "Dana", role: "owner", code: TEAM_CODE, pin: "owner", at: Timestamp.now() });
     });
     await assertFails(getDoc(doc(db("ownph"), "pins", "mia-manager")));
-    await seed(async (s) => { await setDoc(doc(s, "seniors", "owner"), { name: "Derek", tries: 0, lastTry: Timestamp.now() }); await setDoc(doc(s, "pins", "owner"), await pinOf("7777")); });
+    await seed(async (s) => { await setDoc(doc(s, "seniors", "owner"), { name: "Dana", tries: 0, lastTry: Timestamp.now() }); await setDoc(doc(s, "pins", "owner"), await pinOf("7777")); });
     await assertSucceeds(getDoc(doc(db("ownph"), "pins", "mia-manager")));
     await seed((s) => setDoc(doc(s, "config", "team"), { code: "640275" }));
     await assertFails(getDocs(collection(db("ownph"), "issues")));
     await assertSucceeds(getDocs(collection(db("owner1"), "issues")));
   });
   test("nobody can make a login or an owner record from the app", async () => {
-    await assertFails(setDoc(doc(db("owner1"), "usernames", "illias"), { email: emailOf("illias"), uid: "mgr1" }));
+    await assertFails(setDoc(doc(db("owner1"), "usernames", "isla"), { email: emailOf("isla"), uid: "mgr1" }));
     await seed(async (s) => { await setDoc(doc(s, "staff", "old1"), { name: "Old Senior", username: "old", role: "manager" }); await setDoc(doc(s, "usernames", "old"), { email: emailOf("old"), uid: "old1" }); });
     await assertSucceeds(deleteDoc(doc(db("owner1"), "usernames", "old")));
     await assertFails(deleteDoc(doc(db("owner1"), "usernames", "olly")));
   });
 });
 
-describe("Tell Derek: only the owner reads them", () => {
+describe("Setting up a new team: the first phone becomes the owner, once", () => {
+  beforeEach(async () => { await env.clearFirestore(); });
+  const setUp = async (uid, { code = TEAM_CODE, name = "Nia", pin = "2468", skip = "", staffName = name } = {}) => {
+    const d = db(uid), b = writeBatch(d);
+    if (skip !== "config") b.set(doc(d, "config", "team"), { code });
+    if (skip !== "senior") b.set(doc(d, "seniors", "owner"), { name, tries: 0, lastTry: now() });
+    if (skip !== "pin") b.set(doc(d, "pins", "owner"), await pinOf(pin));
+    if (skip !== "staff") b.set(doc(d, "staff", uid), { name: staffName, role: "owner", code, at: now(), pin: "owner" });
+    return b.commit();
+  };
+  test("all four records in one write make this phone the owner", async () => {
+    await assertSucceeds(setUp("new1"));
+    await assertSucceeds(getDocs(collection(db("new1"), "issues")));
+    await assertSucceeds(getDoc(doc(db("new1"), "pins", "owner")));
+  });
+  test("part of it, or names that don't match, is refused", async () => {
+    for (const skip of ["config", "senior", "pin", "staff"]) await assertFails(setUp("new1", { skip }));
+    await assertFails(setUp("new1", { staffName: "Someone Else" }));
+    await assertFails(setUp("new1", { code: "12" }));
+    const u = db(null), nb = writeBatch(u); nb.set(doc(u, "config", "team"), { code: TEAM_CODE }); await assertFails(nb.commit());
+  });
+  test("once a team exists nobody can set one up again or take it over", async () => {
+    await assertSucceeds(setUp("new1"));
+    await assertFails(setUp("new2", { name: "Intruder", code: "999999" }));
+    await assertFails(setDoc(doc(db("new2"), "staff", "new2"), { name: "Nia", role: "owner", code: TEAM_CODE, at: now(), pin: "owner" }));
+  });
+  test("a project that already has a team code or an owner can't be set up from the app", async () => {
+    await seed((s) => setDoc(doc(s, "config", "team"), { code: TEAM_CODE }));
+    await assertFails(setUp("new1"));
+    await env.clearFirestore();
+    await seed(async (s) => { await setDoc(doc(s, "seniors", "owner"), { name: "Olly", tries: 0, lastTry: Timestamp.now() }); });
+    await assertFails(setUp("new1", { name: "Olly" }));
+  });
+});
+
+describe("App feedback: only the owner reads them", () => {
   beforeEach(async () => { await env.clearFirestore(); await seedTeam(); });
   const tell = (uid, extra = {}) => ({ kind: "missing", text: "A list for the glass washer", status: "new", ...by(uid), ...extra });
   test("anyone on the team sends one; the owner reads all; the sender sees their own; seniors and others don't", async () => {
@@ -927,7 +962,7 @@ describe("date labels: stations, found open with no label, and photos", () => {
     await assertSucceeds((await labelBatch(db("staff1"), "staff1", "opened", { id, l: { station: "Cake fridge" } })).b.commit());
   });
   // A label found open: dated back to the day it was opened, with a note, in the manager's name.
-  async function found(uid, id, openedOn, { useBy, note = "Opened at Sunday's close, Hassan saw it", l = {} } = {}) {
+  async function found(uid, id, openedOn, { useBy, note = "Opened at Sunday's close, Harry saw it", l = {} } = {}) {
     const d = db(uid), cur = await current(`labels/${id}`), v = cur.v + 1, b = writeBatch(d);
     const x = { item: cur.item, side: cur.side, life: cur.life, on: cur.on, state: "open", openedOn, useBy: useBy ?? plusDays(openedOn, cur.life), openedBy: TEAM[uid].name, openedUid: uid, act: "found", v, ...by(uid), ...l };
     b.set(doc(d, "labels", id), x);
@@ -1084,11 +1119,11 @@ describe("training: quiz scores and new starter sign-off", () => {
   });
   test("managers sign off a house cocktail for someone; everyone sees it", async () => {
     const sign = (uid, person, drink, extra = {}, id = `${slug(person)}--${slug(drink)}`) => setDoc(doc(db(uid), "signoffs", id), { person, drink, ...by(uid), ...extra });
-    await assertSucceeds(sign("mgr1", "Sam", "London Cosmo"));
-    await assertSucceeds(sign("owner1", "Sam", "The Paddington"));
-    await fails(sign("staff1", "Sam", "Uptown Hustle"), "staff signing themselves off");
-    await fails(sign("mgr1", "Sam", "Uptown Hustle", {}, "sam--something-else"), "id that doesn't match");
-    await fails(sign("mgr1", "Sam", "Uptown Hustle", { name: "Max Manager" }), "under another manager's name");
+    await assertSucceeds(sign("mgr1", "Sam", "Mes Rêves"));
+    await assertSucceeds(sign("owner1", "Sam", "Charles Street Sour"));
+    await fails(sign("staff1", "Sam", "Golden Hour"), "staff signing themselves off");
+    await fails(sign("mgr1", "Sam", "Golden Hour", {}, "sam--something-else"), "id that doesn't match");
+    await fails(sign("mgr1", "Sam", "Golden Hour", { name: "Max Manager" }), "under another manager's name");
     await assertSucceeds(getDocs(collection(db("staff1"), "signoffs")));
     await fails(getDocs(collection(db("stranger"), "signoffs")), "not on the team");
     await fails(deleteDoc(doc(db("staff1"), "signoffs", "sam--london-cosmo")), "staff taking it back");

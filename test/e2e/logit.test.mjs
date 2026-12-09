@@ -19,7 +19,7 @@ const logIt = async (p, kind, text, { side, told } = {}) => {
 
 test("Log it: each kind goes where it belongs, with the name and time, into the handover, tonight's report and the morning", async () => {
   await resetEmulators();
-  const { O, K, E } = await team(browser, site, [["K", "Kadir"], ["E", "Emily"]]);
+  const { O, K, E } = await team(browser, site, [["K", "Kai"], ["E", "Erin"]]);
   await K.click("nav.tabs [data-tab=tally]"); await K.evaluate(() => setMode("bar"));
   await logIt(K, "note", "Found a broken glass under the well");
   await logIt(K, "told", "Two kegs of Peroni left", { told: await K.evaluate(() => STAFF.mgr[0]) });
@@ -35,14 +35,14 @@ test("Log it: each kind goes where it belongs, with the name and time, into the 
   // The handover: the points carry their logs, the rest is under Logged tonight, with names.
   const shift = await E.evaluate(() => SHARE.shift());
   const part = (id) => shift.parts.find((x) => x.id === id).lines.join(" | ");
-  assert.match(part("low"), /^Limes \(Kadir \d\d:\d\d\)$/);
-  assert.match(part("next"), /Change the CO2 first thing \(Kadir/);
-  assert.match(part("logged"), /Found a broken glass under the well \(Kadir.*Told .*: Two kegs of Peroni left/);
+  assert.match(part("low"), /^Limes \(Kai \d\d:\d\d\)$/);
+  assert.match(part("next"), /Change the CO2 first thing \(Kai/);
+  assert.match(part("logged"), /Found a broken glass under the well \(Kai.*Told .*: Two kegs of Peroni left/);
   assert.doesNotMatch(part("low"), /Napkins/);
   // The report the morning reads keeps them, and the order picks up what ran low.
   const text = await E.evaluate(() => tallyText());
-  assert.match(text, /Running low: Limes \(Kadir/); assert.match(text, /\n\nLogged tonight:\n- Found a broken glass/);
-  const h = await E.evaluate((t) => handoverOf({ text: t, name: "Kadir" }), text);
+  assert.match(text, /Running low: Limes \(Kai/); assert.match(text, /\n\nLogged tonight:\n- Found a broken glass/);
+  const h = await E.evaluate((t) => handoverOf({ text: t, name: "Kai" }), text);
   assert.equal(h.logged.length, 2); assert.match(h.low, /Limes/); assert.match(h.next, /CO2/); assert.doesNotMatch(h.next, /Logged/);
   // The handover pane lists them; the managers' report and glance have both sides.
   await E.click("nav.tabs [data-tab=tally]"); await E.evaluate(() => { pane = "send"; renderTally(); });

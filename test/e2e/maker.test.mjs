@@ -10,7 +10,7 @@ after(async () => { await browser.close(); site.close(); });
 
 async function open(width = 390) {
   const c = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, timezoneId: "Europe/London", colorScheme: "dark", reducedMotion: "reduce" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = [];
@@ -30,7 +30,7 @@ test("every ingredient in every spec is in the maker's list", async () => {
 
 test("tapping an ingredient lists its drinks straight away, and each tap narrows them", async () => {
   const p = await open();
-  // The shelf opens on the Black Tap line-up; Popular has the generic spirits.
+  // The shelf opens on the house bar line-up; Popular has the generic spirits.
   await p.click(".mk-cats [data-mk-cat='']");
   await p.click(".mk-shelf [data-mk-pick='vodka']");
   const n1 = await p.evaluate(() => mkOrder().all.length);
@@ -67,7 +67,7 @@ test("an order nothing in the book has gets the closest drinks and a make-your-o
   await p.evaluate(() => { mk.pick = [{ k: "vodka" }]; mkRedraw(); });
   const r = await p.evaluate(() => Object.fromEntries(mkOrder().all.map((x) => [x.d.name, x.cover])));
   assert.equal(r["Moscow Mule"], 1);
-  assert.equal(r["London Cosmo"], 0.7, "Cîroc Red Berry is a flavoured vodka");
+  assert.equal(r["Mes Rêves"], 0.7, "Cîroc Red Berry is a flavoured vodka");
   assert.deepEqual(p.errs, []);
 });
 
@@ -87,7 +87,7 @@ test("My bar is kept on the phone and drives the matches", async () => {
   await p.click("[data-mk-open] >> nth=0");
   assert.equal(await p.evaluate(() => ctx.length), await p.evaluate(() => MK.ids.length));
   await p.evaluate(() => closeSheet());
-  // Loading the whole Black Tap bar makes every drink in the book.
+  // Loading the whole house bar makes every drink in the book.
   await p.click("[data-mk-pane=bar]"); await p.click("[data-mk=bt]");
   assert.equal(await p.evaluate(() => D.filter((d) => !mkCanMake(d)).map((d) => d.name).join(", ")), "");
   assert.deepEqual(p.errs, []);

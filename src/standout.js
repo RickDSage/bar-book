@@ -82,7 +82,7 @@ plOutMark = function (d) {
 };
 // The drink's state tonight, on the spec, the iPad and wherever the banner shows: can make, with a swap, or not tonight.
 // A house cocktail made any other way says so, so nobody takes it for the house spec.
-const sdHouse = (d) => /black tap|signature/i.test(d.section);
+const sdHouse = (d) => /creations|signature/i.test(d.section);
 const sdAdj = (d) => (sdHouse(d) ? `<span class="sd-adj">Adjusted: not the house spec</span>` : "");
 plOutBanner = function (d) {
   if (isOut(d.name)) return "";
@@ -196,7 +196,7 @@ function replayHtml() {
 }
 SHARE.replay = () => {
   const rows = SD.rp.data ? sdReplayRows(SD.rp.data) : []; if (!rows.length) return null;
-  return { what: "Shift replay", title: `Black Tap Soho · shift replay · ${dayName(SD.rp.day)}${SD.rp.side === "all" ? "" : ` · ${sideName(SD.rp.side)}`}`, head: [plural(rows.length, "thing") + " recorded"],
+  return { what: "Shift replay", title: `Bar Book · shift replay · ${dayName(SD.rp.day)}${SD.rp.side === "all" ? "" : ` · ${sideName(SD.rp.side)}`}`, head: [plural(rows.length, "thing") + " recorded"],
     parts: [{ id: "tl", label: "In order", lines: rows.map((y) => `${hhmm(new Date(ms(y.t)))} ${y.ic} ${y.txt}${y.w ? ` (${y.w})` : ""}`) }] };
 };
 
@@ -246,7 +246,7 @@ function orderHtml() {
 }
 SHARE.orderdraft = () => {
   const s = sdOrderRows(); const want = s?.rows.filter((r) => r.order > 0) || []; if (!want.length) return null;
-  return { what: "Order list", title: `Black Tap Soho · order list · ${dayName(shiftDay())}`, head: [`From the stock count on ${ctDate(s.last)}`],
+  return { what: "Order list", title: `Bar Book · order list · ${dayName(shiftDay())}`, head: [`From the stock count on ${ctDate(s.last)}`],
     parts: [{ id: "o", label: "To order", lines: want.map((r) => `${r.item}: ${ctSay(r.u, r.order)} (${ctSay(r.u, r.n)} left)`) }] };
 };
 // A product's par (order back up to) and running-low level (the heads-up before an 86), set together. Blank clears one.
@@ -406,7 +406,7 @@ if (typeof renderAlerts === "function") {
 
 /* ---------- 11. Voice ----------
    🎤 on every screen, the bar station included. It listens for the key words in whatever is said, so loose speech
-   works: "can you 86 the Corona please", "we've run out of limes", "limes are back", "Marshmallow Boulevard spec",
+   works: "can you 86 the Corona please", "we've run out of limes", "limes are back", "Golden Hour spec",
    "count tonic 12", "what's 86'd", "log it the ice machine is leaking", "open closing". The thing named is matched to
    the app's one item list (the picker's, pick.js) by its words, its other names, a letter or two off, and how it
    sounds, so "tanker ray" is Tanqueray and "marsh mellow" is Marshmallow. The phone offers up to five guesses at what
@@ -583,7 +583,7 @@ function sdVoiceRender() {
       ${alts.length ? `<p class="mini" style="margin-top:10px">${h.kind === "none" || h.typed ? "Did you mean" : "Or"}</p><div class="recent">${alts.map((a, i) => `<button class="chip" data-sd-valt="${i}" translate="no">${esc(a.t)}</button>`).join("")}</div>` : ""}</div>
       <div class="actions">${btn ? `<button class="btn pri" data-sd-vgo>${btn}</button>` : ""}<button class="btn" data-sd-vagain>${SD_REC ? "Say it again" : "Try again"}</button></div>` : ""}
     <form class="sd-vform" data-sd-vform><input id="sd-vtext" type="text" enterkeyhint="go" autocomplete="off" placeholder="${SD_REC ? "Or type it here" : "Type it, or tap the 🎤 on your keyboard"}" value="${esc(SD.vc.text)}" aria-label="Command"><button class="btn" type="submit">Go</button></form>
-    <p class="note">Try: “86 the Corona”, “limes are back”, “Marshmallow Boulevard spec”, “count tonic 12”, “log it the glass washer is leaking”, “what's 86'd”, “open closing”. Nothing changes until you say yes.</p>`;
+    <p class="note">Try: “86 the Corona”, “limes are back”, “Golden Hour spec”, “count tonic 12”, “log it the glass washer is leaking”, “what's 86'd”, “open closing”. Nothing changes until you say yes.</p>`;
 }
 let sdRx = null;
 function sdListen() {
@@ -748,7 +748,7 @@ FEATURES.push(
   { g: "Team", k: "replay", n: "Shift replay", go: "replay", team: 1, adm: 1, what: "One night start to finish for the managers: every 86, Log it, label, closing tick, restock, fault, send and the handover, in time order with who.", mgr: "Pick a night and send it on WhatsApp." },
   { g: "Team", k: "order", n: "Order draft", go: "order", team: 1, adm: 1, what: "What to order, worked out from the last stock counts, the deliveries and each item's par.", mgr: "Set a par on anything you always want on the shelf, then send the list." },
   { g: "Team", k: "season", n: "Seasonal menu", go: "season", team: 1, adm: 1, what: "A Christmas or summer menu for the whole team in one tap, and back again.", mgr: "Make the menu once, then switch it on and off." },
-  { g: "Drinks", k: "voice", n: "Voice", go: "tab:drinks", what: "Tap 🎤 and say it how you like: \"86 the Corona\", \"limes are back\", \"Marshmallow Boulevard spec\", \"count tonic 12\". It picks out the key words, matches the name even if it's misheard, and asks before it changes anything." });
+  { g: "Drinks", k: "voice", n: "Voice", go: "tab:drinks", what: "Tap 🎤 and say it how you like: \"86 the Corona\", \"limes are back\", \"Golden Hour spec\", \"count tonic 12\". It picks out the key words, matches the name even if it's misheard, and asks before it changes anything." });
 Object.assign(PLACE_KW, { replay: "replay timeline night history what happened", order: "order par reorder supplier", season: "season christmas summer seasonal menu switch", venue: "last orders time day night theme" });
 
 /* ---------- Events ---------- */

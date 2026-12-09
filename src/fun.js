@@ -220,7 +220,7 @@ async function wrapShare() {
     g.fillStyle = "#f4eee4"; g.font = F(700, 96); g.fillText(String(n), x + 36, y + 22);
     g.fillStyle = "#b3a998"; g.font = F(400, 36); g.fillText(l, x + 36, y + 136);
   });
-  g.fillStyle = "#8a8579"; g.font = F(400, 30); g.fillText("Black Tap Soho · Bar Book", 80, H - 90);
+  g.fillStyle = "#8a8579"; g.font = F(400, 30); g.fillText("Bar Book", 80, H - 90);
   const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.92));
   const file = new File([blob], `bar-book-${s.ym}.jpg`, { type: "image/jpeg" });
   if (navigator.canShare?.({ files: [file] })) return navigator.share({ files: [file] }).catch(() => {});

@@ -131,7 +131,7 @@ test("a manager imports a spreadsheet: preview first, saves new and changed line
   // Names: adds and moves, keeps everyone not in the file.
   assert.deepEqual(await upload(M, "names", "names.csv", "Name,Role\nZoe,Bar\nEmily,Floor\nKadir,Bar\nBob,Chef"), ["new", "change", "same", "skip: Role must be Manager, Bar or Floor"]);
   await M.click("#tc-export [data-im-save]");
-  await S.waitForFunction(() => STAFF.bar.includes("Zoe") && STAFF.floor.includes("Emily") && !STAFF.bar.includes("Emily") && STAFF.mgr.includes("Hassan"));
+  await S.waitForFunction(() => STAFF.bar.includes("Zoe") && STAFF.floor.includes("Erin") && !STAFF.bar.includes("Erin") && STAFF.mgr.includes("Harry"));
 
   // A stock count file straight from Export goes back in; the Open column is a part (0.45).
   const day = await M.evaluate(() => shiftDay());

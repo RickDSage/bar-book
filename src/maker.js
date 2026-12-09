@@ -51,7 +51,7 @@ const MK_CATS = [
     ["Amaretto", "Amaretto"], ["Disaronno", "Amaretto"], ["Frangelico", "Hazelnut liqueur", "hazelnut liqueur"],
     ["Chambord", "Raspberry liqueur", "raspberry liqueur", "black raspberry"], ["Crème de cassis", "Cassis", "creme de cassis", "cassis", "blackcurrant liqueur"], ["Crème de mûre", "Blackberry liqueur", "creme de mure", "blackberry liqueur"],
     ["Heering Cherry", "Cherry liqueur", "heering", "cherry heering", "cherry liqueur", "cherry brandy"], ["Luxardo Maraschino", "Maraschino", "maraschino"],
-    ["Midori", "Melon liqueur", "melon liqueur"], ["Archers", "Peach schnapps", "peach schnapps", "peach liqueur"], ["Passoa", "Passion fruit liqueur", "passion fruit liqueur"], ["Lychee liqueur", "Lychee liqueur", "lychee liqueur", "soho lychee", "kwai feh"],
+    ["Midori", "Melon liqueur", "melon liqueur"], ["Archers", "Peach schnapps", "peach schnapps", "peach liqueur"], ["Passoa", "Passion fruit liqueur", "passion fruit liqueur"], ["Lychee liqueur", "Lychee liqueur", "lychee liqueur", "kwai feh"],
     ["Apple liqueur", "Apple liqueur", "sour apple", "apple schnapps", "apple sourz"], ["Luxardo Limoncello", "Limoncello", "limoncello"], ["Malibu", "Coconut rum", "coconut rum"],
     ["St-Germain", "Elderflower liqueur", "st germain", "elderflower liqueur"], ["Baileys", "Cream liqueur", "irish cream", "cream liqueur"],
     ["Marshmallow liqueur", "Marshmallow liqueur"], ["Velvet Falernum", "Falernum", "falernum"], ["Apricot brandy", "Apricot liqueur", "apricot liqueur"],
@@ -164,7 +164,7 @@ const mk = {
   qs: { q: "", kind: "all", mine: false },
   bt: { view: "classics", kind: "all", ...store.get("mk.bt", {}) },
   edit: null, // the pick whose ml is being set
-  cat: "bt", // the ingredient group open on the shelf ("bt": the Black Tap line-up, null: Popular)
+  cat: "bt", // the ingredient group open on the shelf ("bt": the house bar line-up, null: Popular)
   fromBar: false, // showing what My bar can make
   typed: { make: "", bar: "" },
 };
@@ -229,10 +229,10 @@ function mkMatches() {
 // Can My bar (and the basics) make this drink with nothing missing?
 const mkCanMake = (d) => !mkScore(d, mkHeld([], true, true), new Set(mk.bar)).miss.length;
 
-/* ---------- The Black Tap line-up ----------
-   The house basics behind the Soho bar, as Derek listed them (15 Nov 2026): the speed rail, the foam, the draught,
-   the fridge and the mixers. Each is a serve card (glass, measure, how to pour) and a maker ingredient (k), so one tap
-   lists every drink it goes in. "Black Tap classics" is every drink the line-up makes with what's always on the bar.
+/* ---------- The house bar line-up ----------
+   The basics behind a typical busy UK bar: the speed rail, the foam, the draught, the fridge and the mixers. Each is a
+   serve card (glass, measure, how to pour) and a maker ingredient (k), so one tap lists every drink it goes in.
+   "House classics" is every drink the line-up makes with what's always on the bar.
    ABVs are the makers' own (Camden, Kopparberg, Goose Island, Guinness pages, 15 Nov 2026); the rest stay unstated. */
 const BT_DRAUGHT = { glass: "Branded pint glass, clean and cold", measure: "Pint, half or two-thirds (a third too). By law draught is only sold in these",
   pour: "Glass at 45° under the tap without touching it, open the tap fully, straighten the glass as it fills, finish with a head of about two fingers" };
@@ -242,7 +242,7 @@ const BT_LINEUP = [
   ["Spirits", [
     { k: "smirnoff", note: "The house vodka. With Coke, lemonade, cranberry, tonic or Red Bull." },
     { k: "smirnoff vanilla", note: "Vanilla vodka for the Pornstar and the dessert drinks. Long with Coke or lemonade." },
-    { k: "ciroc red berry", note: "Berry vodka for the London Cosmo. Long with lemonade or soda and a lime wedge." },
+    { k: "ciroc red berry", note: "Berry vodka. Long with lemonade or soda and a lime wedge." },
     { k: "grey goose", note: "Premium vodka when a guest calls it: Vodka Martini or with soda and lime." },
     { k: "tanqueray", note: "The house gin. G&T: Fever-Tree Indian or Light tonic and a lime wedge." },
     { k: "bacardi carta blanca", note: "White rum. Mojito and Daiquiri, or with Coke and a lime wedge (Cuba Libre)." },
@@ -441,13 +441,13 @@ SHARE.specs = (o) => {
   const ids = String(o || "").split(",").filter(Boolean).map(Number).filter((i) => D[i]).slice(0, SPEC_MAX);
   if (!ids.length) return null;
   const ds = ids.map((i) => D[i]);
-  return { what: `${ds.length} ${ds.length === 1 ? "spec" : "specs"}`, title: "Drink specs · Black Tap Soho", asOf: "Specs as of",
+  return { what: `${ds.length} ${ds.length === 1 ? "spec" : "specs"}`, title: "Drink specs · Bar Book", asOf: "Specs as of",
     head: [`${ds.length} ${ds.length === 1 ? "drink" : "drinks"}. Jigger everything: 25 ml single, 50 ml double.`],
     parts: ds.map(specPart), tip: `Tick the drinks to send. The first ${SPEC_ON} are ticked; a long message may be cut short by WhatsApp.` };
 };
 SHARE.lineup = (grp) => {
   const xs = BT.filter((x) => x.grp === grp); if (!xs.length) return null;
-  return { what: `Line-up: ${grp}`, title: `Black Tap line-up · ${grp}`, head: [`${xs.length} serves`],
+  return { what: `Line-up: ${grp}`, title: `House bar · ${grp}`, head: [`${xs.length} serves`],
     parts: xs.map((x, i) => ({ id: "s" + i, label: x.name + (x.abv ? ` (${x.abv})` : ""), one: true,
       lines: [...(x.note ? [x.note] : []), ...[["Glass", x.glass], ["Measure", x.measure], ["Pour", x.pour]].filter(([, v]) => v && v !== "As the drink").map(([t, v]) => `• ${t}: ${v}`)] })) };
 };
@@ -661,7 +661,7 @@ function mkOrderRow(r) {
 function mkShelf(on) {
   const cats = MK_CATS.map(([c]) => c);
   const its = mk.cat === "bt" ? BT_KEYS.map((k) => MK.byKey.get(k)) : mk.cat ? MK.items.filter((i) => i.cat === mk.cat) : MK_POP;
-  return `<div class="chips hrow mk-cats" role="toolbar" aria-label="Ingredient groups"><button class="chip" aria-pressed="${mk.cat === "bt"}" data-mk-cat="bt">Black Tap</button><button class="chip" aria-pressed="${!mk.cat}" data-mk-cat="">Popular</button>${cats.map((c) => `<button class="chip" aria-pressed="${mk.cat === c}" data-mk-cat="${esc(c)}">${esc(mkCatName(c))}</button>`).join("")}</div>
+  return `<div class="chips hrow mk-cats" role="toolbar" aria-label="Ingredient groups"><button class="chip" aria-pressed="${mk.cat === "bt"}" data-mk-cat="bt">House bar</button><button class="chip" aria-pressed="${!mk.cat}" data-mk-cat="">Popular</button>${cats.map((c) => `<button class="chip" aria-pressed="${mk.cat === c}" data-mk-cat="${esc(c)}">${esc(mkCatName(c))}</button>`).join("")}</div>
     <div class="chips hrow mk-shelf" role="toolbar" aria-label="Ingredients">${its.map((i) => mkChip(i, on.has(i.k), "mk-pick")).join("")}</div>`;
 }
 function mkMakePane() {
@@ -692,7 +692,7 @@ function mkMakePane() {
   } else {
     MK.ids = [];
     out = `<p class="empty" style="padding:18px 0">Tap what the guest wants, like vodka, apple juice or vanilla syrup.<br>The drinks with it list here, and each tap narrows them down.</p>
-      <div class="mk-row2"><button class="btn pri" data-mk-pane="bt">Black Tap classics</button><button class="btn" data-mk-pane="mine">My drinks${mineAll().length ? ` (${mineAll().length})` : ""}</button></div>
+      <div class="mk-row2"><button class="btn pri" data-mk-pane="bt">House classics</button><button class="btn" data-mk-pane="mine">My drinks${mineAll().length ? ` (${mineAll().length})` : ""}</button></div>
       ${mk.bar.length ? `<button class="btn wide" style="margin-top:8px" data-mk="frombar">What can I make from My bar?</button>` : ""}`;
   }
   return `${mkTypeBox("make", "Type anything: vodka, 50ml lime…")}${mkShelf(on)}${picks}${kinds}<div id="mk-out">${out}</div>`;
@@ -705,8 +705,8 @@ function mkNextHtml(one) {
   if (!top.length) return "";
   return `<div class="mini">Best next bottles</div><div class="chips hrow mk-next">${top.map(([it, c]) => `<button class="chip" data-mk-add="${esc(it.k)}" data-mk-to="bar">+ ${esc(it.n)} <small>${c} more</small></button>`).join("")}</div>`;
 }
-/* ---------- Line-up pane: Black Tap classics and the house serves ---------- */
-const BT_VIEWS = [["classics", "Black Tap classics"], ...BT_LINEUP.map(([g]) => [g, g])];
+/* ---------- Line-up pane: house classics and the house serves ---------- */
+const BT_VIEWS = [["classics", "House classics"], ...BT_LINEUP.map(([g]) => [g, g])];
 function btServeHtml(x) {
   const n = btUses(x.k);
   return `<div class="bt-card"><div class="n"><span translate="no">${esc(x.name)}</span>${x.abv ? `<span class="abv" translate="no">${esc(x.abv)}</span>` : ""}</div>
@@ -735,7 +735,7 @@ function btPane() {
 }
 function mkBarPane() {
   const on = new Set(mk.bar);
-  // In list order, and folded away once it's long (the whole Black Tap bar is 130 items).
+  // In list order, and folded away once it's long (the whole house bar is 130 items).
   const order = (k) => (k.startsWith("~") ? 1e4 : MK.items.indexOf(MK.byKey.get(k)));
   const sorted = [...mk.bar].sort((a, b) => order(a) - order(b));
   const chips = `<div class="mk-picks">${sorted.map((k) => `<span class="mk-pk"><button data-mk-usek="${esc(k)}">${esc(mkName(k))}</button><button class="x" data-mk-unbar="${esc(k)}" aria-label="Remove ${esc(mkName(k))}">×</button></span>`).join("")}</div>`;
@@ -744,7 +744,7 @@ function mkBarPane() {
     <div class="mk-row2"><button class="btn pri" data-mk="frombar">What can I make?</button><button class="btn" data-mk="clearbar">Clear My bar</button></div>`
     : `<p class="empty" style="padding:16px 0">Nothing kept yet. Add the exact bottles (El Jimador Blanco, Cîroc Red Berry) or just the kind (Vodka).</p>`;
   return `<p class="lead">The bottles you have, at work or at home. Kept on this phone.</p>
-    <div class="mk-row2"><button class="btn" data-mk="btbar">Load the Black Tap line-up</button><button class="btn" data-mk="bt">Load the whole back bar</button></div>
+    <div class="mk-row2"><button class="btn" data-mk="btbar">Load the house line-up</button><button class="btn" data-mk="bt">Load the whole back bar</button></div>
     <button class="btn wide" style="margin-top:8px" data-mk="frombar"${mk.bar.length ? "" : " disabled"}>Make from My bar</button>
     <div style="margin-top:12px">${mkTypeBox("bar", "Add a bottle, juice or syrup")}</div>${mine}
     <div class="h3">Add from the list</div>${mkCatsHtml(on, "mk-bar")}`;
@@ -825,7 +825,7 @@ function mkQsPane() {
     <div id="mk-qlist">${mkQsList()}</div>`;
 }
 function renderMaker() {
-  const tabs = [["make", "Ingredients"], ["bt", "Black Tap"], ["bar", "My bar"], ["qs", "Specs"]];
+  const tabs = [["make", "Ingredients"], ["bt", "House bar"], ["bar", "My bar"], ["qs", "Specs"]];
   const pane = { make: mkMakePane, bt: btPane, bar: mkBarPane, qs: mkQsPane, mine: () => minePane() }[mk.pane] || mkMakePane;
   // By the English name, as the open ones may be showing in another language (trWas keeps the English).
   const open = [...$$("#v-make details[open] summary")].map((s) => trWas.get(s.firstChild) ?? s.firstChild.textContent);
@@ -914,6 +914,6 @@ $("#v-make").addEventListener("click", (e) => {
   if (a === "clearbar") { if (confirm("Clear everything from My bar on this phone?")) { mk.bar = []; mkSave(); mkRedraw(); } return; }
   if (a === "unbar") { mk.fromBar = false; return mkRedraw(); }
   if (a === "frombar") { mk.pick = []; mk.fromBar = true; mk.pane = "make"; mkSave(); renderMaker(); window.scrollTo(0, 0); return; }
-  // Every ingredient the book's own drinks use: what's behind the Black Tap bar.
+  // Every ingredient the book's own drinks use: what's behind a well-stocked bar.
   if (a === "bt") { const ks = new Set(mk.bar); for (const r of MK.reqs.values()) for (const x of r) ks.add(x.it.k); mk.bar = [...ks]; mkSave(); toast(`My bar has ${mk.bar.length} items`); return mkRedraw(); }
 });

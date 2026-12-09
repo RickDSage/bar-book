@@ -1,4 +1,4 @@
-<title>Black Tap Bar Book</title>
+<title>Bar Book</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BT Bar Book">
@@ -469,7 +469,6 @@ button.link86 { display: block; width: 100%; margin: 22px 0 6px; min-height: 52p
 /* Narrow phones: the name gives way to the buttons (no sideways scrolling), "Bar Book" first. */
 .brand h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 430px) { .brandr { gap: 4px; } .brandr .hbtn { width: 36px; height: 36px; } .brand:has(.langbtn:not([hidden])) h1 span { display: none; } }
-@media (max-width: 360px) { .brand h1 span { display: none; } }
 b.dt { color: var(--fg); font-weight: 700; }
 .bell { position: relative; width: 44px; height: 44px; display: grid; place-items: center; color: var(--fg); }
 .bell svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -1100,6 +1099,21 @@ body.picking #sd-timer { display: none; }
 .welcome .wlang i { font-style: normal; }
 .welcome .wlang select { font: inherit; font-size: 15px; color: var(--fg); background: none; border: 0; min-height: 44px; max-width: 180px; padding: 0 10px 0 2px; }
 .welcome .wip { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0; max-width: 34ch; }
+/* Drinks first: one big way in that needs nothing, then the quick ways, what it does, and the team side folded away. */
+.welcome .wgo { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 76px; margin: 0 0 10px; padding: 14px 16px; border-radius: 16px; text-align: left; justify-content: flex-start; }
+.welcome .wgo i { font-style: normal; font-size: 30px; flex: none; }
+.welcome .wgo b { display: block; font-size: 20px; }
+.welcome .wgo small { display: block; font-size: 14px; font-weight: 500; margin-top: 2px; }
+.welcome .wvalue { list-style: none; padding: 0; margin: 16px 2px; display: grid; gap: 6px; font-size: 15px; }
+.welcome .wvalue li { display: flex; gap: 8px; }
+.welcome .wvalue li::before { content: "✓"; color: var(--brass); font-weight: 800; }
+.welcome .wteam { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 0 14px; box-shadow: 0 10px 30px var(--shadow); }
+.welcome .wteam[open] { padding-bottom: 14px; }
+.welcome .wteam summary { cursor: pointer; min-height: 56px; padding: 12px 0; }
+.welcome .wteam summary b { font-size: 17px; }
+.welcome .wteam summary span { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+.welcome .wteam #w-name { background: none; border: 0; box-shadow: none; padding: 0; }
+.welcome .wteam .wip { margin-top: 12px; max-width: none; }
 .credit { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .04em; margin: 28px 0 8px; }
 .credit b { color: var(--brass); font-weight: 700; }
 .swhint { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); transform: translateX(-50%); z-index: 25; background: var(--brass); color: var(--brass-ink); font-weight: 700; padding: 10px 18px; border-radius: 999px; box-shadow: 0 8px 24px var(--shadow); pointer-events: none; white-space: nowrap; }
@@ -1236,15 +1250,19 @@ applyTheme(); LIGHT.addEventListener("change", applyTheme);
 
 <div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="w-t"><div class="wi">
   <div class="whead"><svg viewBox="18 16 64 54" aria-hidden="true"><path d="M24 22 H76 C76 40 64 48 50 48 C36 48 24 40 24 22Z" style="fill:var(--brass)"/><path d="M24 22 H76 C76 40 64 48 50 48 C36 48 24 40 24 22Z M50 48 V66 M38 66 H62" style="stroke:var(--fg)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div><h2 id="w-t">Black Tap <span>Bar Book</span></h2><p class="wtag">Every drink we make, in your pocket.</p></div></div>
-  <div id="w-name"></div>
-  <div class="wbtns"><button class="btn pri" id="w-ok" data-start="bar">Bar</button><button class="btn pri" id="w-floor" data-start="floor">Floor</button></div>
-  <div class="mini wor">Just the drinks</div>
-  <div class="wquick"><button class="btn" id="w-rapid" data-start="bar" data-rapid="1"><i aria-hidden="true">⚡</i><span>Rapid fire</span></button><button class="btn" id="w-drinks" data-start="bar" data-drinks="1"><i aria-hidden="true">🍸</i><span>Drinks</span></button><button class="btn" id="w-ipad" data-start="bar" data-ipad="1"><i aria-hidden="true">📲</i><span>iPad bar station</span></button></div>
+  <div><h2 id="w-t">Bar <span>Book</span></h2><p class="wtag"><span id="w-n">300+</span> cocktails, step by step. Free, and it works offline.</p></div></div>
+  <button class="btn pri wgo" id="w-drinks" data-start="bar" data-drinks="1"><i aria-hidden="true">🍸</i><span><b>Open the drinks</b><small>Every spec in UK 25 and 50 ml, with a picture guide. No sign-in.</small></span></button>
+  <div class="wquick"><button class="btn" id="w-rapid" data-start="bar" data-rapid="1"><i aria-hidden="true">⚡</i><span>Rapid fire</span></button><button class="btn" id="w-make" data-start="bar" data-make="1"><i aria-hidden="true">🧪</i><span>What can I make?</span></button><button class="btn" id="w-ipad" data-start="bar" data-ipad="1"><i aria-hidden="true">📲</i><span>iPad bar station</span></button></div>
+  <ul class="wvalue"><li>Derek's Creations: eight original house cocktails</li><li>Out of something? Every drink shows a swap that tastes right</li><li>Talk to guests in their own language</li></ul>
+  <details class="wteam" id="w-team"><summary><b>Running a bar team?</b><span>Shift, closing, 86 board, handover and stock count, free and live on every phone.</span></summary>
+    <div id="w-name"></div>
+    <div class="wbtns"><button class="btn pri" id="w-ok" data-start="bar">Bar</button><button class="btn pri" id="w-floor" data-start="floor">Floor</button></div>
+    <p class="wip">First one on your team? <button class="linkbtn" id="w-setup">Set up a new team</button></p>
+  </details>
   <div class="wfoot"><label class="wlang" translate="no"><i aria-hidden="true">🌐</i><select data-lang id="w-lang" aria-label="Language"></select></label>
-  <p class="wip">New here? Bar or Floor shows you how the night works. After that, 🔍 at the top finds anything.</p></div>
+  <p class="wip">🔍 at the top finds any drink, screen or setting.</p></div>
 </div></div>
-<div class="gut brandbar"><div class="brand"><h1><a href="#drinks" id="home" aria-label="Black Tap Bar Book: home">Black Tap <span>Bar Book</span></a></h1><div class="brandr"><button class="bell langbtn" id="lang-btn" hidden translate="no"></button><button class="hbtn" data-guest-open aria-label="Talk to a guest: their language, menu, phrases"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-2.6 2.6-2.6 14.4 0 17M12 3.5c2.6 2.6 2.6 14.4 0 17"/></svg></button><button class="hbtn sd-micb" data-sd-mic aria-label="Say it: voice" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button class="hbtn" data-home aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button><button class="hbtn" data-guide aria-label="Find anything: a screen, a drink or how to"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></div></div></div>
+<div class="gut brandbar"><div class="brand"><h1><a href="#drinks" id="home" aria-label="Bar Book: home">Bar <span>Book</span></a></h1><div class="brandr"><button class="bell langbtn" id="lang-btn" hidden translate="no"></button><button class="hbtn" data-guest-open aria-label="Talk to a guest: their language, menu, phrases"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-2.6 2.6-2.6 14.4 0 17M12 3.5c2.6 2.6 2.6 14.4 0 17"/></svg></button><button class="hbtn sd-micb" data-sd-mic aria-label="Say it: voice" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button class="hbtn" data-home aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button><button class="hbtn" data-guide aria-label="Find anything: a screen, a drink or how to"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></div></div></div>
 <div class="net" id="net" role="status" aria-live="polite" hidden></div>
 <button class="upd" id="upd" hidden>Bar Book has updated. Tap to load it</button>
 <button class="upd rulesold" id="rules-old" hidden aria-label="Firebase rules need publishing. Tap to hide">Rules need publishing ✕</button>
@@ -1559,7 +1577,7 @@ async function msgCards(title, text) {
     g.fillStyle = "#111"; g.fillRect(0, 0, W, c.height); g.fillStyle = "#c9a45c"; g.fillRect(0, 0, W, 12);
     g.textBaseline = "top";
     rs.forEach(([l, head], i) => { g.font = font(head, head ? fs + 4 : fs); g.fillStyle = head ? "#c9a45c" : "#f4f1ea"; g.fillText(l, pad, pad + i * lh); });
-    g.font = font(false, 22); g.fillStyle = "#8a8579"; g.fillText(`Black Tap Bar Book${pages.length > 1 ? ` \u00b7 ${p + 1} of ${pages.length}` : ""}`, pad, c.height - pad + 8);
+    g.font = font(false, 22); g.fillStyle = "#8a8579"; g.fillText(`Bar Book${pages.length > 1 ? ` \u00b7 ${p + 1} of ${pages.length}` : ""}`, pad, c.height - pad + 8);
     const blob = await new Promise((ok, no) => c.toBlob((x) => (x ? ok(x) : no(new Error("No picture"))), "image/jpeg", 0.9));
     return new File([blob], `${base}${pages.length > 1 ? `-${p + 1}` : ""}.jpg`, { type: "image/jpeg" });
   }));
@@ -1678,7 +1696,7 @@ document.addEventListener("click", (e) => {
 let fav = new Set(store.get("fav", []));
 const favOk = (d) => !favOnly || fav.has(d.name);
 // The menu's sections by their short names, so they fit the button and the jump list.
-const SEC_SHORT = { "Black Tap Signatures": "Signatures", "Bombs & Boilermakers": "Bombs", "Zero Proof": "No alcohol" };
+const SEC_SHORT = { "Derek's Creations": "Creations", "Bombs & Boilermakers": "Bombs", "Zero Proof": "No alcohol" };
 const secName = (x) => SEC_SHORT[x] || x;
 // The panel that's open under the row: "jump", "filters", "recent" (search box tapped with nothing in it) or null.
 let dp = null, jumpParts = [], jumpLabel = "";
@@ -1721,6 +1739,9 @@ $("#q").addEventListener("blur", () => setTimeout(() => { if (dp === "recent") d
 const hay = (d) => [d.name, d.section, d.glass, d.garnish, d.tags.join(" "), d.spec.join(" "), d.allergens || ""].join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 D.forEach((d) => (d._h = hay(d)));
 // Live team layer (live.js fills this in on the website once Firebase is set up). Members share one 86 list.
+// A copy of Bar Book built with no Firebase project has no team side: the drinks, maker and training still work.
+const teamOff = () => window.TEAM_SIDE === false;
+const TEAM_OFF = "The team side isn't switched on in this copy of Bar Book yet. The drinks, the cocktail maker and training all work.";
 const LIVE = { api: null, ready: false, loaded: new Set(), uid: null, anon: false, me: null, username: null, role: null, pin: null, admin: false, owner: false, staff: [], seniors: [], out: new Set(), outInfo: new Map(), outlog: [], reports: [], contacts: [], draftPhotos: [], drafts: [], tasks: {}, runs: {}, events: [], lists: {}, labels: [], items: [], signoffs: [], restock: [], fixtures: [], issues: [], asks: [], tells: [], sent: [], media: null, quiz: null, quizPlayers: [] };
 // The 86 board is shared by everyone on the team. Off the team, nothing shows as 86'd.
 const outNow = () => LIVE.out;
@@ -1778,8 +1799,8 @@ function renderList() {
   if (groups.size) for (const [k, ds] of groups) html += `<i class="anc" id="${sid(k)}"></i>${head(k, ds)}${ds.map(rowHtml).join("")}`;
   else if (az) {
     // The signatures first (★ on the letter strip), then every drink under its letter, signatures too.
-    const sig = narrowed ? [] : rows.filter((d) => d.section === "Black Tap Signatures");
-    if (sig.length) html += head("Black Tap Signatures", sig, ' data-az="★"') + sig.map(rowHtml).join("") + `<div class="mini az-all">Every drink, A to Z</div>`;
+    const sig = narrowed ? [] : rows.filter((d) => d.section === "Derek's Creations");
+    if (sig.length) html += head("Derek's Creations", sig, ' data-az="★"') + sig.map(rowHtml).join("") + `<div class="mini az-all">Every drink, A to Z</div>`;
     html += azHtml(rows, (d) => d.name, rowHtml, 13);
   } else html += rows.map(rowHtml).join("");
   // A narrowed list (favourites, a filter or a search) can go out as one WhatsApp message of specs.
@@ -1852,7 +1873,7 @@ const slugName = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|
 SHARE.drink = (id) => {
   const d = D[+id]; if (!d) return null;
   const m = mediaOf(d), al = d.allergens && d.allergens !== "None" ? d.allergens : "";
-  return { what: d.name, title: `${d.name} · Black Tap Soho`, asOf: "Spec as of",
+  return { what: d.name, title: `${d.name} · Bar Book`, asOf: "Spec as of",
     head: [`Glass: ${d.glass}`, `Ice: ${d.ice}`, `Garnish: ${d.garnish}`, ...(al ? [`Allergens: ${al}`] : [])],
     parts: [{ id: "spec", label: "Spec", lines: d.spec }, { id: "method", label: "Method", lines: methodLines(d.method) },
       { id: "subs", label: "Out of something?", one: true, lines: d.subs ? d.subs.map((x) => `• ${x}`) : [], opt: true }],
@@ -2145,12 +2166,12 @@ $("#algrid").addEventListener("click", (e) => { const b = e.target.closest("[dat
 
 /* ---------- Practise ---------- */
 const POOLS = {
-  "Signatures": (d) => d.section === "Black Tap Signatures",
+  "Creations": (d) => d.section === "Derek's Creations",
   "Classics": (d) => ["Martinis", "Sour & Zesty", "Long & Refreshing", "Bold & Stirred", "Fresh & Fruity", "Tiki & Tropical", "Spritz & Sparkling", "After Dinner", "Born in NYC"].includes(d.section),
   "Shots & bombs": (d) => /Shots|Bombs/.test(d.section),
   "Everything": () => true,
 };
-let pool = store.get("pool", "Signatures"); if (!POOLS[pool]) pool = "Signatures";
+let pool = store.get("pool", "Creations"); if (!POOLS[pool]) pool = "Creations";
 let pDrink = null, pShown = false, pScore = { got: 0, miss: 0 };
 // Cards or the quiz, and the quiz being taken ({ night, day, qs, i, picks }; see Quiz below).
 const QZ_N = 10;
@@ -2391,8 +2412,8 @@ function renderQuiz() {
 // a list), and that version then shows on every phone instead. sect() puts items under a heading (g) on the page.
 // Who works where, first names only (never surnames: this is public). Closing is signed by first name: tap whoever
 // closed tonight. The managers keep the list in the app (settings/names); this phone keeps the last one it saw, so
-// the start screen has it before joining. This is the app's own list until they first save one.
-const STAFF_DEFAULT = { mgr: ["Hassan", "Ilias", "Artur", "Sarul"], bar: ["Emily", "Angel", "Simroy", "Kadir"], floor: ["Derek", "Pema", "Anup", "Mounika", "PK", "Vio", "Tom"] };
+// the start screen has it before joining. A new team starts with nobody on it: people type their name once.
+const STAFF_DEFAULT = { mgr: [], bar: [], floor: [] };
 const STAFF = { ...STAFF_DEFAULT, ...store.get("names", {}) };
 const sect = (g, xs) => xs.map((x) => (typeof x === "string" ? { t: x, g } : { ...x, g }));
 const LISTS = {
@@ -2407,7 +2428,7 @@ const LISTS = {
       "All prep labelled, dated and in the fridge: juices, syrups, purées",
       "Milk labelled, dated and in the fridge",
       "Garnishes checked, covered, labelled and in the fridge, cocktail pickles too",
-      "Labels and dates checked: anything past its date binned and logged in Nory",
+      "Labels and dates checked: anything past its date binned and logged",
       "Fridges restocked, oldest at the front, doors shut",
       { id: 36, t: "Fridges wiped and cleaned inside: shelves, seals and doors" },
     ]),
@@ -2434,18 +2455,18 @@ const LISTS = {
       "Bar stock replenished, oldest at the front. Anything we're out of goes on the 86 board",
       "New batch of sugar syrup made for tomorrow",
       { id: 37, t: "Gas checked: CO2 on, spare bottle ready. Low gas goes in the handover" },
-      "Breakages and waste logged in Nory",
+      "Breakages and waste logged",
       "Bar storage tidied",
     ]),
-    ...sect("Downstairs bar, if it opened", [
-      "Downstairs: prep labelled, dated and in the fridge",
-      "Downstairs: equipment washed, counter and touch points wiped",
-      "Downstairs: taps clingfilmed, bins emptied, lights and fridge lights off",
+    ...sect("Second bar, if it opened", [
+      "Second bar: prep labelled, dated and in the fridge",
+      "Second bar: equipment washed, counter and touch points wiped",
+      "Second bar: taps clingfilmed, bins emptied, lights and fridge lights off",
     ]),
     ...sect("Bins", [
       "Bins emptied and cleaned, fresh bin liners in",
       "Glass and recycling taken to the bin room",
-      { id: 38, t: "Bin room card put back in its place" },
+      { id: 38, t: "Bin room locked, key back in its place" },
     ]),
     ...sect("Lights and lock-up", [
       "Fridge lights off (the fridges stay on)",
@@ -2464,7 +2485,7 @@ Object.assign(LISTS, {
       "Menus wiped",
       "Chairs flipped onto the tables",
       "Cutlery replenished",
-      "Side plates and milkshake plates laid with black napkins",
+      "Side plates and napkins laid for opening",
       { id: 28, t: "Tables, chairs and service stations organised for opening" },
       { id: 33, t: "Card machines on charge" },
     ]),
@@ -2473,37 +2494,37 @@ Object.assign(LISTS, {
       "Empty sauce bottles replaced",
       "Napkin dispensers and napkins topped up",
     ]),
-    ...sect("Milkshake bar", [
+    ...sect("Dessert station", [
       "Desserts labelled and dated: opened today plus 2 days",
-      "Open items labelled: strawberry, Philadelphia cheese, raspberry syrup, whipped cream",
-      "Maraschino cherries labelled: 4 weeks",
+      "Open items labelled: sauces, soft cheese, whipped cream",
+      "Cocktail cherries labelled: 4 weeks",
       { id: 29, t: "Labels and dates checked: anything past its date binned" },
-      "Shake machine off (back button), ice cream drip tray cleaned",
+      "Ice cream machine off, drip tray cleaned",
       "Ice cream lids on, freezer shut",
-      "Shake station cleaned and sanitised, milkshake bar closed",
-      { id: 31, t: "Ice cream, shakers, cup holders, cups, spoons and straws topped up" },
-      { id: 32, t: "Shake station floor mopped" },
+      "Dessert station cleaned and sanitised",
+      { id: 31, t: "Ice cream, cups, spoons and straws topped up" },
+      { id: 32, t: "Dessert station floor mopped" },
     ]),
     ...sect("Terrace", [
       "Terrace closed: chairs, tables and umbrellas brought in",
       "Terrace door locked",
     ]),
     ...sect("Delivery", [
-      "Uber Eats and delivery tablets on charge at the kitchen pass",
+      "Delivery tablets on charge at the pass",
       "No delivery orders left waiting on the pass",
     ]),
     ...sect("Cleaning", [
       "Touch points wiped: door handles, card machines, host stand, fridges, counters",
       "Host station restocked and cleaned",
       "Floor swept and mopped",
-      { id: 30, t: "Fridges wiped and cleaned inside: sauces, desserts and milkshake bar" },
+      { id: 30, t: "Fridges wiped and cleaned inside: sauces and desserts" },
       "Toilets checked: paper, soap, nothing left behind",
       { t: "Toilets bleached, swept and mopped", days: [0, 1] },
       { id: 34, t: "Lost property bagged, dated and given to the duty manager" },
     ]),
     ...sect("Bins and stock", [
       "Bins emptied, fresh bin liners in, rubbish taken to the bin room",
-      "Bin room card put back in its place",
+      "Bin room locked, key back in its place",
       "Stock brought up from the cellar",
       { gone: 1 }, // was "Closing photos taken": the handover asks for them already
     ]),
@@ -2531,7 +2552,7 @@ if (!MODE_LISTS[mode]) mode = "bar";
 function setMode(m) { mode = m; store.set("mode", m); pane = defaultPane(); pullDraft(); renderTally(); if (cur === "tally") walkMaybe(m); }
 // Things that run out besides cocktails. Drinks come from the full list.
 const STOCK = {
-  "Beer lines": ["Corona", "Guinness", "Stella", "Goose Island", "Bud", "Signature Roadie"],
+  "Beer lines": ["Corona", "Guinness", "Stella", "Goose Island", "Bud"],
   "Bottled beer": ["Stella bottles", "Corona bottles", "Corona Cero", "San Miguel 0,0"],
   "Cider": ["Kopparberg Apple (draught)", "Kopparberg Strawberry & Lime (bottle)", "Kopparberg Mixed Fruit (bottle)"],
   "Soft drinks and mixers": ["Coke", "Coke Zero", "Diet Coke", "Coke bottles", "Coke Zero bottles", "Diet Coke bottles", "Red Bull", "Red Bull Sugarfree", "Crodino", "Tonic", "Light tonic", "Ginger beer", "Ginger ale", "Jarritos Guava", "Jarritos Mandarin", "Jarritos Pineapple", "Jarritos Grapefruit", "Jarritos Strawberry", "Jarritos Lime"],
@@ -2635,7 +2656,7 @@ function tallyText() {
     const who = groupsOf(k).filter(([g]) => g).map(([g, xs]) => { const w = secWho(k, xs.map(([i]) => i)); return !w.first ? "" : `- ${g}: ${!w.last || w.last === w.first ? `${openOf(k, xs.map(([i]) => i)).length ? "started" : "done"} by ${w.first}` : `started by ${w.first}, finished by ${w.last}`}`; }).filter(Boolean);
     return `${LISTS[k].title}: ${p.n} of ${p.of} done${p.skipped ? `, ${p.skipped} not needed tonight` : ""}${c ? `\nStarted ${hhmm(new Date(c.start))}, ${c.done ? "took" : "so far"} ${minsText(c.mins)}` : ""}${r ? `\n${runText(k)}` : ""}${items("Not done", ["todo", "doing"])}${items("Blocked", ["blocked"])}${items("Not needed tonight", ["cancelled"])}${who.length ? `\nWho did each part:\n${who.join("\n")}` : ""}`;
   };
-  return `Black Tap Soho ${mode} shift, ${day}\nRun by: ${LIVE.me}\n\n${MODE_LISTS[mode].map(list).join("\n\n")}\n\n${labelsReport()}\n\n86'd: ${outNow().size ? [...outNow()].join(", ") : "nothing"}\n\nNote for handover:\n${hoNote() || "None"}\n\nClosed by: ${closer || "(not picked)"}${noPhotos && !draftPhotos().length ? `\nNo closing photos: ${noPhotos}` : ""}${loggedLines().length ? `\n\nLogged tonight:\n${loggedLines().map((l) => `- ${l}`).join("\n")}` : ""}`;
+  return `Bar Book ${mode} shift, ${day}\nRun by: ${LIVE.me}\n\n${MODE_LISTS[mode].map(list).join("\n\n")}\n\n${labelsReport()}\n\n86'd: ${outNow().size ? [...outNow()].join(", ") : "nothing"}\n\nNote for handover:\n${hoNote() || "None"}\n\nClosed by: ${closer || "(not picked)"}${noPhotos && !draftPhotos().length ? `\nNo closing photos: ${noPhotos}` : ""}${loggedLines().length ? `\n\nLogged tonight:\n${loggedLines().map((l) => `- ${l}`).join("\n")}` : ""}`;
 }
 // The shift for the managers' WhatsApp group or email, so nobody needs the app to know where it stands: how each list
 // ended, then everything still open (not done, blocked, 86'd, labels, restocks, issues, guest issues), the handover
@@ -2676,7 +2697,7 @@ SHARE.shift = () => {
   const notDone = lists.reduce((n, k) => n + (runOf(k) ? progress(k).of - progress(k).n : 0), 0), lbN = toChange([mode]).length;
   const gaps = [!sent?.photos && dp < shots && !noPhotos && `${dp} of ${shots} closing photos`, notDone && `${plural(notDone, "closing job")} not done`,
     !closedBy().length && "Nobody picked under Closed by", lbN && `${plural(lbN, "date label")} not changed`].filter(Boolean);
-  return { gaps, what: `${sideName(mode)} shift`, link: appUrl(dp ? `#at=photos:${mode}` : sent ? `#at=rep:${sent.id}` : "#at=send"), photoN: dp || sent?.photos || 0, title: `Black Tap Soho \u00b7 ${sideName(mode)} shift \u00b7 ${dayName(shiftDay())}`, head: [], parts: [
+  return { gaps, what: `${sideName(mode)} shift`, link: appUrl(dp ? `#at=photos:${mode}` : sent ? `#at=rep:${sent.id}` : "#at=send"), photoN: dp || sent?.photos || 0, title: `Bar Book \u00b7 ${sideName(mode)} shift \u00b7 ${dayName(shiftDay())}`, head: [], parts: [
     { id: "sit", label: "S \u00b7 Situation", one: true, lines: head },
     { id: "bg", label: "B \u00b7 Background", one: true, lines: bg },
     // The closing list heading by heading, then what's left on each list. A list nobody started is left out unless
@@ -3221,7 +3242,7 @@ function morningHtml() {
 SHARE.morning = () => {
   const r = lastReport(); if (!r) return null;
   const h = handoverOf(r), out = [...outNow()].sort();
-  return { what: "Morning check", title: `Black Tap Soho · ${sideName(mode)} morning · ${dayName(shiftDay())}`,
+  return { what: "Morning check", title: `Bar Book · ${sideName(mode)} morning · ${dayName(shiftDay())}`,
     head: [`✅ Last night's handover checked${LIVE.me ? ` by ${LIVE.me}` : ""}`], parts: [
       { id: "next", label: "For the opener", one: true, lines: [...hoSplit(h.next), ...h.left].length ? [...hoSplit(h.next), ...h.left] : ["Nothing left"] },
       { id: "issues", label: "Still outstanding", one: true, lines: hoSplit(h.issues).length ? hoSplit(h.issues) : ["Nothing"] },
@@ -3231,10 +3252,10 @@ SHARE.morning = () => {
 const hoSplit = (v) => v.split("\n").map((x) => x.trim()).filter(Boolean);
 SHARE.order = () => {
   const xs = orderLines(lastReport()); if (!xs.length) return null;
-  return { what: "Order", title: `Black Tap Soho · ${sideName(mode)} order · ${dayName(shiftDay())}`,
+  return { what: "Order", title: `Bar Book · ${sideName(mode)} order · ${dayName(shiftDay())}`,
     head: ["To order or bring up today:"], parts: [{ id: "order", label: "Order", lines: xs }] };
 };
-SHARE.pars = () => ({ what: "Prep list", title: `Black Tap Soho · ${sideName(mode)} prep · ${dayName(shiftDay())}`,
+SHARE.pars = () => ({ what: "Prep list", title: `Bar Book · ${sideName(mode)} prep · ${dayName(shiftDay())}`,
   head: [busyDay() ? "Busy day pars" : "Today's pars"], parts: [{ id: "pars", label: "Prep to par", raw: true, lines: parsToday().map(([t, n]) => `⬜ ${t}: ${n}`) }] });
 // Before sign-off: every item still open tonight, and any list that's all done but not finished. Each one jumps to it.
 function stillToDoHtml() {
@@ -3254,12 +3275,12 @@ const nextBtn = (to, label) => `<button class="btn wide next" data-pane="${to}">
 /* ---------- Restocking from the cellar (logged in) ----------
    Ask for something, how much and where it's going. Anyone can take it on (or a manager gives it to someone), bring it
    up saying how much they moved, and whoever is there confirms how much arrived, so a request is never taken as proof
-   that it arrived. Nothing here changes a stock level: stock is counted in Nory. */
+   that it arrived. Nothing here changes a stock level: stock levels live in the count. */
 const UNIT = { each: ["", ""], bottle: ["bottle", "bottles"], case: ["case", "cases"], box: ["box", "boxes"], pack: ["pack", "packs"], bag: ["bag", "bags"], roll: ["roll", "rolls"], keg: ["keg", "kegs"], tub: ["tub", "tubs"] };
 const amt = (n, u) => `${n}${UNIT[u]?.[0] ? ` ${UNIT[u][n === 1 ? 0 : 1]}` : ""}`;
 // "2 Limes", "2 bags of Limes".
 const amtOf = (n, u, item) => (UNIT[u]?.[0] ? `${amt(n, u)} of ${item}` : `${n} ${item}`);
-const DEST = { up: "Upstairs bar", down: "Downstairs bar", shakes: "Milkshake bar", floor: "Floor" };
+const DEST = { up: "Main bar", down: "Second bar", shakes: "Dessert station", floor: "Floor" };
 const RS = { asked: "Waiting", given: "Given to someone", doing: "Being brought up", delivered: "Brought up", received: "Received", unavailable: "Not in the cellar", blocked: "Blocked", cancelled: "Cancelled" };
 const RS_OPEN = ["asked", "given", "doing", "blocked", "delivered"];
 const rsOpen = () => LIVE.restock.filter((r) => RS_OPEN.includes(r.status));
@@ -3335,7 +3356,7 @@ function moveRs(r, to) {
    wasn't changed can be traced. What's due tomorrow, today or overdue shows at the top of the side's first and last
    pages, on the dashboard and in Live, and goes in the closing report. A phone with the app shut isn't told: that needs
    a paid Firebase plan. */
-// Black Tap's own list of what each side dates once it's opened, by where it lives. Days are filled in only where the
+// The starter list of what each side dates once it's opened, by where it lives. Days are filled in only where the
 // venue's closing procedure already gives them (desserts opened today plus 2 days, cherries 4 weeks) or Bar Book's lists
 // had them (fruit sauces 14). Names are the team's own, so they match the labels on the boxes. Everything else waits for a manager to read "once opened, use within" on the pack.
 // Grouped by station: where on each side it lives, so the labels page reads like a walk round the bar or the floor.
@@ -3360,7 +3381,7 @@ const LABEL_IDEAS = {
     ["Floor fridge", [["Mayonnaise"], ["Ketchup"], ["Mustard"]]],
   ],
 };
-// Where a label lives: its own station, else where Black Tap's list puts its name, else Other.
+// Where a label lives: its own station, else where the starter list puts its name, else Other.
 const stationOf = (x) => x.station || (LABEL_IDEAS[x.side] || []).find(([, xs]) => xs.some(([n]) => n.toLowerCase() === x.item.toLowerCase()))?.[0] || "Other";
 const stationsOf = (side) => [...new Set([...(LABEL_IDEAS[side] || []).map(([g]) => g), ...LIVE.labels.filter((x) => x.side === side && x.station).map((x) => x.station)])];
 const LB_SIDES = Object.keys(MODE_LISTS);
@@ -3523,7 +3544,7 @@ function labelHist(x) {
   const by = new Map([...lbh.xs, ...LIVE.events.filter((e) => e.kind === "label" && e.ref === x.id)].map((e) => [e.id, e])), xs = [...by.values()].sort((a, b) => a.v - b.v);
   return `<div class="hist">${xs.map((e, n) => `<div class="s">${dayName(e.day)}, ${at(e)} · ${esc(e.name)} ${esc(labelText(e, xs[n - 1], true))}</div>`).join("")}</div>`;
 }
-// Setting up from Black Tap's list: every item this side hasn't added yet, ticked, with its days where they're known. A
+// Setting up from the starter list: every item this side hasn't added yet, ticked, with its days where they're known. A
 // manager fills in the rest from each pack (or unticks what this side doesn't keep) and adds them all in one go.
 const lbS = { open: null, off: {}, life: {} };
 const lbKey = (side, n) => `${side}|${n}`;
@@ -3533,7 +3554,7 @@ const ideaLife = (side, n, d) => lbS.life[lbKey(side, n)] ?? (d ? String(d) : fa
 function labelListHtml(side) {
   const left = ideasLeft(side); if (!left.length) return "";
   const n = left.reduce((k, [, xs]) => k + xs.length, 0), open = lbS.open ?? !sideLabels(side).length;
-  return `<details class="setup" id="lb-list"${open ? " open" : ""}><summary>Black Tap's list: ${n} not added yet</summary>
+  return `<details class="setup" id="lb-list"${open ? " open" : ""}><summary>Starter list: ${n} not added yet</summary>
     <p class="note">Everything the ${lower(sideName(side))} dates once it's opened. Days come from our own closing procedure first, then the maker's once-opened guidance (marked M). Change any of them to set the venue standard, fill in the blanks from the pack, untick anything this side doesn't keep, then add them. "typ." is only what it typically keeps: the pack always wins. <button class="linkbtn" data-fx-list>Look anything up</button></p>
     ${left.map(([g, xs]) => `<div class="mini">${esc(g)}</div>${xs.map(([it, d]) => {
       const k = lbKey(side, it);
@@ -3571,7 +3592,7 @@ function addLabel(side) {
   track(LIVE.api.label(null, "added", { item, side, life, on: lbF.on, station: lbF.station.trim().slice(0, 30) }), `${item} added. Everyone on the ${lower(sideName(side))} can see it`, "Not saved. Try again");
   Object.assign(lbF, { item: "", life: "", on: true, station: "" }); haptic(); renderTally();
 }
-// The side's labels under their stations, the stations in the order of Black Tap's list, each with how many to change.
+// The side's labels under their stations, the stations in the order of the starter list, each with how many to change.
 function labelsByStation(side) {
   const xs = sideLabels(side); if (!xs.length) return "";
   const order = [...stationsOf(side), "Other"], by = new Map(order.map((k) => [k, []]));
@@ -3619,7 +3640,7 @@ function labelsReport() {
 /* Closing photos: taken in the app or chosen from the phone's photos, and sent with the shift report. */
 // The shots the morning and the managers check, so a close is judged the same whoever does it.
 const PHOTO_SHOTS = { bar: ["Back bar and bottles", "Fridges, doors open", "Ice well, empty and open", "Glass washer, door open", "Bins and floor"],
-  floor: ["Tables and chairs", "Milkshake bar and freezer", "Fridges, doors open", "Host stand", "Toilets and floor"] };
+  floor: ["Tables and chairs", "Dessert station and freezer", "Fridges, doors open", "Host stand", "Toilets and floor"] };
 function photosHtml() {
   const n = draftPhotos().length, shots = PHOTO_SHOTS[mode] || PHOTO_SHOTS.bar;
   return `<div class="sec">Closing photos</div>
@@ -3677,7 +3698,7 @@ function renderTally() {
   if (!LIVE.me) {
     renderFootball();
     $("#shift-title").textContent = `${sideName(mode)} shift`; $("#shift-day").textContent = "";
-    $("#tally").innerHTML = `<p class="note">${!LIVE.api ? "The shift checklists need the team side, which needs signal the first time." : LIVE.uid && !LIVE.anon ? "Checking your account…" : "Join the team to use the checklists, the 86 board, restocking and handover. No login: pick your name and type the team code. Everyone on shift sees the same lists."}</p>${LIVE.api && (!LIVE.uid || LIVE.anon) ? `<div class="actions"><button class="btn pri" data-login>Join the team</button></div>` : ""}`;
+    $("#tally").innerHTML = `<p class="note">${!LIVE.api ? (teamOff() ? TEAM_OFF : "The shift checklists need the team side, which needs signal the first time.") : LIVE.uid && !LIVE.anon ? "Checking your account…" : "Join the team to use the checklists, the 86 board, restocking and handover. No login: pick your name and type the team code. Everyone on shift sees the same lists."}</p>${LIVE.api && (!LIVE.uid || LIVE.anon) ? `<div class="actions"><button class="btn pri" data-login>Join the team</button></div>` : ""}`;
     return;
   }
   freshNight();
@@ -3819,7 +3840,7 @@ $("#tally").addEventListener("click", async (e) => {
   if (hr) {
     const r = LIVE.reports.find((x) => x.id === hr.dataset.hoRead); if (!r || !LIVE.api || !LIVE.me) return toast("Join the team first");
     store.set("hoRead", r.id); renderTally(); haptic();
-    return track(LIVE.api.logSent("read", `${sideName(mode)} handover read`, `Black Tap Soho · ${sideName(mode)} morning · read the handover from ${handoverOf(r).by}, sent ${hhmm(new Date(ms(r.at)))}`), "Marked as read", "Not saved. Try again");
+    return track(LIVE.api.logSent("read", `${sideName(mode)} handover read`, `Bar Book · ${sideName(mode)} morning · read the handover from ${handoverOf(r).by}, sent ${hhmm(new Date(ms(r.at)))}`), "Marked as read", "Not saved. Try again");
   }
   const rp = e.target.closest("[data-rp-photos]"); if (rp) {
     const id = rp.dataset.rpPhotos, A = LIVE.api;
@@ -5368,7 +5389,7 @@ function renderInfo() {
     <p class="note">Clears everything the app keeps on this phone: favourites, My bar, My pay shifts, the tally, drafts, the language and look, and anything else saved on it. Then the app starts again as new. Nobody else's phone changes, and it can't be undone.</p>
     <label class="fld">Type ${CLEAR_WORD} to show you mean it<input id="cp-words" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"></label>
     <button class="btn danger wide" id="cp-go">Reset this phone</button>`, "clear")}
-    ${offlineReady ? `<p class="note">Offline ready ✓</p>` : ""}<p class="note">Data from the Soho build cards and blacktap.com, checked against the IBA recipes and Difford's Guide, last updated 4 November 2026. ${D.length} drinks, each with a step-by-step picture guide.</p>
+    ${offlineReady ? `<p class="note">Offline ready ✓</p>` : ""}<p class="note">Classic specs checked against the IBA official recipes and Difford's Guide, in UK 25 and 50 ml measures. Derek's Creations are original recipes. ${D.length} drinks, each with a step-by-step picture guide.</p>
     <p class="credit">Developed by <b>Charles Agyei II</b><br>© 2026. All rights reserved.</p>`;
 }
 keepOpen($("#v-info"), (e) => {
@@ -5438,7 +5459,7 @@ const FEATURES = [
     what: "Asking for stock from the cellar and following it until it arrives, and what's 86'd tonight, on every phone.",
     staff: "Ask for something, take a request on, bring it up, confirm it arrived, and 86 a drink or bring it back." },
   { g: "Stock", k: "count", n: "Stock", go: "count", team: 1, tour: 1,
-    what: "Its own tab: the count book on your phone, a barcode scanner, use-by dates and Add something new. Everything the bar and floor hold, place by place in shelf order, with totals for Nory, deliveries in, usage between counts, and a running-low heads-up before anything's an 86.",
+    what: "Its own tab: the count book on your phone, a barcode scanner, use-by dates and Add something new. Everything the bar and floor hold, place by place in shelf order, with totals, deliveries in, usage between counts, and a running-low heads-up before anything's an 86.",
     staff: "Tap an item: + for each full, sealed bottle, then the open one: None, ¼, ½ or ¾, and Confirm. ‹ Back goes back one. Same as last time is one tap; More has tenths, the scale and 📷 Photo check. Places are numbered and fold open one at a time, and a counted bottle says what's there (2 full · ½ open). Options: by place, by kind or A to Z, cl or ml first, which places are yours tonight, How to count and the tips. Can't find it? Find looks in every place, or 📷 Scan its barcode, or add it and count it straight away. 🎤 takes “Smirnoff two and a half”. Use-by shows what's due in the next 3 days: Changed it in one tap.",
     mgr: "Check barcodes the team has linked (they work straight away). Every bottle and pack comes with its size and estimated weights: weigh a sealed one once (Check it) and it's locked until you Unlock it. Set the size and weight of anything under More, Size and weight, on its line. Set up the count: the places in walking order, what's counted where and in what, and a running-low level and par per line." },
   { g: "Shift", k: "send", n: "Closing and handover", go: "send", team: 1, tour: 1,
@@ -5492,6 +5513,9 @@ const FEATURES = [
   { g: "Team", k: "people", n: "Who's on the team", go: "people", team: 1,
     what: "Every phone on the team. Managers unlock theirs with their own 4 digit code.",
     staff: "Share the Bar Book link, change your name, or leave.", mgr: "Take a lost phone or someone who has left off the team. Maintenance adds or removes the managers and their codes." },
+  { g: "Team", k: "newteam", n: "Set up a new team", go: "newteam",
+    what: "The first person on a new Bar Book sets up the team: the team code everyone types to join, and their own code as maintenance.",
+    staff: "Everyone else joins: Running a bar team? on the start screen, your name and the team code." },
 ];
 const navCols = () => ($("nav.tabs").style.gridTemplateColumns = `repeat(${[...$$("nav.tabs [data-tab]")].filter((b) => !b.hidden).length}, 1fr)`);
 // adm: managers only; own: Maintenance only.
@@ -5505,7 +5529,7 @@ function featHtml() {
   };
   return `<h2 id="sh-name" style="margin-top:12px">What's in Bar Book</h2>
     <p class="lead">The drinks, the shift and the team in one app, for the bar and floor. Here's every feature and what it's for.</p>
-    <p class="note">${LIVE.me ? "This phone is on the team, so everything here works." : "Without joining you get the drinks, the cocktail maker, Allergens, Practise, More (My pay is in there) and the WhatsApp tools. Join with the team code for the rest: no login or password."}</p>
+    <p class="note">${LIVE.me ? "This phone is on the team, so everything here works." : "Without joining you get the drinks, the cocktail maker, Allergens, Practise, More (My pay is in there) and the WhatsApp tools. Join with the team code for the rest, or set up a new team if you are the first: no login or password."}</p>
     <div class="actions"><button class="btn pri" id="tour-go">Take the tour (${tourSteps().length} steps)</button></div>
     ${(() => { const xs = featSorted(FEATURES); return [...new Set(xs.map((f) => f.g))].map((g) => `<div class="sec">${g}</div>${xs.filter((f) => f.g === g).map(card).join("")}`).join(""); })()}`;
 }
@@ -5540,6 +5564,7 @@ function openAt(where) {
   if (where === "siri") return setTimeout(openShortcuts, 60);
   if (where === "guest") return setTimeout(guestOpen, 60);
   if (where === "brief") return storyOpen();
+  if (where === "newteam") return setTimeout(openSetup, 60);
   if (where === "phone") { show("info"); return setTimeout(() => $("#set-phone")?.scrollIntoView({ block: "start" }), 60); }
   if (where === "clear") { pane = closeList(); show("tally"); return setTimeout(() => $("#tally .lt1")?.scrollIntoView({ block: "center" }), 60); }
   if (["drill", "quiz", "wrap", "phrases"].includes(where)) return funGo(where === "wrap" ? "home" : where === "phrases" ? "phr" : where);
@@ -5554,7 +5579,7 @@ document.addEventListener("click", (e) => { if (e.target.closest("[data-feat-ope
 document.addEventListener("click", (e) => { const g = e.target.closest("[data-goto]"); if (!g) return; e.preventDefault(); haptic(); if (!$("#sheet").hidden) hideSheet(); openAt(g.dataset.goto); scrollTo(0, 0); });
 /* The drinks search finds the app's pages too: "handover", "86", "pay" or "allergy" shows a Go to button above the
    drinks. Every word typed has to start one of the page's words, and a word needs 3 letters (86 is fine). */
-const PLACE_KW = { guest: "guest tourist customer foreign language translate translation talk speak phrases phrase book welcome hello greeting menu food check back how is the food dessert coffee tea goodbye allergy card", photos: "photos pictures camera gallery images", morning: "opening prep pars order today", lists: "closing close checklist tick", labels: "date labels use by expiry", stock: "86 out restock cellar run ran where kept fridge", count: "stock count stocktake notebook bottles weigh weight size ml cl millilitres litres set size bottle size scale grams delivery usage nory inventory barcode scan scanner use-by useby expiry expiring expires add new item",
+const PLACE_KW = { newteam: "set up new team create start owner maintenance first time register sign up account login", guest: "guest tourist customer foreign language translate translation talk speak phrases phrase book welcome hello greeting menu food check back how is the food dessert coffee tea goodbye allergy card", photos: "photos pictures camera gallery images", morning: "opening prep pars order today", lists: "closing close checklist tick", labels: "date labels use by expiry", stock: "86 out restock cellar run ran where kept fridge", count: "stock count stocktake notebook bottles weigh weight size ml cl millilitres litres set size bottle size scale grams delivery usage nory inventory barcode scan scanner use-by useby expiry expiring expires add new item",
   send: "handover hand over closing report", ask: "managers day off holiday swap complaint", incident: "accident injury first aid", issues: "fault broken fix repair",
   tell: "app feedback bug", quick: "whatsapp send late sick report", call: "phone numbers emergency", people: "team code join leave link",
   pay: "wages tronc payslip tax hours salary", allergens: "allergy nuts gluten milk dairy", practice: "practice quiz flashcards test", sheets: "print laminate", spin: "wheel", rate: "rate shift",
@@ -5595,7 +5620,7 @@ const ms = (t) => (t ? t.toMillis() : Date.now());
 const when = (t) => `<b class="dt">${stamp(new Date(ms(t)))}</b>`;
 SHARE.out = () => {
   const out = [...outNow()].sort(); if (!out.length) return null;
-  return { what: "The 86 list", title: `Black Tap Soho 86 list \u00b7 ${dayName(shiftDay())} \u00b7 ${hhmm(new Date())}`,
+  return { what: "The 86 list", title: `Bar Book 86 list \u00b7 ${dayName(shiftDay())} \u00b7 ${hhmm(new Date())}`,
     head: [`\ud83d\udeab ${plural(out.length, "thing")} out tonight`],
     parts: [
       { id: "out", label: "86'd", lines: out.map((n) => `${n}${outByText(n) ? `, by ${outByText(n)}` : ""}`) },
@@ -5639,7 +5664,7 @@ let myName = store.get("me", ""), teamCode = store.get("team", "");
 // longer join: the address is tidied and the Join screen asks for the code.
 if (/^#join=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
 const appLink = () => `${location.origin}${location.pathname}`;
-// Up to four seniors (Hassan, Ilias, Artur, Sarul) unlock with their own code (role "manager" in the data), and so does
+// Up to four seniors unlock with their own code (role "manager" in the data), and so does
 // maintenance (the owner). Everything sent "to the seniors" reaches all of them and the owner.
 let joining = false, joinErr = store.get("kicked", false) ? "You were taken off the team on this phone. Type the team code to join again." : "";
 function autoJoin() {
@@ -5662,7 +5687,7 @@ function openWho() {
   lastFocus = document.activeElement;
   $("#sheet").innerHTML = `<div class="sheet-top"><div class="bar1"><button class="back" id="sh-close">\u2039 Back</button><span class="t">${sharedDev ? "Who's using the iPad?" : "Your name"}</span><span></span></div></div>
     <p class="note">Tap your name. What you tick, 86 or log from now on is saved under it.</p>${nameChips(LIVE.me || myName, "data-who")}
-    <label class="fld">Someone else<input id="who-other" maxlength="30" autocomplete="given-name" placeholder="Your first name" translate="no"></label>
+    <label class="fld">${allStaff().length ? "Someone else" : "Your first name"}<input id="who-other" maxlength="30" autocomplete="given-name" placeholder="Your first name" translate="no"></label>
     <button class="btn pri wide" id="who-go">That's me</button>`;
   showSheet(false); $("#sheet").scrollTop = 0;
 }
@@ -5680,7 +5705,40 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#who-go")) return whoPick($("#who-other")?.value);
   if (e.target.closest("[data-who-open]")) { haptic(); openWho(); }
 });
-const nameChips = (pick, attr) => Object.entries({ Managers: STAFF.mgr, Bar: STAFF.bar, Floor: STAFF.floor }).map(([g, ns]) =>
+/* Setting up a new team: the first person on a new Bar Book becomes maintenance (the owner). They pick the team code
+   everyone types to join and their own 4 number code. Once a team exists the server refuses this, so it can't be used
+   to take over a team. */
+function openSetup() {
+  lastFocus = document.activeElement;
+  const off = !LIVE.api;
+  $("#sheet").innerHTML = `<div class="sheet-top"><div class="bar1"><button class="back" id="sh-close">\u2039 Back</button><span class="t">Set up a new team</span><span></span></div></div>
+    ${off ? `<p class="note warn" role="alert">The team side isn't switched on in this copy of Bar Book yet, so a team can't be set up here. The drinks all work.</p>` : ""}
+    <p class="note">You become maintenance: you set the team code, add up to four managers with their own codes, and change the closing lists. Only the first person on a new Bar Book can do this.</p>
+    <label class="fld">Your first name<input id="su-name" maxlength="30" autocomplete="given-name" translate="no" value="${esc(myName)}"></label>
+    <label class="fld">Team code for everyone: 4 to 8 numbers<input id="su-team" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></label>
+    <label class="fld">Your own code: 4 numbers, only for you<input id="su-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
+    <button class="btn pri wide" id="su-go"${off ? " disabled" : ""}>Create the team</button>
+    <p class="note">Give the team code in person, never in a message. Everyone else opens Bar Book, taps Running a bar team?, types their name and the code.</p>`;
+  showSheet(false); $("#sheet").scrollTop = 0; $("#sh-close").focus();
+}
+const WEAK_CODE = /^(\d)\1+$|^(?:0123|1234|2345|3456|4567|5678|6789|9876|8765|4321)/;
+document.addEventListener("click", (e) => {
+  const go = e.target.closest("#su-go"); if (!go || !LIVE.api) return;
+  const n = val("#su-name").split(/\s+/)[0], c = val("#su-team"), pin = val("#su-pin");
+  if (!n) return toast("Type your first name");
+  if (rude(n)) return toast(RUDE);
+  if (!/^[0-9]{4,8}$/.test(c)) return toast("The team code is 4 to 8 numbers");
+  if (!/^[0-9]{4}$/.test(pin)) return toast("Your own code is 4 numbers");
+  if (c === pin) return toast("Use a different number for your own code");
+  if (WEAK_CODE.test(c) && !confirm("That team code is one of the first anyone would guess. Use it anyway?")) return;
+  busy(go, "Setting up…", LIVE.api.createTeam(n, c, pin).then(() => {
+    myName = n; store.set("me", n); teamCode = c; store.set("team", c); store.set("kicked", false); joinErr = "";
+    store.set("codeNames", [...new Set([...store.get("codeNames", []), n])]);
+    closeSheet(); haptic(); show("notices");
+    toast("Your team is set up and you're maintenance. Add managers under People and codes");
+  }, (er) => toast(er.message)));
+});
+const nameChips = (pick, attr) => Object.entries({ Managers: STAFF.mgr, Bar: STAFF.bar, Floor: STAFF.floor }).filter(([, ns]) => ns.length).map(([g, ns]) =>
   `<div class="mini">${g}</div><div class="recent" translate="no">${ns.map((n) => `<button class="chip" ${attr}="${esc(n)}" aria-pressed="${n === pick}">${esc(n)}</button>`).join("")}</div>`).join("");
 // Names that have their own code (the managers, and maintenance once this phone has seen the team's list), so the
 // start screen asks for it.
@@ -5690,7 +5748,7 @@ const hasCode = (n) => !!n && codeNames().has(n.toLowerCase());
 function renderWelcomeName() {
   const box = $("#w-name"); if (!box || (box.contains(document.activeElement) && document.activeElement.tagName === "INPUT")) return;
   const pick = myName && !box.dataset.edit && !sharedDev ? `<div class="whi"><span class="wav" aria-hidden="true" translate="no">${esc([...myName][0].toUpperCase())}</span><b>Hi <span translate="no">${esc(myName)}</span></b><button class="linkbtn" id="w-notme">Not you?</button></div>`
-    : `<p class="wme">${sharedDev ? "Shared iPad: who's using it?" : "Who are you?"}</p>${nameChips(myName, "data-w-name")}<label class="fld">Someone else<input id="w-other" maxlength="30" autocomplete="given-name" placeholder="Your first name" translate="no"></label>`;
+    : `<p class="wme">${sharedDev ? "Shared iPad: who's using it?" : "Who are you?"}</p>${nameChips(myName, "data-w-name")}<label class="fld">${allStaff().length ? "Someone else" : "Your first name"}<input id="w-other" maxlength="30" autocomplete="given-name" placeholder="Your first name" translate="no"></label>`;
   const joined = LIVE.me || (LIVE.uid && !LIVE.anon), code = !joined && !teamCode && LIVE.api;
   const mine = myName && hasCode(myName) && !LIVE.admin && LIVE.api;
   box.innerHTML = pick + (code || mine ? `<div class="wcodes">${code ? `<label class="fld">Team code<input id="w-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="Ask a manager"></label>` : ""}
@@ -5758,7 +5816,7 @@ const RUDE = "That has a slur in it, so it can't go out. Quoting what someone sa
 
 /* ---------- What's new for the seniors and the owner ----------
    No messaging inside the app: the team talks face to face and sends on WhatsApp. The Team tab's badge counts what's
-   waiting for the person: new asks for the seniors and the owner, and new Tell Derek notes for the owner. */
+   waiting for the person: new asks for the seniors and the owner, and new app feedback for the owner. */
 const newAsks = () => (LIVE.admin ? LIVE.asks.filter((a) => a.status === "new") : []);
 const newTells = () => (LIVE.owner ? LIVE.tells.filter((a) => a.status === "new") : []);
 // When this phone last left the Team page, and the time before that (what "Since you were last here" counts from).
@@ -5789,7 +5847,7 @@ function askHtml() {
   return `<p class="note">Only the managers see these, not the rest of the team. For things the team shouldn't share with the managers, use Team only below.</p>
     <div class="recent">${Object.entries(ASK).map(([k, t]) => `<button class="chip" data-ask-kind="${k}" aria-pressed="${askF.kind === k}">${t}</button>`).join("")}</div>
     ${["dayoff", "swap"].includes(askF.kind) ? `<label class="fld">Which day or days<input data-ask="when" maxlength="60" value="${esc(askF.when)}" placeholder="Sat 22 Nov, or 1 to 3 Dec"></label>` : ""}
-    <label class="fld">${askF.kind === "complaint" ? "What happened" : "Message"}<textarea data-ask="text" rows="3" maxlength="2000" placeholder="${{ dayoff: "Family wedding, I can swap with Pema", complaint: "Say what happened, when, and who was there", fault: "Glass washer leaking again", fix: "Bar stool wobbles at table 4" }[askF.kind] || ""}">${esc(askF.text)}</textarea></label>
+    <label class="fld">${askF.kind === "complaint" ? "What happened" : "Message"}<textarea data-ask="text" rows="3" maxlength="2000" placeholder="${{ dayoff: "Family wedding, I can swap with Alex", complaint: "Say what happened, when, and who was there", fault: "Glass washer leaking again", fix: "Bar stool wobbles at table 4" }[askF.kind] || ""}">${esc(askF.text)}</textarea></label>
     <p class="note">Keep health, home and bank details out of it: tell a manager those in person.</p>
     <label class="check"><input type="checkbox" data-ask="anon"${askF.anon ? " checked" : ""}> Send it anonymously</label>
     ${askF.anon ? `<p class="note">No name and no phone id go with it, and you won't see a reply here. In a small team the managers might still guess who sent it from what it says.</p>` : ""}
@@ -5809,7 +5867,7 @@ function incHtml() {
   return `<p class="warnbox"><b>Write it in the venue's accident book and tell the duty manager straight away.</b> Bar Book doesn't keep this record: it only helps you write it and send it. Serious injuries may have to be reported to the council or the HSE (RIDDOR); the manager decides that.</p>
     <div class="recent">${Object.entries(INC).map(([k, t]) => `<button class="chip" data-inc-kind="${k}" aria-pressed="${incF.kind === k}">${t}</button>`).join("")}</div>
     <div class="two even"><label class="fld">Time<input data-inc="time" type="time" value="${esc(incF.time)}"></label><label class="fld">Where<input data-inc="where" maxlength="80" value="${esc(incF.where)}" placeholder="Bar, table 12, stairs…"></label></div>
-    <label class="fld">Who was involved<input data-inc="who" maxlength="200" value="${esc(incF.who)}" placeholder="Guest at table 12, Kadir (bar)"></label>
+    <label class="fld">Who was involved<input data-inc="who" maxlength="200" value="${esc(incF.who)}" placeholder="Guest at table 12, Sam (bar)"></label>
     <label class="fld">What happened<textarea data-inc="what" rows="3" maxlength="1500" placeholder="Just the facts, in order">${esc(incF.what)}</textarea></label>
     <label class="fld">What was done about it<textarea data-inc="done" rows="2" maxlength="800" placeholder="Area cleared, ice pack given, guest left with a friend…">${esc(incF.done)}</textarea></label>
     <label class="fld">Witnesses (optional)<input data-inc="witnesses" maxlength="200" value="${esc(incF.witnesses)}"></label>
@@ -5823,7 +5881,7 @@ function incHtml() {
 const tickBox = (b) => (b ? "✅" : "⬜");
 const incText = () => [`${INC[incF.kind]} at ${incF.time || "?"}${incF.where ? `, ${incF.where}` : ""}`, incF.who && `Who: ${incF.who}`, `What happened: ${incF.what || "?"}`, incF.done && `What was done: ${incF.done}`,
   incF.witnesses && `Witnesses: ${incF.witnesses}`].filter(Boolean).join("\n");
-SHARE.incident = () => ({ what: "Incident or accident", title: `⚠️ ${INC[incF.kind]} · Black Tap Soho · ${dayName(shiftDay())}`,
+SHARE.incident = () => ({ what: "Incident or accident", title: `⚠️ ${INC[incF.kind]} · Bar Book · ${dayName(shiftDay())}`,
   head: [`${incF.time || "?"}${incF.where ? ` · ${incF.where}` : ""}${LIVE.me || myName ? ` · from ${LIVE.me || myName}` : ""}`],
   parts: [
     { id: "who", label: "Who was involved", one: true, lines: incF.who ? [incF.who] : [] },
@@ -5883,7 +5941,7 @@ function issuesHtml() {
    Each builder gives the Send page a message: WhatsApp, email, the share sheet, copy, print or a picture. */
 SHARE.restock = () => {
   const o = rsOpen().sort((a, b) => ms(a.askedAt) - ms(b.askedAt)); if (!o.length) return null;
-  return { what: "Restock list", title: `Black Tap Soho restock · ${dayName(shiftDay())} · ${hhmm(new Date())}`,
+  return { what: "Restock list", title: `Bar Book restock · ${dayName(shiftDay())} · ${hhmm(new Date())}`,
     head: [`📦 ${plural(o.length, "thing")} to come up from the cellar`],
     parts: Object.entries(DEST).map(([k, t]) => ({ id: k, label: t, opt: true, lines: o.filter((r) => r.dest === k)
       .map((r) => `${r.item}: ${amt(r.qty, r.unit)}, ${lower(RS[r.status])}${r.who && ["given", "doing"].includes(r.status) ? ` (${r.who})` : ""}`) })) };
@@ -5892,7 +5950,7 @@ SHARE.labels = (side = mode) => {
   const xs = LIVE.labels.filter((x) => x.on && x.side === side); if (!xs.length) return null;
   const open = xs.filter((x) => x.state === "open" && x.useBy).sort((a, b) => a.useBy.localeCompare(b.useBy)), due = labelsDue([side]);
   const now = toChange([side]), soon = due.filter((x) => !now.includes(x));
-  return { what: "Date labels", title: `Black Tap Soho ${lower(sideName(side))} date labels · ${dayName(shiftDay())}`,
+  return { what: "Date labels", title: `Bar Book ${lower(sideName(side))} date labels · ${dayName(shiftDay())}`,
     head: [now.length ? `🚨 ${URGENT(now.length)}` : soon.length ? `🏷️ ${plural(soon.length, "label")} due tomorrow` : "✅ No date labels due"],
     parts: [
       { id: "now", label: "URGENT: change now", lines: now.map((x) => `${x.item}: ${lower(LB_DUE[labelDue(x)][0])}, use by ${dayName(x.useBy)}`) },
@@ -5901,7 +5959,7 @@ SHARE.labels = (side = mode) => {
       { id: "keeps", label: "How long each keeps", off: true, lines: xs.filter((x) => x.life).map((x) => `${x.item}: ${plural(x.life, "day")}`) },
     ] };
 };
-SHARE.contacts = () => ({ what: "Who to call", title: "Black Tap Soho · who to call",
+SHARE.contacts = () => ({ what: "Who to call", title: "Bar Book · who to call",
   head: [], parts: [
     { id: "ours", label: "Our numbers", lines: LIVE.contacts.map((c) => `${c.t}${c.n ? ` (${c.n})` : ""}: ${c.p}`) },
     { id: "uk", label: "In an emergency", lines: CALL_UK.map(([p, t]) => `${t}: ${p}`) },
@@ -5945,14 +6003,14 @@ SHARE.report = (id) => {
 SHARE.games = () => {
   const today = ukDay(Date.now()), xs = LIVE.fixtures.filter((x) => x.day >= today).sort((a, b) => (a.day + a.ko).localeCompare(b.day + b.ko));
   if (!xs.length) return null;
-  return { what: "Games on", title: "⚽ Games on at Black Tap Soho", head: [],
+  return { what: "Games on", title: "⚽ Games on today", head: [],
     parts: [...new Set(xs.map((x) => x.day))].map((d) => ({ id: d, label: d === today ? "Today" : dayName(d), one: true,
       lines: xs.filter((x) => x.day === d).map((x) => `${x.ko} ${x.home} v ${x.away}${x.comp ? `, ${x.comp}` : ""}${x.channel ? ` (${x.channel})` : ""}`) })) };
 };
 SHARE.allergen = (n = alSel) => {
   const a = ALLERGENS.find((x) => x[0] === n); if (!a) return null;
   const rows = D.filter((d) => alHit(d, a[1]));
-  return { what: `${n} allergen list`, title: `Black Tap Soho · drinks with ${n.toLowerCase()}`, head: [`${plural(rows.length, "drink")} on our specs`],
+  return { what: `${n} allergen list`, title: `Bar Book · drinks with ${n.toLowerCase()}`, head: [`${plural(rows.length, "drink")} on our specs`],
     parts: [{ id: "drinks", label: "Drinks", lines: rows.map((d) => d.name) }],
     tip: "Always check the venue's allergen matrix and the bottle labels: they are the final word." };
 };
@@ -5972,7 +6030,7 @@ SHARE.pay = () => {
 };
 SHARE.issues = () => {
   const o = openIssues().sort((a, b) => ms(a.at) - ms(b.at)), u = o.filter((x) => x.urgent);
-  return { what: "Open issues", title: `Black Tap Soho issues · ${dayName(shiftDay())}`,
+  return { what: "Open issues", title: `Bar Book issues · ${dayName(shiftDay())}`,
     head: [o.length ? `${u.length ? "⚠️" : "🔧"} ${o.length} open${u.length ? `, ${u.length} urgent` : ""}` : "✅ No open issues"],
     parts: [
       { id: "urgent", label: "Urgent", lines: u.flatMap(issueLines) },
@@ -5983,7 +6041,7 @@ SHARE.issues = () => {
 // One issue, for whoever fixes it: the engineer, a contractor or the landlord, with a photo added on the Send page.
 SHARE.issue = (id) => {
   const x = LIVE.issues.find((i) => i.id === id); if (!x) return null;
-  return { what: "An issue", title: `${x.urgent ? "Urgent: " : ""}${x.title} · Black Tap Soho`,
+  return { what: "An issue", title: `${x.urgent ? "Urgent: " : ""}${x.title} · Bar Book`,
     head: [`${AREA[x.area] || "Other"}, raised ${stamp(new Date(ms(x.at)))}`, x.status === "fixed" ? "Fixed" : x.status === "taken" && x.who ? `${x.who} is on it` : "Nobody on it yet"],
     parts: [{ id: "detail", label: "More detail", one: true, lines: x.detail ? [x.detail] : [] }],
     notePh: "When can you come?", tip: "Add a photo of it, so whoever fixes it knows what to bring." };
@@ -6144,7 +6202,7 @@ function saveNames(next, ok) {
 const SA_MINS = 15;
 let saBackupAt = 0;
 const saReady = () => Date.now() - saBackupAt < SA_MINS * 6e4;
-const SA_GOES = "every 86 and the 86 log, closing ticks and procedures, handovers and drafts, closing reports and every photo, Log it lines, restocks, stock counts and deliveries, issues, the inbox and Tell Derek, everything sent, closing times, Seen by, quiz and drill scores and sign-offs. Open date labels go back to not opened";
+const SA_GOES = "every 86 and the 86 log, closing ticks and procedures, handovers and drafts, closing reports and every photo, Log it lines, restocks, stock counts and deliveries, issues, the inbox and app feedback, everything sent, closing times, Seen by, quiz and drill scores and sign-offs. Open date labels go back to not opened";
 const SA_STAYS = "the team and everyone's codes, the drinks, the closing lists, date labels and their shelf lives, added items, barcodes, the stock count setup and reference photos, drink photos and videos, names, numbers, venue times and the football";
 function startAgainHtml() {
   return `<div class="h3" id="sa-h">Start again</div><p class="note">After testing: wipes everything the team has logged, on every phone, so Bar Book starts fresh. <b>Goes for good:</b> ${SA_GOES}. <b>Stays:</b> ${SA_STAYS}.</p>
@@ -6156,7 +6214,7 @@ async function saBackup(btn) {
   btn.disabled = true; btn.textContent = "Reading everything…";
   try {
     const data = await LIVE.api.backupAll();
-    await mgSaveFile(`bar-book-before-start-again-${shiftDay()}.json`, "application/json", mgJson({ app: "Black Tap Bar Book", kind: "backup", version: BUILD, made: new Date().toISOString(), by: LIVE.me, data }));
+    await mgSaveFile(`bar-book-before-start-again-${shiftDay()}.json`, "application/json", mgJson({ app: "Bar Book", kind: "backup", version: BUILD, made: new Date().toISOString(), by: LIVE.me, data }));
     saBackupAt = Date.now(); store.set("lastBackup", saBackupAt); toast("Backup saved. Now step 2");
   } catch { toast("Couldn't read everything. Check your signal and try again"); }
   renderCard("mgr");
@@ -6236,7 +6294,7 @@ SHARE.tonight = () => {
     { id: "logged", label: "Logged tonight", lines: ["bar", "floor"].flatMap((sd) => loggedLines(sd).map((l) => `${sideName(sd)}: ${l}`)) },
     { id: "team", label: "On the team", one: true, lines: [plural(LIVE.staff.length, "phone")], off: true },
   );
-  return { what: "Tonight's report", title: `Black Tap Soho · tonight · ${dayName(shiftDay())} ${hhmm(new Date())}`,
+  return { what: "Tonight's report", title: `Bar Book · tonight · ${dayName(shiftDay())} ${hhmm(new Date())}`,
     head: [[out.length && `🚫 ${out.length} 86'd`, iss.length && `🔧 ${plural(iss.length, "open issue")}`, notDone.length && `⚠️ ${notDone.length} not done`].filter(Boolean).join(" · ") || "✅ All clear so far"],
     parts: rows };
 };
@@ -6379,7 +6437,7 @@ addEventListener("pagehide", saveDrafts);
 // On opening, a reminder of anything left half done.
 setTimeout(() => { const ds = Object.keys(DRAFTS).filter(drafted).map((k) => DRAFTS[k].n); if (ds.length) toast(`Unfinished draft: ${ds.join(", ")}`); }, 600);
 function topHtml() {
-  if (!LIVE.api) return `<p class="note">The team side needs signal the first time.</p>`;
+  if (!LIVE.api) return `<p class="note">${teamOff() ? TEAM_OFF : "The team side needs signal the first time."}</p>`;
   if (LIVE.admin) return `<p class="note acct"><span><b translate="no">${esc(LIVE.me)}</b> · ${ROLE[LIVE.role]}</span><button class="linkbtn" data-send="team">Share the Bar Book link</button>${LIVE.pin ? `<button class="linkbtn" id="tm-lock">Lock</button>` : `<button class="linkbtn" id="tm-leave">Log out</button>`}</p>`;
   if (LIVE.me) return `<p class="note acct"><span><b translate="no">${esc(LIVE.me)}</b> · ${sideName(mode)}</span><button class="linkbtn" id="tm-rename">${sharedDev ? "Switch person" : "Change name"}</button><button class="linkbtn" data-send="team">Share the Bar Book link</button><button class="linkbtn" id="tm-leave">Leave</button></p>`;
   const busyNow = joining || (LIVE.uid && LIVE.anon && myName && teamCode && !joinErr);
@@ -6390,7 +6448,8 @@ function topHtml() {
     <div class="mini">Who are you?</div>${nameChips(myName, "data-j-name")}
     <label class="fld">Or type your first name (first name only)<input id="j-name" maxlength="30" value="${esc(allStaff().includes(myName) ? "" : myName)}" translate="no"></label>
     <label class="fld">Team code<input id="j-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" value="${esc(teamCode)}"></label>
-    <button class="btn pri wide" id="j-go">Join</button>`}</div>
+    <button class="btn pri wide" id="j-go">Join</button>
+    <p class="note">First one on your team? <button class="linkbtn" data-goto="newteam">Set up a new team</button></p>`}</div>
     <details class="setup"><summary>Maintenance code locked? Password</summary>
       <label class="fld">Username<input id="l-user" autocapitalize="none" autocomplete="username" spellcheck="false"></label>
       <label class="fld">Password<input id="l-pw" type="password" autocomplete="current-password"></label>
@@ -6870,10 +6929,15 @@ if (autoBack) $("#welcome").remove();
 else {
   const w = $("#welcome"); w.hidden = false; document.body.style.overflow = "hidden";
   $("#w-lang").innerHTML = langOptions(); renderWelcomeName();
+  $("#w-n").textContent = D.length;
+  // A phone that's already on a team opens with the team part showing; a new one leads with the drinks.
+  if (teamCode || myName || sharedDev) $("#w-team").open = true;
   w.addEventListener("click", (e) => {
+    const su = e.target.closest("#w-setup");
+    if (su) { haptic(); document.body.style.overflow = ""; w.classList.add("bye"); setTimeout(() => w.remove(), 300); setMode("bar"); show("notices"); return openSetup(); }
     const b = e.target.closest("[data-start]"); if (!b) return;
-    // Bar or Floor with codes typed: join and unlock in the background. Rapid fire and Drinks go straight in.
-    if (!b.dataset.rapid && !b.dataset.drinks) {
+    // Bar or Floor with codes typed: join and unlock in the background. Rapid fire, Drinks and Make go straight in.
+    if (!b.dataset.rapid && !b.dataset.drinks && !b.dataset.make) {
       const c = $("#w-code")?.value.trim() || "", pin = $("#w-pin")?.value.trim() || "";
       if (c && !/^[0-9]{4,8}$/.test(c)) return toast("The team code is 4 to 8 numbers");
       if (pin && !/^[0-9]{4}$/.test(pin)) return toast("Your own code is 4 numbers");
@@ -6892,6 +6956,7 @@ else {
     if (b.dataset.ipad || (stationOn && !b.dataset.rapid)) show("station");
     else if (b.dataset.rapid) show("rapid");
     else if (b.dataset.drinks) show("drinks");
+    else if (b.dataset.make) show("make");
     else if (mode !== "bar") show("tally");
   });
 }

@@ -1,5 +1,5 @@
 rules_version = '2';
-// Black Tap Bar Book: Firestore security rules, version 3 (staff app, 15 November 2026).
+// Bar Book: Firestore security rules, version 4 (team side, 9 December 2026).
 //
 // Everyone joins the same way, then a manager or maintenance picks their name and types their own code (17 November 2026):
 // - Every phone signs in anonymously (Firebase gives it an id, nothing is typed) and joins by typing the team code (4 to
@@ -18,12 +18,14 @@ rules_version = '2';
 //   senior off (deleting seniors/{id}) takes every phone they unlocked back to staff powers at once.
 // - The owner (maintenance) unlocks the same way with their own 4 digit code, kept under the fixed id 'owner'
 //   (seniors/owner and pins/owner, counted and locked like the seniors'): the phone becomes
-//   staff/{uid} = {name, role: 'owner', code, at, pin: 'owner'}. The owner's username and password login (made at
-//   first-time setup, 25 October 2026) stays only as the way back in if the owner's code is locked:
-//   staff/{uid} = {name, username, role: 'owner'} with no pin, with usernames/{username} pointing the login at it.
+//   staff/{uid} = {name, role: 'owner', code, at, pin: 'owner'}. An older install may also have an owner username and
+//   password login (staff/{uid} = {name, username, role: 'owner'} with no pin): it still works as the way back in.
+// - Setting up a new team (9 December 2026): on a project with no owner and no team code yet, the first phone that asks
+//   becomes the owner. In one write it saves config/team {code}, seniors/owner and pins/owner (its own code) and its own
+//   staff/{uid} as the owner. Once seniors/owner or config/team exists, nobody else can do it again.
 //
 // Team only: rate the shift is copied to sent/ with no uid and no name when it's sent, like everything sent from the
-// app. Anything written here can be read by the seniors and the owner, except Tell Derek (tells/), which only the
+// app. Anything written here can be read by the seniors and the owner, except Tell the owner (tells/), which only the
 // owner reads.
 //
 // Anything not matched below is denied, including every collection that isn't listed.
@@ -85,14 +87,26 @@ service cloud.firestore {
     // The build writes a fingerprint of this file here (src/site.js). Maintenance's phone asks for rulesv/{its build's
     // fingerprint}: refused means the rules published in the console are older than the app. Nothing is stored here.
     match /rulesv/{v} {
-      allow get: if signedIn() && v == 'd2090f0806c5'; // RULES-FINGERPRINT
+      allow get: if signedIn() && v == '3b5773a07149'; // RULES-FINGERPRINT
+    }
+
+    // ---------- Setting up a new team ----------
+    // Only while the project has no owner and no team code. The four records go in one write, and each one checks the
+    // others as they will be after it, so a half-made team can't happen and a second phone can't take over.
+    function freshTeam() {
+      return signedIn() && !exists(seniorDoc('owner')) && !exists(/databases/$(database)/documents/config/team);
+    }
+    function settingUp() {
+      let me = getAfter(staffDoc(request.auth.uid)).data;
+      return freshTeam() && me.role == 'owner' && me.pin == 'owner' && me.code == getAfter(/databases/$(database)/documents/config/team).data.code
+        && me.name == getAfter(seniorDoc('owner')).data.name && existsAfter(pinDoc('owner'));
     }
 
     // ---------- Joining the team ----------
     // config/team {code}: no phone can read it; the rules compare against it. The owner can set a new one from the app.
     match /config/{id} {
       allow read: if false;
-      allow create, update: if id == 'team' && isOwner() && exactly(['code']) && incoming().code is string && incoming().code.matches('[0-9]{4,8}');
+      allow create, update: if id == 'team' && (isOwner() || settingUp()) && exactly(['code']) && incoming().code is string && incoming().code.matches('[0-9]{4,8}');
     }
     // The team's count of guesses at the team code. Anyone signed in reads it, so the join screen can say when the next
     // try is allowed. A guess adds 1 (with this phone's guess saved in joins/{uid} in the same write), a right join sets
@@ -151,7 +165,8 @@ service cloud.firestore {
     match /staff/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
       allow list: if isMember();
-      allow create: if validJoin(uid) && countedJoin(uid);
+      allow create: if (validJoin(uid) && countedJoin(uid))
+        || (request.auth.uid == uid && exactly(['name', 'role', 'code', 'at', 'pin']) && reqText(incoming().name, 30) && incoming().at == request.time && settingUp());
       allow update: if (validJoin(uid) && !passwordOwner(resource) && (sameCode() || countedJoin(uid))) || validUnlock(uid);
       allow delete: if !passwordOwner(resource)
         && ((signedIn() && request.auth.uid == uid) || (resource.data.role == 'staff' && isManager()) || isOwner());
@@ -188,13 +203,14 @@ service cloud.firestore {
     }
     match /seniors/{id} {
       allow read: if isMember();
-      allow create: if seniorSet() && id.matches('[a-z0-9-]{1,30}') && existsAfter(pinDoc(id));
+      allow create: if (seniorSet() && id.matches('[a-z0-9-]{1,30}') && existsAfter(pinDoc(id)))
+        || (id == 'owner' && exactly(['name', 'tries', 'lastTry']) && reqText(incoming().name, 30) && incoming().tries == 0 && incoming().lastTry == request.time && settingUp());
       allow update: if seniorSet() || guessCounted(id) || rightCode(id);
       allow delete: if isOwner() && !existsAfter(pinDoc(id));
     }
     match /pins/{id} {
       allow read: if isOwner();
-      allow create, update: if isOwner() && exactly(['salt', 'hash']) && incoming().salt is string && incoming().salt.matches('[0-9a-f]{32}')
+      allow create, update: if (isOwner() || (id == 'owner' && settingUp())) && exactly(['salt', 'hash']) && incoming().salt is string && incoming().salt.matches('[0-9a-f]{32}')
         && incoming().hash is string && incoming().hash.matches('[0-9a-f]{64}') && existsAfter(seniorDoc(id));
       allow delete: if isOwner() && !existsAfter(seniorDoc(id));
     }
@@ -230,7 +246,7 @@ service cloud.firestore {
       allow delete: if isManager();
     }
 
-    // ---------- Tell Derek ----------
+    // ---------- Tell the owner ----------
     // Anyone on the team tells the owner what's missing, what to add or what's wrong. Only the owner reads them all;
     // each person reads back their own. The owner marks one done or removes it.
     match /tells/{id} {

@@ -15,7 +15,7 @@ test("the morning reads last night's handover back, with today's order and the p
   const { O, S } = await team(browser, site, [["S", "Sam Staff"]]);
   // Last night's handover, dated the night before (the morning only shows an earlier shift's).
   const sam = await S.evaluate(() => LIVE.uid);
-  const text = "Black Tap Soho bar shift, Sun 15 Nov 2026, 01:10\nRun by: Sam Staff\n\nClosing checklist: 37 of 38 done\nNot done:\n- Bar storage tidied\n\n86'd: nothing\n\nNote for handover:\nRunning low: Gas (CO2), Limes\nOutstanding: Tap 3 dripping\nFor tomorrow: Prep: lime juice\n\nClosed by: Angel, Emily\nNo closing photos: Camera broken";
+  const text = "Bar Book bar shift, Sun 15 Nov 2026, 01:10\nRun by: Sam Staff\n\nClosing checklist: 37 of 38 done\nNot done:\n- Bar storage tidied\n\n86'd: nothing\n\nNote for handover:\nRunning low: Gas (CO2), Limes\nOutstanding: Tap 3 dripping\nFor tomorrow: Prep: lime juice\n\nClosed by: Aria, Erin\nNo closing photos: Camera broken";
   // 11pm on the night before today's business day, whatever time the test runs.
   const night = await O.evaluate(() => Date.parse(lastNight() + "T23:00:00Z"));
   await adminWrite("reports/old", { side: { stringValue: "bar" }, text: { stringValue: text }, summary: { stringValue: "Bar · test" }, photos: { integerValue: "0" },
@@ -25,7 +25,7 @@ test("the morning reads last night's handover back, with today's order and the p
   await O.waitForSelector("#handover");
   const page = await O.$eval("#tally .pane", (e) => e.innerText);
   // An older report says "For tomorrow": it reads the same as For the opener, with what the close left undone under it.
-  assert.match(page, /Last night's handover · Angel, Emily[^\n]*\s*For the opener \(2\)\s*Prep: lime juice\s*Bar storage tidied\s*Running low\s*Gas \(CO2\), Limes[\s\S]*Outstanding\s*Tap 3 dripping/i);
+  assert.match(page, /Last night's handover · Aria, Erin[^\n]*\s*For the opener \(2\)\s*Prep: lime juice\s*Bar storage tidied\s*Running low\s*Gas \(CO2\), Limes[\s\S]*Outstanding\s*Tap 3 dripping/i);
   assert.match(page, /No closing photos: Camera broken/);
   assert.match(page, /Today's order\s*Gas \(CO2\), Limes, Prosecco bottle/i);
   assert.match(page, /Prep to par[\s\S]*Lime juice/i);
@@ -33,7 +33,7 @@ test("the morning reads last night's handover back, with today's order and the p
   assert.equal(await O.locator("#ho-stale").count(), 0);
 
   const msg = await O.evaluate(() => shareText("morning"));
-  assert.match(msg, /^\*Black Tap Soho · Bar morning · .*\*\n✅ Last night's handover checked by Olly Owner\n\n\*For the opener\*\nPrep: lime juice\nBar storage tidied\n\n\*Still outstanding\*\nTap 3 dripping/);
+  assert.match(msg, /^\*Bar Book · Bar morning · .*\*\n✅ Last night's handover checked by Olly Owner\n\n\*For the opener\*\nPrep: lime juice\nBar storage tidied\n\n\*Still outstanding\*\nTap 3 dripping/);
   assert.match(await O.evaluate(() => shareText("order")), /To order or bring up today:\n\n\*Order \(3\)\*\n• Gas \(CO2\)\n• Limes\n• Prosecco bottle\n\nOpen in Bar Book: \S+#at=morning$/);
   assert.match(await O.evaluate(() => shareText("pars")), /\*Prep to par \(\d+\)\*\n⬜ Lime juice: /);
   // Mark as read: nothing goes on WhatsApp, and the managers see who read it and when.
@@ -62,7 +62,7 @@ test("the close shows when it started, how long it's taking and who has ticked w
 
 test("anyone clears everything for a fresh start and can undo it; the owner's master clear keeps issues and marks the inbox done", async () => {
   await resetEmulators();
-  const { O, S, F } = await team(browser, site, [["S", "Sam Staff"], ["F", "Pema"]]);
+  const { O, S, F } = await team(browser, site, [["S", "Sam Staff"], ["F", "Priya"]]);
   await F.evaluate(() => setMode("floor"));
   await shift(S, "close"); await shift(F, "fclose");
   await S.click('[data-list=close][data-i="0"]'); await F.click('[data-list=fclose][data-i="0"]');

@@ -58,7 +58,7 @@ const WALK = {
       "Saw, found or did something, or told a manager? ＋ Log it on Shift. One line is enough.",
     ], tip: "Someone hurt or an accident: the duty manager and the accident book, straight away. Bar Book isn't the accident book." },
     { t: "Closing the floor", how: [
-      "Closing: heading by heading, shake station included. Tick as you go; tap a heading to fold it.",
+      "Closing: heading by heading, dessert station included. Tick as you go; tap a heading to fold it.",
       "Splitting it? I'll do this on a heading. Can't do one? ⋯, Blocked, and say why: it goes in the handover.",
       "Closing photos can go in any time of the shift.",
     ], tip: "Only what's left is on, so the next job is always at the top." },

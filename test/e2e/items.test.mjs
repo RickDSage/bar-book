@@ -110,7 +110,7 @@ test("strawberries are on the stock list already: adding them says where they're
   for (const p of [O, S]) assert.deepEqual(p.errs, []);
 });
 
-test("no signal: it's worked out from the name; no days means it waits on Black Tap's label list; whoever added it can take it back", async () => {
+test("no signal: it's worked out from the name; no days means it waits on the starter label list; whoever added it can take it back", async () => {
   await resetEmulators();
   const { O, M, S } = await team(browser, site, people);
   await wiki(M, true); await wiki(O);
@@ -129,7 +129,7 @@ test("no signal: it's worked out from the name; no days means it waits on Black 
   await M.fill('[data-it="life"]', "");
   await M.click("#it-save");
   await M.waitForFunction(() => LIVE.items.length === 1 && !LIVE.items[0].pending);
-  // A manager's waits too. Maintenance approves it with no days: it goes on Black Tap's label list for them.
+  // A manager's waits too. Maintenance approves it with no days: it goes on the starter label list for them.
   const id = await M.evaluate(() => LIVE.items[0].id);
   await stockTab(O);
   await O.click(`[data-it-edit="${id}"]`);
@@ -199,7 +199,7 @@ test("typos and other languages: lymes 86s Limes, strawbery is Strawberries, Hin
   assert.match(await text(O, ".it-keep"), /Oatly Barista Edition, the maker says: Once opened keep refrigerated \(max\. 8°C\) and consume within approx\. 5 days\. Maker's guidance.*Bar: keeps 4 days once opened \(set on Labels, this wins\)/);
   await O.click("#it-cancel");
   assert.deepEqual(await O.evaluate(() => [itKeep("Martini Rosso").days, itKeep("Baileys").fridge, itKeep("Vanilla ice cream", "icecream").say]), [30, false, "Freezer, lid on"]);
-  // Black Tap's label list fills in the maker's once-opened days where the venue has none, marked M; a manager can change them.
+  // the starter label list fills in the maker's once-opened days where the venue has none, marked M; a manager can change them.
   await pane(O, "labels");
   assert.equal(await O.getAttribute('[data-lbs-life="Whole milk"]', "placeholder"), "typ. 3");
   assert.equal(await O.inputValue('[data-lbs-life="Whole milk"]'), "3");
@@ -217,7 +217,7 @@ test("labels by station; found open: staff are told to discard it, a manager dat
   await add(M, { item: "Mystery tub", side: "floor", life: 3, on: true });
   await S.waitForFunction(() => LIVE.labels.length === 3 && LIVE.labels.every((x) => !x.pending));
   await pane(S, "labels", "floor");
-  // Under their stations: its own, the one Black Tap's list gives its name, or Other.
+  // Under their stations: its own, the one Starter list gives its name, or Other.
   assert.deepEqual(await S.$$eval("#tally .lbst", (xs) => xs.map((x) => x.textContent.trim())), ["Shake station", "Cake fridge", "Other"]);
   // Staff who find one open with no label are told to discard it.
   const id = await S.evaluate(() => LIVE.labels.find((x) => x.item === "Oat milk").id);

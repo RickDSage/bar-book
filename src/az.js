@@ -1,7 +1,7 @@
 /* ---------- A to Z: one way to scroll any long list ----------
    A list that puts azHead() over each letter (azHtml does it for you) gets a strip of letters down its right edge, like
    a phone's contacts: tap a letter or slide a finger down the strip and the list goes there, with the letter big in the
-   middle while you slide. A heading with data-az="★" (Black Tap signatures on the Menu) puts ★ at the top of the strip.
+   middle while you slide. A heading with data-az="★" (Derek's Creations on the Menu) puts ★ at the top of the strip.
    The strip finds the list on screen by itself, whichever page, the item picker or the iPad station's own scrolling
    list, so a new list only needs the headings. Searching draws a list without headings, so the strip goes away. */
 function azL(s) {
@@ -76,7 +76,7 @@ function azRefresh() {
   AZ.heads = heads; AZ.keys = keys; AZ.box = box; AZ.sc = azScroller(heads[0]);
   box.classList.add("az-room");
   const sig = keys.join("");
-  if (sig !== AZ.sig) { AZ.sig = sig; AZ.cur = ""; rail.innerHTML = keys.map((k) => `<button type="button" data-azk="${k}" aria-label="${k === "★" ? "Black Tap signatures" : k === "#" ? "Numbers" : k}">${k}</button>`).join(""); }
+  if (sig !== AZ.sig) { AZ.sig = sig; AZ.cur = ""; rail.innerHTML = keys.map((k) => `<button type="button" data-azk="${k}" aria-label="${k === "★" ? "Derek's Creations" : k === "#" ? "Numbers" : k}">${k}</button>`).join(""); }
   const [top, bottom] = azFrame(), r = box.getBoundingClientRect(), h = Math.max(0, bottom - top - 12);
   rail.hidden = h < 120;
   if (rail.hidden) return;

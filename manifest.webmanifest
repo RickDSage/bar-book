@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Black Tap Bar Book",
+  "name": "Bar Book",
   "short_name": "Bar Book",
-  "description": "The Black Tap Soho shift app: specs, 86s, closing, handover and stock.",
+  "description": "300+ cocktails with UK specs and step-by-step guides, a cocktail maker and a free shift kit for bar teams.",
   "orientation": "portrait",
   "start_url": "./",
   "scope": "./",

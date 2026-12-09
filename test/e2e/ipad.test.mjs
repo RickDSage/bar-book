@@ -10,7 +10,7 @@ after(async () => { await browser.close(); site.close(); });
 
 async function open(shared) {
   const c = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true, timezoneId: "Europe/London" });
-  await c.addInitScript((sh) => { (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))); localStorage.setItem("btbar.me", JSON.stringify("Angel")); if (localStorage.getItem("btbar.sx.mk") == null) localStorage.setItem("btbar.sx.mk", "false"); if (sh) localStorage.setItem("btbar.shared", "true"); }, shared);
+  await c.addInitScript((sh) => { (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))); localStorage.setItem("btbar.me", JSON.stringify("Aria")); if (localStorage.getItem("btbar.sx.mk") == null) localStorage.setItem("btbar.sx.mk", "false"); if (sh) localStorage.setItem("btbar.shared", "true"); }, shared);
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = [];
@@ -21,7 +21,7 @@ async function open(shared) {
 
 test("on an iPad the app is one centred column, not a stretched phone", async () => {
   const p = await open(false);
-  assert.match(await p.textContent("#w-name"), /Hi Angel/);
+  assert.match(await p.textContent("#w-name"), /Hi Aria/);
   await p.click("#w-ok");
   const w = await p.$eval("main", (m) => m.getBoundingClientRect().width);
   assert.ok(w <= 760, `main is ${w}px wide`);
@@ -44,7 +44,7 @@ test("a shared iPad asks who's using it, hides My pay and locks a senior's code 
   // A senior unlocked it and walked off: the next tap after 5 minutes puts it back to the team's view.
   const locked = await p.evaluate(() => {
     let n = 0;
-    Object.assign(LIVE, { ready: true, role: "manager", pin: "illias", api: { ...LIVE.api, lock: async () => { n++; } } });
+    Object.assign(LIVE, { ready: true, role: "manager", pin: "isla", api: { ...LIVE.api, lock: async () => { n++; } } });
     sharedLock(); const early = n;
     lastTap = Date.now() - 6 * 6e4; sharedLock();
     return [early, n];
@@ -70,7 +70,7 @@ test("bar station mode: big search and spec side by side on an iPad, rounds, and
   assert.ok(await p.$eval("main", (m) => m.getBoundingClientRect().width) > 1100);
   // Signatures first, then the Top 10, then every drink once.
   const heads = await p.$$eval("#sx-list .sx-h", (x) => x.map((h) => h.firstChild.textContent.trim()));
-  assert.equal(heads[0], "Black Tap signatures"); assert.equal(heads[1], "Top 10");
+  assert.equal(heads[0], "Derek's Creations"); assert.equal(heads[1], "Top 10");
   assert.equal(await p.evaluate(() => new Set(SX.ids).size), await p.evaluate(() => D.length));
   // A typo still finds it, and the spec shows next to the list, scaled on a tap.
   await p.fill("#sx-q", "pornstr");
@@ -162,8 +162,8 @@ test("bar station extras: 86 strip, glass and garnish pictures, batches with one
   // On the team (stubbed): the 86 strip across the top, and a batch's label dated in one tap.
   const calls = await p.evaluate(() => {
     const calls = window.__calls = [];
-    Object.assign(LIVE, { me: { name: "Angel" }, ready: true, admin: false, labels: [{ id: "l1", item: "Sugar syrup", side: "bar", on: true, life: 7, state: "none", v: 1 }, { id: "l2", item: "Egg whites", side: "bar", on: true, life: 2, state: "open", useBy: shiftDay(), openedOn: shiftDay(), openedBy: "Emily", v: 3 },
-      { id: "l3", item: "Brownies", side: "floor", on: true, life: 2, state: "open", useBy: addDays(shiftDay(), 1), openedOn: shiftDay(), openedBy: "Pema", v: 2 }],
+    Object.assign(LIVE, { me: { name: "Aria" }, ready: true, admin: false, labels: [{ id: "l1", item: "Sugar syrup", side: "bar", on: true, life: 7, state: "none", v: 1 }, { id: "l2", item: "Egg whites", side: "bar", on: true, life: 2, state: "open", useBy: shiftDay(), openedOn: shiftDay(), openedBy: "Erin", v: 3 },
+      { id: "l3", item: "Brownies", side: "floor", on: true, life: 2, state: "open", useBy: addDays(shiftDay(), 1), openedOn: shiftDay(), openedBy: "Priya", v: 2 }],
       api: { ...LIVE.api, label: async (x, act, o) => { calls.push([x.id, act, o.useBy]); }, watchMedia: () => {}, MAX_PHOTOS: 10 } });
     LIVE.loaded.add("labels");
     LIVE.out = new Set(["Lime juice"]); stationLive("out");
@@ -240,9 +240,9 @@ test("Make it now: a tap on the iPad opens big step cards with the jigger side, 
   // Signatures first: the top drink opens straight into Get ready.
   await p.fill("#sx-q", "london cosmo"); await p.keyboard.press("Enter");
   assert.equal(await p.isVisible("#sxm"), true);
-  assert.match(await p.textContent("#sxm h2"), /London Cosmo/);
+  assert.match(await p.textContent("#sxm h2"), /Mes Rêves/);
   assert.match(await p.$eval("#sxm .sxm-card", (e) => e.innerText), /BEFORE YOU START[\s\S]*Chilled coupe[\s\S]*You need[\s\S]*35 ml\s+Cîroc Red Berry/i);
-  const n = await p.evaluate(() => DATA.guides["London Cosmo"].steps.length);
+  const n = await p.evaluate(() => DATA.guides["Mes Rêves"].steps.length);
   assert.equal(await p.locator("#sxm .sxm-rail li").count(), n + 1);
   // A tap on the card ticks it and the next comes up; the pour has each ml and the jigger side.
   await p.click("#sxm .sxm-card"); await p.click("#sxm .sxm-card");
@@ -259,7 +259,7 @@ test("Make it now: a tap on the iPad opens big step cards with the jigger side, 
   await p.click("#sxm .sxm-card");
   assert.equal(await p.locator("#sxm").count(), 0);
   assert.equal(await p.inputValue("#sx-q"), "");
-  assert.match(await p.textContent("#sx-spec h3"), /London Cosmo/);
+  assert.match(await p.textContent("#sx-spec h3"), /Mes Rêves/);
   // Spec only is one tap: ▶ Make it now on the spec brings the cards back; Esc closes.
   await p.click("#sx-spec [data-sxm]");
   assert.equal(await p.isVisible("#sxm"), true);

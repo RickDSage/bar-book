@@ -23,7 +23,7 @@ const parse = (p, xs) => p.evaluate((xs) => { LIVE.me = { name: "Test" }; return
 test("key words in loose speech: 86, back in, specs, count, pages", async () => {
   const p = await open();
   const [a, b, c, d, e, f, g, h, i, j, k, l, m, n, o] = await parse(p, ["can you 86 the Corona please", "we've run out of limes", "eighty six tanker ray", "the corona is out", "86 limes and mint",
-    "limes are back", "yeah can I get the marshmallow boulevard spec real quick", "marsh mellow boulevard", "um what's in an espresso martini", "count tonic 12", "what's 86'd",
+    "limes are back", "yeah can I get the charles street sour spec real quick", "charls street sower", "um what's in an espresso martini", "count tonic 12", "what's 86'd",
     "86 the burger sauce", "86 san miguel zero", "open closing", "86"]);
   assert.deepEqual([a.kind, a.names], ["86", ["Corona"]]);
   assert.deepEqual(b.names, ["Limes"]);
@@ -31,8 +31,8 @@ test("key words in loose speech: 86, back in, specs, count, pages", async () => 
   assert.deepEqual([d.kind, d.names], ["86", ["Corona"]]);
   assert.deepEqual(e.names, ["Limes", "Mint"]); assert.match(e.say, /86 Limes and Mint for everyone\?/);
   assert.deepEqual([f.kind, f.names], ["back", ["Limes"]]);
-  assert.deepEqual([g.kind, g.d], ["drink", "Marshmallow Boulevard"]);
-  assert.equal(h.d, "Marshmallow Boulevard", "split words, misheard");
+  assert.deepEqual([g.kind, g.d], ["drink", "Charles Street Sour"]);
+  assert.equal(h.d, "Charles Street Sour", "misheard");
   assert.equal(i.d, "Espresso Martini");
   assert.equal(j.kind, "count"); assert.match(j.say, /^Count Tonic: 12/);
   assert.deepEqual([k.kind, k.go], ["go", "stock"]);

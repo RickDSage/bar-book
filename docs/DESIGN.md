@@ -1,6 +1,6 @@
 # How Bar Book is designed
 
-Derek's rule, 18 November 2026: the whole app is streamlined, and every future change follows these principles. Check a change against this page before it ships. If a change breaks one, either fix the change or update this page on purpose, in the same pull request.
+The rule since 18 November 2026: the whole app is streamlined, and every future change follows these principles. Check a change against this page before it ships. If a change breaks one, either fix the change or update this page on purpose, in the same pull request.
 
 ## The principles
 

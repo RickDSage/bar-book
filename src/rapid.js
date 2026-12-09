@@ -3,7 +3,7 @@
    then what guests ask for most, shots, alcohol-free and serves. Tap a button for the full spec; swipe on from there
    through the same list. "Specs on" shows each spec right on the page, so most questions need no tap at all. */
 const RAPID_GROUPS = [
-  ["Black Tap signatures", (d) => d.section === "Black Tap Signatures"],
+  ["Derek's Creations", (d) => d.section === "Derek's Creations"],
   // The classics UK guests ask for most (CGA and trade top-seller lists), in the order the bar hears them.
   ["Guests ask for", ["Pornstar Martini", "Espresso Martini", "Mojito", "Aperol Spritz", "Margarita", "Piña Colada", "Long Island Iced Tea", "Daiquiri", "Strawberry Daiquiri",
     "Sex on the Beach", "Cosmopolitan", "Old Fashioned", "Negroni", "Hugo Spritz", "Spicy Margarita", "Tommy's Margarita", "Paloma", "Moscow Mule", "Whiskey Sour", "Amaretto Sour",
@@ -42,7 +42,7 @@ function renderRapid() {
   if (words.length) { const more = D.filter((d) => !seen.has(d.id) && hit(d)).slice(0, 40); if (more.length) groups.push(["Everything else", more]); }
   RAPID.ids = [...sigs, ...top, ...groups.flatMap(([, ds]) => ds)].map((d) => d.id);
   // Each part gets a heading that sticks while you scroll it; the grid at the top jumps to any part, every one on show.
-  const parts = [...(sigs.length ? [["Black Tap signatures", `<div class="${RAPID.specs ? "rp-list" : "rp-grid"}">${sigs.map(rapidTile).join("")}</div>`, sigs.length]] : []),
+  const parts = [...(sigs.length ? [["Derek's Creations", `<div class="${RAPID.specs ? "rp-list" : "rp-grid"}">${sigs.map(rapidTile).join("")}</div>`, sigs.length]] : []),
     ...(top.length ? [["Top 10", rushHtml(top), `<button class="linkbtn" data-rush="edit">Change</button>`]] : []),
     ...groups.map(([t, ds]) => [t, `<div class="${RAPID.specs ? "rp-list" : "rp-grid"}">${ds.map(rapidTile).join("")}</div>`, ds.length])];
   $("#rp-out").innerHTML = parts.length ? (parts.length > 1 ? `<nav class="djump rpjump" aria-label="Jump to a part">${parts.map(([t, , cnt], i) => `<button data-jump="rp-${i}">${esc(t)}${typeof cnt === "number" ? ` <span class="cn">${cnt}</span>` : ""}</button>`).join("")}</nav>` : "")
@@ -56,7 +56,7 @@ function showRapid() {
       <div class="search"><input id="rp-q" type="search" placeholder="Type a drink or a spirit" autocomplete="off" enterkeyhint="search" aria-label="Search the house drinks"></div>
       <div class="chips hrow"><button class="chip" id="rp-specs" aria-pressed="false">Show specs on the page</button><button class="chip" data-rp-lineup="1">Beer, cider and softs</button></div>
       <div id="rp-out"></div>
-      <div class="actions">${sendBtn("specs", "Send the house cocktails", D.filter((d) => d.section === "Black Tap Signatures").map((d) => d.id).join(","))}</div>`;
+      <div class="actions">${sendBtn("specs", "Send the house cocktails", D.filter((d) => d.section === "Derek's Creations").map((d) => d.id).join(","))}</div>`;
   }
   // The screen stays on while Rapid fire is open, so it doesn't lock mid-rush.
   renderRapid(); keepAwake();

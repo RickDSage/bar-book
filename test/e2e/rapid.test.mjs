@@ -1,4 +1,4 @@
-// Rapid fire (the house drinks as big buttons) and the Black Tap line-up in Make: one tap from the start page,
+// Rapid fire (the house drinks as big buttons) and the house bar line-up in Make: one tap from the start page,
 // specs on the page, the line-up's serve cards and classics, and several specs sent as one WhatsApp message.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ after(async () => { await browser.close(); site.close(); });
 
 async function open(width = 390) {
   const c = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, timezoneId: "Europe/London", colorScheme: "dark", reducedMotion: "reduce" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = [];
@@ -24,18 +24,18 @@ test("Rapid fire is one tap from the start page and lists the house cocktails fi
   await p.click("#w-rapid");
   assert.equal(await p.isVisible("#v-rapid"), true);
   const secs = await p.$$eval("#rp-out .sec", (x) => x.map((s) => s.firstChild.textContent));
-  assert.deepEqual(secs, ["Black Tap signatures", "Top 10", "Guests ask for", "Shots and bombs", "No alcohol", "Serves"]);
+  assert.deepEqual(secs, ["Derek's Creations", "Top 10", "Guests ask for", "Shots and bombs", "No alcohol", "Serves"]);
   const first = await p.$eval("#rp-out .rp-grid", (g) => [...g.querySelectorAll(".n")].map((n) => n.textContent));
-  assert.ok(first.includes("The Rockefeller") && first.includes("London Cosmo"));
+  assert.ok(first.includes("Coastline") && first.includes("Mes Rêves"));
   // The top 10 are big cards with the spec on them, and don't repeat the signatures above.
   assert.match(await p.$eval("#rp-out .rush", (e) => e.innerText), /Pornstar Martini\s+\S/i);
-  assert.doesNotMatch(await p.$eval("#rp-out .rush", (e) => e.innerText), /London Cosmo/);
+  assert.doesNotMatch(await p.$eval("#rp-out .rush", (e) => e.innerText), /Mes Rêves/);
   // The grid at the top shows every part and jumps to it.
   await p.click('#rp-out .rpjump [data-jump="rp-3"]');
   await p.waitForFunction(() => Math.abs(document.querySelector("#rp-3").getBoundingClientRect().top - $("#hdr").getBoundingClientRect().bottom) < 80);
   // Specs on the page, kept on the phone; search reaches the whole book.
   await p.click("#rp-specs");
-  assert.match(await p.$eval("#rp-out", (e) => e.innerText), /The Rockefeller\s+\S/);
+  assert.match(await p.$eval("#rp-out", (e) => e.innerText), /Coastline\s+\S/);
   assert.equal(await p.evaluate(() => localStorage.getItem("btbar.rapid.specs")), "true");
   await p.fill("#rp-q", "zombie");
   assert.match(await p.$eval("#rp-out", (e) => e.innerText), /EVERYTHING ELSE[\s\S]*Zombie/i);
@@ -47,7 +47,7 @@ test("Rapid fire is one tap from the start page and lists the house cocktails fi
   assert.deepEqual(p.errs, []);
 });
 
-test("the Black Tap line-up: serve cards, classics, the shelf and My bar", async () => {
+test("the house bar line-up: serve cards, classics, the shelf and My bar", async () => {
   const p = await open();
   await p.click("#w-ok");
   await p.click("nav.tabs [data-tab=drinks]"); await p.click("#subnav [data-tab=make]");
@@ -101,11 +101,11 @@ test("several specs go out as one WhatsApp message, a tick box each", async () =
   const boxes = await p.$$eval("#send [data-send-part]", (x) => x.map((b) => b.checked));
   assert.equal(boxes.length, 8); assert.ok(boxes.every(Boolean));
   const text = await p.evaluate(() => msgText(sndMsg(), snd.pick, "", true));
-  assert.match(text, /^\*Drink specs · Black Tap Soho\*\n8 drinks\./);
-  assert.match(text, /\*London Cosmo\*\n• 35 ml Cîroc Red Berry\n• 15 ml Cointreau[\s\S]*How: /);
+  assert.match(text, /^\*Drink specs · Bar Book\*\n8 drinks\./);
+  assert.match(text, /\*Mes Rêves\*\n• 40 ml gin\n• 15 ml St-Germain[\s\S]*How: /);
   assert.doesNotMatch(text, /Garnish: None/);
   // Unticking a drink takes it out.
-  await p.click("#send [data-send-part='d" + (await p.evaluate(() => D.find((d) => d.name === "London Cosmo").id)) + "']");
-  assert.doesNotMatch(await p.$eval("#send-pre", (e) => e.innerText), /London Cosmo/);
+  await p.click("#send [data-send-part='d" + (await p.evaluate(() => D.find((d) => d.name === "Mes Rêves").id)) + "']");
+  assert.doesNotMatch(await p.$eval("#send-pre", (e) => e.innerText), /Mes Rêves/);
   assert.deepEqual(p.errs, []);
 });

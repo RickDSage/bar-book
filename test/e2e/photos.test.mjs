@@ -82,8 +82,8 @@ test("a phone photo is shrunk, noted, sent with the report and locked once sent"
   const sh = await S.evaluate(() => window.shared);
   assert.equal(sh.text, undefined, "no words with the files: an iPhone would drop the photos");
   assert.deepEqual(sh.files.at(-1), ["photo-1.jpg", "image/jpeg", true], "the photo goes after the words as a picture");
-  assert.match(sh.files[0][0], /^Black-Tap-Soho-Bar-shift/);
-  assert.match(await S.evaluate(() => window.copied), /^\*Black Tap Soho · Bar shift · /, "the words are copied for the caption");
+  assert.match(sh.files[0][0], /^Bar-Book-Bar-shift/);
+  assert.match(await S.evaluate(() => window.copied), /^\*Bar Book · Bar shift · /, "the words are copied for the caption");
   await S.evaluate(() => closeSheet());
 
   assert.equal(await attempt(S, (id) => LIVE.api.notePhoto(id, "Changed later"), mine), "permission-denied");

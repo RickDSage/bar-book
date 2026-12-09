@@ -11,7 +11,7 @@ after(async () => { await browser.close(); site.close(); });
 
 test("standout: last orders, seasonal menu, closing timer, replay, order draft, voice, offline", async () => {
   await resetEmulators();
-  const { O, K } = await team(browser, site, [["K", "Kadir"]]);
+  const { O, K } = await team(browser, site, [["K", "Kai"]]);
 
   // Last orders: a manager sets it; 10 minutes away, every phone shows it and the brief says it.
   const soon = await O.evaluate(() => { const t = new Date(Date.now() + 10 * 6e4).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: UK }); return t; });
@@ -42,7 +42,7 @@ test("standout: last orders, seasonal menu, closing timer, replay, order draft, 
   await K.waitForFunction(() => sdCloseStart("bar") > 0);
   await K.evaluate(() => sdTick());
   assert.match(await K.textContent("#sd-timer"), /Bar close/);
-  await K.click(".ptabs [data-pane=send]"); await K.click('[data-closer="Kadir"]').catch(() => {});
+  await K.click(".ptabs [data-pane=send]"); await K.click('[data-closer="Kai"]').catch(() => {});
   await handOver(K);
   await O.waitForFunction(() => LIVE.closes.some((x) => x.side === "bar"));
   assert.ok(await O.evaluate(() => sdBest("bar")) >= 1);
@@ -53,7 +53,7 @@ test("standout: last orders, seasonal menu, closing timer, replay, order draft, 
   await part(O, "replay");
   await O.waitForSelector("#tc-replay .sd-tl li");
   const tl = await O.textContent("#tc-replay .sd-tl");
-  assert.match(tl, /Handover sent/); assert.match(tl, /Kadir/);
+  assert.match(tl, /Handover sent/); assert.match(tl, /Kai/);
   assert.ok((await O.evaluate(() => SHARE.replay())).parts[0].lines.length >= 2);
 
   // Order draft: two counts a day apart and a par give an order line.

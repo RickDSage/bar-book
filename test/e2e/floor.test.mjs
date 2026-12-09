@@ -12,14 +12,14 @@ const groupIds = (p, g) => p.evaluate((g) => shown("fclose").filter(([i]) => gro
 
 test("floor close: I'll do this takes a heading in your name, the others see it, and the rest stays free", async () => {
   await resetEmulators();
-  const { A, B } = await team(browser, site, [["A", "Mounika"], ["B", "Anub"]]);
+  const { A, B } = await team(browser, site, [["A", "Maya"], ["B", "Amir"]]);
   for (const p of [A, B]) await toFloor(p);
   const shake = await groupIds(A, "Milkshake bar");
   await A.click('[data-claim=fclose][data-g="Milkshake bar"]');
   await B.waitForFunction((ids) => ids.every((i) => LIVE.tasks[`fclose-${i}`]?.status === "doing" && !LIVE.tasks[`fclose-${i}`].pending), shake);
-  // Anub sees it's taken: Mounika's name on the heading, and Take over there instead of I'll do this. Other headings are still free.
+  // Amir sees it's taken: Maya's name on the heading, and Take over there instead of I'll do this. Other headings are still free.
   await B.waitForSelector(".lon");
-  assert.match(await B.locator(".lon").first().innerText(), /Mounika on it/);
+  assert.match(await B.locator(".lon").first().innerText(), /Maya on it/);
   assert.equal(await B.locator('[data-claim=fclose][data-g="Milkshake bar"]').innerText(), "Take over");
   assert.equal(await B.locator('[data-claim=fclose][data-g="Terrace"]').count(), 1);
   // Only that heading started; the run started too, so the clock shows.
@@ -33,7 +33,7 @@ test("floor close: I'll do this takes a heading in your name, the others see it,
 
 test("floor: new close items, floor quick 86s, and More leaves out the bar station", async () => {
   await resetEmulators();
-  const { A } = await team(browser, site, [["A", "Pema"]]);
+  const { A } = await team(browser, site, [["A", "Priya"]]);
   await toFloor(A);
   const close = await A.locator("#tally").innerText();
   assert.match(close, /Card machines on charge/);

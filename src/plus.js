@@ -322,7 +322,7 @@ async function plCardBlob(d, n = 1) {
   c.width = W; c.height = H;
   x.fillStyle = "#15130f"; x.fillRect(0, 0, W, H);
   x.fillStyle = "#e0ad4f"; x.fillRect(0, 0, W, 14);
-  x.fillStyle = "#e0ad4f"; x.font = `40px ${font}`; x.fillText("BLACK TAP BAR BOOK", 80, 96);
+  x.fillStyle = "#e0ad4f"; x.font = `40px ${font}`; x.fillText("BAR BOOK", 80, 96);
   x.fillStyle = "#f4eee4"; let y = 190;
   for (const l of wrap(d.name.toUpperCase(), W - 160, `92px ${font}`)) { x.font = `92px ${font}`; x.fillText(l, 80, y); y += 100; }
   x.fillStyle = "#b3a998"; x.font = small; x.fillText(`${d.glass} · Ice: ${d.ice}${n > 1 ? ` · for ${n}` : ""}`.slice(0, 70), 80, y); y += 70;
@@ -353,7 +353,7 @@ function plPrintCard(d) {
   const st = methodLines(d.method).map((s) => `<li>${esc(s)}</li>`).join("");
   w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(d.name)}</title><style>@page{size:A6;margin:8mm}body{font:12pt system-ui,sans-serif;margin:0;color:#111}h1{font:700 22pt Impact,'Arial Narrow',sans-serif;margin:0 0 2mm;text-transform:uppercase}p{margin:0 0 3mm;color:#444}table{border-collapse:collapse;width:100%;margin-bottom:3mm}td{padding:1.2mm 0;border-bottom:.2mm solid #ccc}td:first-child{font-weight:700;white-space:nowrap;padding-right:4mm}ol{padding-left:5mm;margin:0 0 3mm}small{color:#666}</style>
     <h1>${esc(d.name)}</h1><p>${esc(d.glass)} · Ice: ${esc(d.ice)} · Garnish: ${esc(d.garnish)}</p>${plOutLines(d).map((l) => `<p><b>${esc(l)}</b></p>`).join("")}
-    <table>${d.spec.map((l) => { const m = l.match(QTY); return `<tr><td>${esc(m ? plOz(m[1]) : "")}</td><td>${esc(m ? m[2] : l)}</td></tr>`; }).join("")}</table><ol>${st}</ol>${d.allergens && d.allergens !== "None" ? `<p><b>Allergens:</b> ${esc(d.allergens)}</p>` : ""}<small>Black Tap Bar Book</small><script>onload=()=>{print()}<\/script>`);
+    <table>${d.spec.map((l) => { const m = l.match(QTY); return `<tr><td>${esc(m ? plOz(m[1]) : "")}</td><td>${esc(m ? m[2] : l)}</td></tr>`; }).join("")}</table><ol>${st}</ol>${d.allergens && d.allergens !== "None" ? `<p><b>Allergens:</b> ${esc(d.allergens)}</p>` : ""}<small>Bar Book</small><script>onload=()=>{print()}<\/script>`);
   w.document.close();
 }
 
@@ -367,7 +367,7 @@ async function plSheetBlob(sh) {
   // Lay it out first (each op is [font, colour, text, x, y]), then size the canvas to fit and draw.
   const ops = []; let y = 100;
   const put = (f, col, t, px, gap) => { ops.push([f, col, t, px, y]); y += gap; };
-  put(`36px ${font}`, "#e0ad4f", "BLACK TAP SOHO · CHEAT SHEET", L, 100);
+  put(`36px ${font}`, "#e0ad4f", "BAR BOOK · CHEAT SHEET", L, 100);
   for (const l of plWrap(x, sh.t.toUpperCase(), R - L, `96px ${font}`)) put(`96px ${font}`, "#f4eee4", l, L, 70);
   for (const l of plWrap(x, sh.sub, R - L, small)) put(small, "#b3a998", l, L, 40);
   y += 30;
@@ -391,7 +391,7 @@ async function plSheetBlob(sh) {
     for (const l of plWrap(x, `How: ${d.method}`, R - L, small)) put(small, "#b3a998", l, L, 40);
     y += 60;
   });
-  put(small, "#b3a998", `Black Tap Bar Book · ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`, L, 0);
+  put(small, "#b3a998", `Bar Book · ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`, L, 0);
   const H = y + 70;
   c.width = W; c.height = H;
   x.fillStyle = "#15130f"; x.fillRect(0, 0, W, H);
@@ -405,7 +405,7 @@ async function plSheetBlob(sh) {
 SHARE.sheet = (i) => {
   const sh = CHEAT.SHEETS[+i]; if (!sh) return null;
   const m = SHARE.specs(plSheetDrinks(sh).map((d) => d.id).join(","));
-  return { ...m, what: `Cheat sheet: ${sh.t}`, title: `${sh.t} · Black Tap Soho`, head: [sh.sub],
+  return { ...m, what: `Cheat sheet: ${sh.t}`, title: `${sh.t} · Bar Book`, head: [sh.sub],
     parts: m.parts.map((p) => ({ ...p, off: false })), tip: "The picture is the whole sheet, easy to read on a phone. Untick drinks to shorten the words.",
     photos: async () => [{ data: URL.createObjectURL(await plSheetBlob(sh)), file: `cheat-sheet-${sh.id}` }] };
 };
@@ -545,7 +545,7 @@ const plMistakesHtml = (d) => { const t = plMistakes(d); return t.length ? `<div
 // The eight house cocktails: learn each one (step by step, then tick it), take a 10-question test on them, pass at 8.
 // The pass goes to the manager (To the manager) and can be posted on WhatsApp. Nothing else leaves the phone.
 const ST_PASS = 8;
-const stDrinks = () => D.filter((d) => d.section === "Black Tap Signatures");
+const stDrinks = () => D.filter((d) => d.section === "Derek's Creations");
 const stState = () => ({ learnt: [], best: null, passed: null, told: false, ...store.get("starter", {}) });
 const stSet = (x) => store.set("starter", x);
 function renderStarter() {

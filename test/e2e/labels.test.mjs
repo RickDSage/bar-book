@@ -33,9 +33,9 @@ test("a manager sets up the bar's labels, and opening one gives the date to writ
   assert.equal(await S.locator("#lb-add").count(), 0, "staff don't get the add form");
   assert.equal(await attempt(S, () => LIVE.api.label(null, "added", { item: "Apple juice", side: "bar", life: 3, on: true })), "permission-denied");
 
-  // Black Tap's list starts open on an empty side, every item ticked, with days only where the venue gives them.
+  // Starter list starts open on an empty side, every item ticked, with days only where the venue gives them.
   assert.equal(await M.$eval("#lb-list", (e) => e.open), true);
-  assert.match(await text(M, "#lb-list summary"), /^Black Tap's list: 39 not added yet$/);
+  assert.match(await text(M, "#lb-list summary"), /^Starter list: 39 not added yet$/);
   assert.equal(await M.inputValue('[data-lbs-life="Maraschino cherries"]'), "28");
   // Where the venue gives no days, the maker's once-opened guidance is filled in (the carton's 7 days for egg whites).
   assert.equal(await M.inputValue('[data-lbs-life="Egg whites"]'), "7");
@@ -50,7 +50,7 @@ test("a manager sets up the bar's labels, and opening one gives the date to writ
   await S.waitForFunction(() => LIVE.labels.length === 2 && LIVE.labels.every((x) => !x.pending));
   assert.deepEqual(await S.evaluate(() => LIVE.labels.map((x) => [x.item, x.life, x.side, x.on]).sort()), [["Aquafaba", 3, "bar", true], ["Mint", 2, "bar", true]]);
   await M.evaluate(() => { document.activeElement.blur(); renderTally(); });
-  assert.match(await text(M, "#lb-list summary"), /^Black Tap's list: 37 not added yet$/);
+  assert.match(await text(M, "#lb-list summary"), /^Starter list: 37 not added yet$/);
   assert.equal(await M.locator('[data-lbs-on="Mint"]').count(), 0, "added ones leave the list");
   for (const x of ["Mint", "Aquafaba"]) await M.evaluate((n) => LIVE.api.label(LIVE.labels.find((x) => x.item === n), "removed"), x);
   await S.waitForFunction(() => LIVE.labels.length === 0);
@@ -73,7 +73,7 @@ test("a manager sets up the bar's labels, and opening one gives the date to writ
   await S.waitForFunction(() => LIVE.labels.length === 3 && LIVE.labels.every((x) => !x.pending));
   // (The page isn't redrawn under someone typing, so the list catches up once they stop.)
   await M.evaluate(() => { document.activeElement.blur(); renderTally(); });
-  assert.equal(await M.locator('[data-lbs-on="Apple juice"]').count(), 0, "added by hand, so it leaves Black Tap's list");
+  assert.equal(await M.locator('[data-lbs-on="Apple juice"]').count(), 0, "added by hand, so it leaves Starter list");
   assert.equal(await rowText(S, "Apple juice"), "Apple juice Not opened Keeps 3 days once opened Opened one Found open");
 
   // Opening one: today plus its days, saved with who opened it.
@@ -250,7 +250,7 @@ test("the Labels page fits a small phone", async () => {
   await resetEmulators();
   const { O } = await team(browser, site, []);
   await O.setViewportSize({ width: 320, height: 640 });
-  // Black Tap's list open on the floor: every row and its days box on screen, the boxes 16px so an iPhone doesn't zoom.
+  // Starter list open on the floor: every row and its days box on screen, the boxes 16px so an iPhone doesn't zoom.
   await labels(O, "floor"); await O.waitForSelector("#lb-list");
   assert.deepEqual(await O.$$eval("[data-lbs-life]", (x) => [x.length, x.filter((e) => e.getBoundingClientRect().right > 320 || parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.dataset.lbsLife)]), [39, []], "every row is on screen");
   await add(O, "Jammie Dodger ice cream sandwiches", 2, "floor");

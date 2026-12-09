@@ -7,10 +7,6 @@ const BITS = /mint|basil|passion fruit|marmalade|jalape|chilli|cucumber|purée|p
 
 // Spec and method text that the rules above change, and method lines reworded to match the rest of their family.
 const METHOD = {
-  "London Cosmo": "Shake hard, double strain, top with a dash of lemonade",
-  "Uptown Hustle": "Shake hard, double strain",
-  "Salted Caramel Buzz": "Shake very hard, double strain",
-  "The Paddington": "Dry shake, shake with ice, double strain over a large cube, zest orange peel on top",
   "Margarita": "Shake, strain over fresh ice",
   "Tommy's Margarita": "Shake, strain over fresh ice",
   "Mezcal Margarita": "Shake, strain over fresh ice",
@@ -80,9 +76,6 @@ const FIX = {
   "Moscow Mule": { ml: { "lime juice": 15 }, add: ["3 dashes Angostura"] },
   "Old Fashioned": { rename: { "rich sugar syrup (2:1)": "sugar syrup", "rich sugar syrup": "sugar syrup" }, ml: { "sugar syrup": 10 } },
   "Sex on the Beach": { ml: { "Smirnoff": 35 } },
-  // Buffalo Trace is the bourbon on this card and on site, Bulleit is the swap (owner, 17 Nov 2026). The Paddington stays
-  // as it is in the app (owner, same day).
-  "Marshmallow Boulevard": { rename: { "Buffalo Trace": "Buffalo Trace" } },
   "Tom Collins": { ml: { "sugar syrup": 15 } },
 };
 // One name for each ingredient in every drink, and one choice where a spec offered two.
@@ -298,7 +291,7 @@ const SUBS = [
   [/white crème de cacao/, "No crème de cacao? Use Kahlúa (the layer will be darker)."],
   [/lime cordial/, "No lime cordial? Use 15 ml lime juice and 10 ml sugar syrup."],
   [/Bacardí Carta Oro/, "No Carta Oro? Use Captain Morgan White."],
-  // The closest second for every other ingredient in the book (Derek, 15 Nov 2026), from what's on the Soho back bar.
+  // The closest second for every other ingredient in the book from what a well-stocked back bar carries.
   // Spirits.
   [/Smirnoff(?! Vanilla)/, "No Smirnoff? Use Grey Goose or any plain vodka."],
   [/Grey Goose/, "No Grey Goose? Use Smirnoff."],

@@ -5,8 +5,8 @@
    or weighed on a kitchen scale; everything else is each, pack, kg and so on. Say it or type it ("Smirnoff two and a
    half") and the app finds the line. Every change saves straight away under the counter's name and the day, with no
    signal too (it goes when there's signal). Totals go out as a table for WhatsApp, as words, or as a spreadsheet for
-   Numbers or Excel, for whoever types it into Nory. Deliveries in between are logged so usage between counts is right,
-   and an unusual drop is flagged. No prices: Nory does those. Managers set the places, the order, the units and the
+   Numbers or Excel, for whoever types it into the stock system. Deliveries in between are logged so usage between counts is right,
+   and an unusual drop is flagged. No prices. Managers set the places, the order, the units and the
    bottle weights once. */
 var CT_AREAS = ["Speed rail", "Back bar", "Prep and syrups", "Garnish station", "Bar fridge", "Cellar", "Shake station", "Cake fridge", "Floor fridge", "Freezer", "Store room"];
 var CT_UNITS = ["bottle", "each", "pack", "box", "bag", "tub", "jar", "can", "bunch", "punnet", "keg", "case", "kg", "litre"];
@@ -300,7 +300,7 @@ function ctHtml() {
       <div class="ct-bar" aria-hidden="true"><i style="width:${rows.length ? Math.round((done / rows.length) * 100) : 0}%"></i></div>${oddBox}${ctOptsHtml()}</div>
     <div id="ct-list">${ctListHtml()}</div>
     <details class="setup" id="ct-tot-box"${ctTotOpen ?? wide ? " open" : ""}><summary>Totals so far${tot.some((t) => t.done) ? ` (${tot.filter((t) => t.done).length})` : ""}</summary>
-      <p class="note">Each product added up across its places, for typing into Nory.</p>
+      <p class="note">Each product added up across its places, for typing into your stock system.</p>
       <div class="ct-tot">${tot.filter((t) => t.done).map((t) => `<div${ctIsLow(t) ? ' class="flag"' : ""}><span>${esc(t.item)}${ctIsLow(t) ? `<small>Running low: below ${ctSay(t.u, t.low)}</small>` : ""}</span><b>${ctSay(t.u, t.n)}${t.done < t.of ? " <small>(not all places)</small>" : ""}</b></div>`).join("") || `<p class="note">Nothing counted yet.</p>`}</div></details>
     <div class="actions">${sendBtn("count", "Send on WhatsApp", ctDay)}<button class="btn" id="ct-csv">Spreadsheet (Numbers, Excel)</button></div>
     ${ctInHtml()}${ctUseHtml()}
@@ -749,9 +749,9 @@ var CT_INTRO = [
   { t: "Full and open bottles", pic: CT_PIC(`<path d="M20 128h200"/><rect x="70" y="112" width="100" height="16" rx="4"/>${CT_BTL(100, 5, 1, 45)}<path d="M180 30l20-12M186 44h24" stroke="var(--brass)"/>`),
     how: ["Tap the item. Tap + once for each sealed bottle (− takes one off), or type a case. Same as last time does the whole line in one tap.", "The open one: look level with your eye and tap None, ¼, ½ or ¾, then Confirm ›. Nothing there? None here › saves none and moves on.", "Cans, cakes and packs: + for each. Half a cake is .5.", "Closer? More has tenths, 📷 Photo check and the scale: on a flat, dry part of the bar top, it should say 0 g (if it doesn't, press Tare or Zero) in grams. Pourer off, stand the bottle on it, type the grams."] },
   { t: "A worked example", pic: CT_PIC(`${CT_BTL(20, 20, 1, 95)}${CT_BTL(66, 20, 1, 95)}${CT_BTL(112, 20, 1, 95)}${CT_BTL(170, 20, 1, 40)}<text x="214" y="96" font-size="15" fill="currentColor" stroke="none" font-weight="700">.4</text>`),
-    how: ["On the shelf: 3 sealed Smirnoff and one open bottle about four-tenths full.", "Tap + three times: Full 3. Then the open one: ½ is near enough by eye, or .4 under More for tenths.", "The line shows the sum: 3 full + .4 open = 3.4 bottles of 70 cl = 238 cl, or 2,380 ml (3.4 × 700 ml). Nory takes the bottles: 3.4."] },
+    how: ["On the shelf: 3 sealed Smirnoff and one open bottle about four-tenths full.", "Tap + three times: Full 3. Then the open one: ½ is near enough by eye, or .4 under More for tenths.", "The line shows the sum: 3 full + .4 open = 3.4 bottles of 70 cl = 238 cl, or 2,380 ml (3.4 × 700 ml). Most stock systems take the bottles: 3.4."] },
   { t: "Can't find it? Finished?", pic: CT_PIC(`<circle cx="100" cy="68" r="38"/><path d="M128 96l40 40"/><path d="M84 68h32" stroke="var(--brass)"/>`),
-    how: ["Type a few letters in Find at the top, or tap 📷 and scan the barcode. Not on the list at all? Find shows ＋ Add it and count it, and Maintenance checks it after.", "When it says All counted, recount anything under Worth a second look, or tap It's right. ↩ Undo, under Find, takes back the last tap.", "Send on WhatsApp, or Spreadsheet, at the bottom: for whoever puts it into Nory."] },
+    how: ["Type a few letters in Find at the top, or tap 📷 and scan the barcode. Not on the list at all? Find shows ＋ Add it and count it, and Maintenance checks it after.", "When it says All counted, recount anything under Worth a second look, or tap It's right. ↩ Undo, under Find, takes back the last tap.", "Send on WhatsApp, or Spreadsheet, at the bottom: for whoever puts it into the stock system."] },
 ];
 var ctIntro = -1;
 function ctIntroHtml() {

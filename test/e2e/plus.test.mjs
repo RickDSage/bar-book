@@ -11,7 +11,7 @@ after(async () => { await browser.close(); site.close(); });
 
 async function open(hash = "") {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, timezoneId: "Europe/London" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = [];
@@ -81,8 +81,8 @@ test("search fixes typos, understands mocktail, and filters and sort narrow the 
   await p.click('#plf [data-pl="clear"]');
   assert.equal(await p.evaluate(() => listIds.length), await p.evaluate(() => D.length));
   // A to Z, the default: the signatures first, then every drink (signatures too) under its letter.
-  assert.equal(await p.$$eval("#list .row", (x) => x.length), await p.evaluate(() => D.length + D.filter((d) => d.section === "Black Tap Signatures").length));
-  assert.equal(await p.$eval('#list [data-az="★"]', (e) => e.firstChild.textContent), "Black Tap Signatures");
+  assert.equal(await p.$$eval("#list .row", (x) => x.length), await p.evaluate(() => D.length + D.filter((d) => d.section === "Derek's Creations").length));
+  assert.equal(await p.$eval('#list [data-az="★"]', (e) => e.firstChild.textContent), "Derek's Creations");
   assert.ok(await p.evaluate(() => listIds.every((id, i) => !i || azCmp(D[listIds[i - 1]].name, D[id].name) <= 0)));
   // The letter strip down the side goes straight to a letter, just under the search bar.
   assert.equal(await p.$eval("#az-rail", (e) => e.textContent.slice(0, 3)), "★AB");
@@ -98,7 +98,7 @@ test("search fixes typos, understands mocktail, and filters and sort narrow the 
   assert.equal(await p.$$eval("#list .row", (x) => x.length), await p.evaluate(() => D.length));
   const heads = await p.$$eval("#list .sec", (x) => x.map((e) => e.firstChild.textContent));
   assert.deepEqual(heads, [...new Set(heads)]);
-  assert.equal(await text(p, "#dbar .dj"), "Signatures");
+  assert.equal(await text(p, "#dbar .dj"), "Creations");
   await p.click("#dbar .dj");
   assert.deepEqual(await p.$$eval("#dpanel [data-jump]", (x) => x.map((e) => e.firstChild.textContent.trim())), await p.evaluate((h) => h.map(secName), heads));
   await p.click('#dpanel [data-jump]:has-text("No alcohol")');

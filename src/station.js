@@ -20,7 +20,7 @@
    Everything is the same live data every phone sees; nothing extra is saved to the team. The screen stays on. */
 const SX = { big: store.get("sx.big", false), q: "", grp: "all", id: store.get("sx.id", null), view: "drink", x: 1, bx: 1, qz: null, lbDone: null, made: new Set(), rx: new Map(), rq: "", timers: [], ids: [], round: new Map(store.get("sx.round", [])) };
 if (SX.id != null && !D[SX.id]) SX.id = null;
-const SX_GROUPS = [["all", "Everything"], ["sig", "Signatures"], ["top", "Top 10"], ["ask", "Guests ask for"], ["shots", "Shots"], ["zero", "No alcohol"], ["serves", "Serves"]];
+const SX_GROUPS = [["all", "Everything"], ["sig", "Creations"], ["top", "Top 10"], ["ask", "Guests ask for"], ["shots", "Shots"], ["zero", "No alcohol"], ["serves", "Serves"]];
 // The Menu's kinds of drink too (Martinis, Margaritas, Sours…), signatures first, then A to Z.
 const SX_FAMS = () => PL_FAMS.map(([k, t]) => [`f:${k}`, t]);
 const sxTitle = (k) => [...SX_GROUPS, ...SX_FAMS()].find((x) => x[0] === k)[1];
@@ -28,7 +28,7 @@ const sxWide = () => matchMedia("(min-width: 700px)").matches;
 const sxSaveRound = () => store.set("sx.round", [...SX.round]);
 const sxRoundN = () => [...SX.round.values()].reduce((a, b) => a + b, 0);
 function sxGroup(k) {
-  if (k.startsWith("f:")) { const f = PL_FAMS.find((x) => x[0] === k.slice(2))[2], sig = (d) => (d.section === "Black Tap Signatures" ? 0 : 1); return D.filter(f).sort((a, b) => sig(a) - sig(b) || a.name.localeCompare(b.name)); }
+  if (k.startsWith("f:")) { const f = PL_FAMS.find((x) => x[0] === k.slice(2))[2], sig = (d) => (d.section === "Derek's Creations" ? 0 : 1); return D.filter(f).sort((a, b) => sig(a) - sig(b) || a.name.localeCompare(b.name)); }
   if (k === "top") return rushNames().map((n) => D.find((d) => d.name === n)).filter(Boolean);
   return rapidList(RAPID_GROUPS[{ sig: 0, ask: 1, shots: 2, zero: 3, serves: 4 }[k]][1]);
 }
@@ -39,7 +39,7 @@ function sxParts() {
   const seen = new Set(), parts = [];
   for (const [k, t] of SX_GROUPS.slice(1)) {
     const ds = sxGroup(k).filter((d) => !seen.has(d.id) && hit(d)); ds.forEach((d) => seen.add(d.id));
-    if (ds.length) parts.push([k === "sig" ? "Black Tap signatures" : t, ds]);
+    if (ds.length) parts.push([k === "sig" ? "Derek's Creations" : t, ds]);
   }
   const rest = D.filter((d) => !seen.has(d.id) && hit(d)).sort((a, b) => a.name.localeCompare(b.name));
   if (rest.length) parts.push([q ? "Everything else" : "Every other drink, A to Z", rest]);
@@ -78,7 +78,7 @@ const SX_XS = [1, 2, 3, 4, 6, 8];
 // The liquid in one drink, from its ml lines (toppings like "Top ~100 ml" count; a garnish doesn't).
 const sxMl = (d) => Math.round(d.spec.reduce((t, l) => { const m = l.match(/^(?:top(?: about)?\s+|side:\s*)?(\d+(?:\.\d+)?)\s?ml\b/i); return t + (m ? +m[1] : 0); }, 0));
 // The alcohol-free version a guest can have instead: the house list's own pairs, then any Virgin or No- drink named after it.
-const SX_ZERO = { "Pornstar Martini": "No-Star Martini", "Espresso Martini": "Espresso No-tini", "Cosmopolitan": "Virgin Cosmo", "London Cosmo": "Virgin Cosmo", "Piña Colada": "Virgin Colada", "Hugo Spritz": "Virgin Hugo", "Bloody Mary": "Virgin Mary", "Moscow Mule": "Virgin Mule" };
+const SX_ZERO = { "Pornstar Martini": "No-Star Martini", "Espresso Martini": "Espresso No-tini", "Cosmopolitan": "Virgin Cosmo", "Piña Colada": "Virgin Colada", "Hugo Spritz": "Virgin Hugo", "Bloody Mary": "Virgin Mary", "Moscow Mule": "Virgin Mule" };
 const SX_ZEROS = D.filter((d) => /^(virgin|no-)/i.test(d.name) || /No-tini/.test(d.name));
 function sxZero(d) {
   if (SX_ZEROS.includes(d) || d.section === "Zero Proof") return null;
@@ -171,7 +171,7 @@ const SX_BACK = "";
    sour needs. Each one scales and has one tap to date its label, when the bar's date labels list has it. Then every
    other bar date label, so the iPad can do the lot. The use-by is today plus the days the label's set up with. */
 const SX_BATCH = () => [
-  { n: "Sugar syrup", lines: ["1 kg white caster sugar", "1 L hot water"], how: ["Stir until it's clear, leave it to cool, then bottle it."], note: "The standard 1:1 recipe, not from a Black Tap card. If the bar's bottle says otherwise, follow the bottle." },
+  { n: "Sugar syrup", lines: ["1 kg white caster sugar", "1 L hot water"], how: ["Stir until it's clear, leave it to cool, then bottle it."], note: "The standard 1:1 recipe, not from a house card. If the bar's bottle says otherwise, follow the bottle." },
   ...DATA.prep.filter((p) => /^\d/.test(p.spec[0])).map((p) => ({ n: p.name, lines: p.spec.filter((l) => /^\d/.test(l)), how: p.spec.filter((l) => !/^\d/.test(l)), note: "From the bar's own card." })),
   { n: "Funkin purées", lines: [], how: ["Ready made. Shake the pouch, open it and date it."] },
 ];
