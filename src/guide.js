@@ -9,12 +9,13 @@
    The 🔍 at the top of every screen opens the Guide: start here, every part of Bar Book by section, and one search that
    answers "how do I make…", "how do I…" and "what's…" with the drink, the page or the meaning, or says it isn't in Bar
    Book and sends it to maintenance to add. The same search sits in Practise and on the bar station. */
-const WALK_V = 18;
+const WALK_V = 19;
 const WALK_NEW = [
   "⭐ Derek's Creations: eight original house drinks, first in the drinks list and on the iPad",
   "Open the drinks needs no sign-in. Rapid fire and What can I make? are on the first screen",
+  "⚡ Rapid fire, 🗣 What do they like?: tap what the guest says and the drinks that fit come up, best first",
   "Running a bar team? First one in taps Set up a new team and becomes maintenance",
-  "🌍 at the top: hand a guest the phone. Their language, the drinks to tick, questions, two-way talk, the allergy card",
+  "Closing: ticking never moves the list. Finish and the totals sit under the last item",
   "Aa Bigger text on the first screen (or More, This phone): larger words and bigger buttons",
 ];
 const WALK_NAV_LINE = "🌍 is for guests who don't speak English: hand them the phone, ✕ Staff takes it back. 🔍 at the top finds any screen, drink or how-to. 🎤 beside it: hold it like a radio and talk, or tap it. ⌂ goes home, ‹ Back goes back.";
