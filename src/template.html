@@ -19,6 +19,7 @@
   --bg: #15130f;        /* back-bar wood in low light */
   --surface: #211d18;
   --line: #3a332b;
+  --edge: #7d7262;     /* input borders: 3:1 or more on bg and surface (WCAG 1.4.11) */
   --fg: #f4eee4;
   --muted: #b3a998;
   --brass: #e0ad4f;     /* tap handles and jigger brass */
@@ -40,6 +41,7 @@
   --bg: #f3ecdf;
   --surface: #ffffff;
   --line: #d6c8ae;
+  --edge: #857559;
   --fg: #14110d;
   --muted: #5a4f40;
   --brass: #a14f00;     /* 4.9:1 on paper, 5.8:1 on white, and white on it is 5.8:1 */
@@ -62,6 +64,7 @@
   --bg: #0a0a0a;
   --surface: #151412;
   --line: #3b331f;
+  --edge: #7d7262;
   --fg: #f7f1e3;
   --muted: #b9ae94;
   --brass: #d4af37;
@@ -126,7 +129,7 @@ header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; backg
 .brand h1 a { color: inherit; text-decoration: none; }
 .brand small { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .search { margin-top: 8px; display: flex; gap: 8px; }
-.search input { flex: 1; min-width: 0; font: inherit; font-size: 17px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; -webkit-appearance: none; appearance: none; }
+.search input { flex: 1; min-width: 0; font: inherit; font-size: 17px; color: var(--fg); background: var(--surface); border: 1px solid var(--edge); border-radius: 10px; padding: 10px 14px; -webkit-appearance: none; appearance: none; }
 .search input::placeholder { color: var(--muted); }
 /* Chip rows wrap onto a second line instead of scrolling sideways, so no chip is ever cut off at the screen edge. */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 10px 2px; }
@@ -363,7 +366,7 @@ nav.tabs button[aria-current="page"] svg { background: color-mix(in srgb, var(--
 .mo-cmp td, .mo-cmp th { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; }
 .mo-cmp td:first-child, .mo-cmp th:first-child { text-align: left; }
 .fld { display: block; margin-top: 10px; font-size: 14px; color: var(--muted); }
-.fld input, .fld textarea, .fld select { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 17px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; -webkit-appearance: none; appearance: none; }
+.fld input, .fld textarea, .fld select { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 17px; color: var(--fg); background: var(--surface); border: 1px solid var(--edge); border-radius: 10px; padding: 10px 12px; -webkit-appearance: none; appearance: none; }
 textarea.copybox { width: 100%; min-height: 160px; margin-top: 10px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: 16px/1.4 var(--body); }
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 18px; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .seg button { min-height: 40px; padding: 8px; border-radius: 9px; font-weight: 700; color: var(--muted); }
@@ -1095,9 +1098,12 @@ body.picking #sd-timer { display: none; }
 .welcome .wquick .btn { flex-direction: column; gap: 2px; min-height: 68px; margin: 0; padding: 8px 4px; font-size: 14px; line-height: 1.15; border-radius: 14px; }
 .welcome .wquick i { font-style: normal; font-size: 22px; }
 .welcome .wfoot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 18px; text-align: center; }
-.welcome .wlang { flex: none; display: flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 0 4px 0 12px; background: var(--surface); }
+.welcome .wlang { flex: none; display: flex; align-items: center; gap: 4px; border: 1px solid var(--edge); border-radius: 999px; padding: 0 4px 0 12px; background: var(--surface); }
 .welcome .wlang i { font-style: normal; }
-.welcome .wlang select { font: inherit; font-size: 15px; color: var(--fg); background: none; border: 0; min-height: 44px; max-width: 180px; padding: 0 10px 0 2px; }
+.welcome .wfrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.welcome .wbig { font: inherit; font-size: 16px; color: var(--fg); min-height: 46px; padding: 0 14px; cursor: pointer; }
+.welcome .wbig[aria-pressed="true"] { border-color: var(--brass); font-weight: 600; }
+.welcome .wlang select { font: inherit; font-size: 16px; color: var(--fg); background: none; border: 0; min-height: 44px; max-width: 180px; padding: 0 10px 0 2px; }
 .welcome .wip { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0; max-width: 34ch; }
 /* Drinks first: one big way in that needs nothing, then the quick ways, what it does, and the team side folded away. */
 .welcome .wgo { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 76px; margin: 0 0 10px; padding: 14px 16px; border-radius: 16px; text-align: left; justify-content: flex-start; }
@@ -1250,7 +1256,7 @@ applyTheme(); LIGHT.addEventListener("change", applyTheme);
 
 <div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="w-t"><div class="wi">
   <div class="whead"><svg viewBox="18 16 64 54" aria-hidden="true"><path d="M24 22 H76 C76 40 64 48 50 48 C36 48 24 40 24 22Z" style="fill:var(--brass)"/><path d="M24 22 H76 C76 40 64 48 50 48 C36 48 24 40 24 22Z M50 48 V66 M38 66 H62" style="stroke:var(--fg)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div><h2 id="w-t">Bar <span>Book</span></h2><p class="wtag"><span id="w-n">300+</span> cocktails, step by step. Free, and it works offline.</p></div></div>
+  <div><h2 id="w-t">Bar <span>Book</span></h2><p class="wtag" id="w-n">300 cocktails, step by step. Free, and it works offline.</p></div></div>
   <button class="btn pri wgo" id="w-drinks" data-start="bar" data-drinks="1"><i aria-hidden="true">🍸</i><span><b>Open the drinks</b><small>Every spec in UK 25 and 50 ml, with a picture guide. No sign-in.</small></span></button>
   <div class="wquick"><button class="btn" id="w-rapid" data-start="bar" data-rapid="1"><i aria-hidden="true">⚡</i><span>Rapid fire</span></button><button class="btn" id="w-make" data-start="bar" data-make="1"><i aria-hidden="true">🧪</i><span>What can I make?</span></button><button class="btn" id="w-ipad" data-start="bar" data-ipad="1"><i aria-hidden="true">📲</i><span>iPad bar station</span></button></div>
   <ul class="wvalue"><li>Derek's Creations: eight original house cocktails</li><li>Out of something? Every drink shows a swap that tastes right</li><li>Talk to guests in their own language</li></ul>
@@ -1259,7 +1265,7 @@ applyTheme(); LIGHT.addEventListener("change", applyTheme);
     <div class="wbtns"><button class="btn pri" id="w-ok" data-start="bar">Bar</button><button class="btn pri" id="w-floor" data-start="floor">Floor</button></div>
     <p class="wip">First one on your team? <button class="linkbtn" id="w-setup">Set up a new team</button></p>
   </details>
-  <div class="wfoot"><label class="wlang" translate="no"><i aria-hidden="true">🌐</i><select data-lang id="w-lang" aria-label="Language"></select></label>
+  <div class="wfoot"><div class="wfrow"><label class="wlang" translate="no"><i aria-hidden="true">🌐</i><select data-lang id="w-lang" aria-label="Language"></select></label><button class="wlang wbig" id="w-big" aria-pressed="false"><b aria-hidden="true">Aa</b> Bigger text</button></div>
   <p class="wip">🔍 at the top finds any drink, screen or setting.</p></div>
 </div></div>
 <div class="gut brandbar"><div class="brand"><h1><a href="#drinks" id="home" aria-label="Bar Book: home">Bar <span>Book</span></a></h1><div class="brandr"><button class="bell langbtn" id="lang-btn" hidden translate="no"></button><button class="hbtn" data-guest-open aria-label="Talk to a guest: their language, menu, phrases"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-2.6 2.6-2.6 14.4 0 17M12 3.5c2.6 2.6 2.6 14.4 0 17"/></svg></button><button class="hbtn sd-micb" data-sd-mic aria-label="Say it: voice" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button><button class="hbtn" data-home aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button><button class="hbtn" data-guide aria-label="Find anything: a screen, a drink or how to"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></div></div></div>
@@ -2297,7 +2303,7 @@ const QZ_KINDS = {
 };
 const QZ_ORDER = Object.keys(QZ_KINDS);
 // Ten questions, the kinds taken in turn, each drink getting the next kind that fits it. A drink comes up once, unless
-// there are fewer than ten to pick from (the Signatures): then some come up again with a different kind of question.
+// there are fewer than ten to pick from (Derek's Creations): then some come up again with a different kind of question.
 function quizMake(drinks, r) {
   qzUsual ||= { glass: usual(glassKey, "glass"), ice: usual(iceKey, "ice") };
   const qs = [], asked = new Set(), start = Math.floor(r() * QZ_ORDER.length);
@@ -3134,7 +3140,8 @@ function listFoot(k) {
 const listPane = (k) => (le?.k === k ? editHtml(k) : checklistHtml(k) + listFoot(k));
 // Who can be picked as closing manager: the managers and the owner, from the team's logins.
 // Who can be ticked as having closed: this side's team first, then everyone else. Several can be ticked.
-const closers = () => [...new Set([...(STAFF[mode] || []), ...STAFF.mgr, ...Object.values(STAFF).flat(), ...closer.split(", ").filter(Boolean)])];
+// The names list first, then everyone on the team (a new team may have no names list yet), then whoever's already ticked.
+const closers = () => [...new Set([...(STAFF[mode] || []), ...STAFF.mgr, ...Object.values(STAFF).flat(), ...(LIVE.staff || []).map((x) => x.name).filter(Boolean), ...closer.split(", ").filter(Boolean)])];
 const closedBy = () => closer.split(", ").filter(Boolean);
 // The last report this side sent before tonight, for whoever opens: its handover note and what it left undone.
 const reportDay = (r) => ukDay(ms(r.at) - 6 * 36e5);
@@ -5420,7 +5427,7 @@ $("#v-info").addEventListener("click", (e) => {
 const FEATURES = [
   { g: "Drinks", k: "drinks", n: "Drinks", go: "tab:drinks", tour: 1,
     what: "Every drink with its spec, glass, ice, garnish and method, and a picture guide for each step.",
-    staff: "Scroll A to Z with the letter strip down the side (signatures first), or by section. Search and filter, star favourites, scale a spec for up to 4 drinks, swipe to the next drink, see the house photo and how-to video, and 86 a drink that's run out." },
+    staff: "Scroll A to Z with the letter strip down the side (Derek's Creations first), or by section. Search and filter, star favourites, scale a spec for up to 4 drinks, swipe to the next drink, see the house photo and how-to video, and 86 a drink that's run out." },
   { g: "Drinks", k: "make", n: "Cocktail maker", go: "tab:make", tour: 1,
     what: "Pick or type what you've got and see every drink you can make, closest first, with swaps. Also every spec on one line, and your own recipes in My drinks.",
     staff: "Keep your own bottles in My bar on your phone, set the ml you want to use, and open any match for the full spec. Spin for a drink is under More, Games and drills." },
@@ -5746,13 +5753,18 @@ const codeNames = () => new Set([...STAFF.mgr, ...store.get("codeNames", [])].ma
 const hasCode = (n) => !!n && codeNames().has(n.toLowerCase());
 // The start screen: pick your name, type the team code once, and a manager's own code; or go straight to the drinks.
 function renderWelcomeName() {
-  const box = $("#w-name"); if (!box || (box.contains(document.activeElement) && document.activeElement.tagName === "INPUT")) return;
+  // Never while a name is being typed. The codes survive a redraw: a typed name is taken as you tap into the team
+  // code, and the field you tapped stays yours with what's in it.
+  const box = $("#w-name"); if (!box || document.activeElement?.id === "w-other") return;
+  const kept = { "w-code": $("#w-code")?.value, "w-pin": $("#w-pin")?.value }, focus = document.activeElement?.id;
   const pick = myName && !box.dataset.edit && !sharedDev ? `<div class="whi"><span class="wav" aria-hidden="true" translate="no">${esc([...myName][0].toUpperCase())}</span><b>Hi <span translate="no">${esc(myName)}</span></b><button class="linkbtn" id="w-notme">Not you?</button></div>`
     : `<p class="wme">${sharedDev ? "Shared iPad: who's using it?" : "Who are you?"}</p>${nameChips(myName, "data-w-name")}<label class="fld">${allStaff().length ? "Someone else" : "Your first name"}<input id="w-other" maxlength="30" autocomplete="given-name" placeholder="Your first name" translate="no"></label>`;
   const joined = LIVE.me || (LIVE.uid && !LIVE.anon), code = !joined && !teamCode && LIVE.api;
-  const mine = myName && hasCode(myName) && !LIVE.admin && LIVE.api;
+  // A new phone hasn't seen the team's names yet, so it can't tell a manager: the own-code field shows, marked optional.
+  const known = hasCode(myName), mine = myName && (known || !allStaff().length) && !LIVE.admin && LIVE.api;
   box.innerHTML = pick + (code || mine ? `<div class="wcodes">${code ? `<label class="fld">Team code<input id="w-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="Ask a manager"></label>` : ""}
-    ${mine ? `<label class="fld">Your own code<input id="w-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="4 numbers"></label>` : ""}</div>` : "");
+    ${mine ? `<label class="fld">${known ? "Your own code" : "Manager? Your own code"}<input id="w-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="${known ? "4 numbers" : "Managers only, else leave empty"}"></label>` : ""}</div>` : "");
+  for (const [id, v] of Object.entries(kept)) { const el = $("#" + id); if (el && v) el.value = v; if (el && id === focus) el.focus(); }
 }
 // A manager's code typed on the start screen is checked once the phone is on the team and has the managers' names.
 let pendingPin = null;
@@ -6666,7 +6678,8 @@ document.addEventListener("click", (e) => {
   if (n) { delete $("#w-name").dataset.edit; setName(n.dataset.wName); haptic(); return; }
   if (e.target.closest("#w-notme")) { $("#w-name").dataset.edit = "1"; renderWelcomeName(); }
 });
-document.addEventListener("change", (e) => { if (e.target.id === "w-other" && e.target.value.trim()) { delete $("#w-name").dataset.edit; setName(e.target.value); } });
+// After the focus has landed (on the team code, say), so the redraw keeps it there.
+document.addEventListener("change", (e) => { if (e.target.id === "w-other" && e.target.value.trim()) { const v = e.target.value; setTimeout(() => { delete $("#w-name").dataset.edit; setName(v); }); } });
 
 /* ---------- Live updates ----------
    Called by live.js whenever membership or anything shared changes. New things from other people pop up as a toast
@@ -6929,10 +6942,14 @@ if (autoBack) $("#welcome").remove();
 else {
   const w = $("#welcome"); w.hidden = false; document.body.style.overflow = "hidden";
   $("#w-lang").innerHTML = langOptions(); renderWelcomeName();
-  $("#w-n").textContent = D.length;
+  $("#w-n").textContent = `${D.length} cocktails, step by step. Free, and it works offline.`;
+  $("#w-big").setAttribute("aria-pressed", !!SD.set.a11y);
   // A phone that's already on a team opens with the team part showing; a new one leads with the drinks.
   if (teamCode || myName || sharedDev) $("#w-team").open = true;
   w.addEventListener("click", (e) => {
+    // Aa Bigger text: the same switch as Accessible mode in More, This phone.
+    const big = e.target.closest("#w-big");
+    if (big) { SD.set.a11y = !SD.set.a11y; sdSave(); sdApplyModes(); big.setAttribute("aria-pressed", SD.set.a11y); return haptic(); }
     const su = e.target.closest("#w-setup");
     if (su) { haptic(); document.body.style.overflow = ""; w.classList.add("bye"); setTimeout(() => w.remove(), 300); setMode("bar"); show("notices"); return openSetup(); }
     const b = e.target.closest("[data-start]"); if (!b) return;

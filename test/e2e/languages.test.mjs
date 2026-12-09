@@ -27,8 +27,8 @@ test("Polish on the welcome screen changes the app's words, numbers included, an
   const p = await open();
   await p.selectOption("#w-lang", "pl"); await langIs(p, "pl");
   assert.equal(await p.evaluate(() => document.documentElement.lang), "pl");
-  assert.match(await text(p, "#welcome"), /Każdy nasz napój w Twojej kieszeni\./);
-  await p.click("#w-ok");
+  assert.match(await text(p, "#welcome"), /\d+ koktajli, krok po kroku\. Za darmo i działa offline\./);
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   assert.deepEqual(await tabs(p), ["Napoje", "Zmiana", "Zespół", "Więcej"]);
   // A phrase with numbers in it is matched with the numbers taken out, and they go back where Polish puts them.
   await p.fill("#q", "gin");
@@ -38,7 +38,7 @@ test("Polish on the welcome screen changes the app's words, numbers included, an
   await p.evaluate(() => show("practice"));
   await p.waitForFunction(() => document.querySelector("#pcard .score")?.textContent === "Dobrze: 0, do powtórki: 0");
   await p.reload();
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   assert.deepEqual(await tabs(p), ["Napoje", "Zmiana", "Zespół", "Więcej"]);
   assert.deepEqual(p.errs, []);
 });
@@ -46,7 +46,7 @@ test("Polish on the welcome screen changes the app's words, numbers included, an
 test("drink names, specs and allergens stay in English, even if a word in them is in the dictionary", async () => {
   const p = await open();
   await p.selectOption("#w-lang", "pl"); await langIs(p, "pl");
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   const d = await p.evaluate(() => { const d = D.find((x) => x.allergens && x.allergens !== "None" && x.spec.length > 1); openSheet(d.id); return { name: d.name, allergens: d.allergens }; });
   await p.waitForFunction(() => document.querySelector("#sheet .how .lab")?.textContent === "Jak przygotować");
   const spec = await p.$$eval("#sheet ul.spec li", (x) => x.map((li) => li.textContent));
@@ -65,7 +65,7 @@ test("drink names, specs and allergens stay in English, even if a word in them i
 
 test("Urdu reads right to left and fits the screen; English puts every word back", async () => {
   const p = await open();
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => show("info"));
   await p.selectOption("#v-info select[data-lang]", "ur"); await langIs(p, "ur");
   assert.deepEqual(await p.evaluate(() => [document.documentElement.lang, document.documentElement.dir]), ["ur", "rtl"]);
@@ -79,7 +79,7 @@ test("Urdu reads right to left and fits the screen; English puts every word back
 
 test("Gold is black and gold whatever the phone is set to, and stays after a reload", async () => {
   const p = await open({ colorScheme: "light" });
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => show("info"));
   assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), "light");
   await p.click("[data-theme-pick=gold]");
@@ -94,7 +94,7 @@ test("Gold is black and gold whatever the phone is set to, and stays after a rel
 test("dates, names in sentences and pop-ups are translated, and EN in the header switches straight back to English", async () => {
   const p = await open();
   await p.selectOption("#w-lang", "pl"); await langIs(p, "pl");
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   // Dates come from the phone's own calendar words; a name inside a sentence is kept as it is.
   const got = await p.evaluate(() => [trLook("Friday 6 November"), trLook("Given to Sam"), trLook("Week of 9 November")]);
   assert.match(got[0], /listopada/);
@@ -117,7 +117,7 @@ test("dates, names in sentences and pop-ups are translated, and EN in the header
 test("what people write gets a Translate button that opens Google Translate in the phone's language", async () => {
   const p = await open();
   await p.selectOption("#w-lang", "pt"); await langIs(p, "pt");
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => document.querySelector("#welcome").insertAdjacentHTML("afterend", `<p id="ut-test">${ut("Ice machine slow, engineer booked")}</p>`));
   await p.waitForSelector("#ut-test .utx, #ut-test + .utx, #ut-test [data-utx]");
   // The note itself is never run through the app's dictionary.

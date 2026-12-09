@@ -93,7 +93,7 @@ const drillDue = () => { const t = fnDay(); return D.filter((d) => DR.cards[d.na
 function drillPool() {
   const t = fnDay(), r = Math.random;
   const due = D.filter((d) => DR.cards[d.name] && DR.cards[d.name].due <= t).sort((a, b) => DR.cards[a.name].b - DR.cards[b.name].b);
-  const sig = new Set(D.filter(POOLS.Signatures).map((d) => d.id));
+  const sig = new Set(D.filter(POOLS.Creations).map((d) => d.id));
   const fresh = shuffle(r, D.filter((d) => !DR.cards[d.name])).sort((a, b) => sig.has(b.id) - sig.has(a.id));
   const pool = [...due, ...fresh].slice(0, 12);
   return pool.length >= 4 ? pool : shuffle(r, D).slice(0, 12);

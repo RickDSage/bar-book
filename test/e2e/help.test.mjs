@@ -10,7 +10,7 @@ after(async () => { await browser.close(); site.close(); });
 test("Bar on the start screen shows the bar walkthrough once, × closes it, and the Guide has it and the full tour", async () => {
   const c = await browser.newContext({ viewport: { width: 375, height: 667 }, isMobile: true });
   const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.waitForSelector("#help:not([hidden])");
   assert.match(await p.textContent("#help-t"), /Your bar shift/);
   const n = await p.evaluate(() => WALK.bar.length);
@@ -18,7 +18,7 @@ test("Bar on the start screen shows the bar walkthrough once, × closes it, and 
   assert.match(await p.textContent("#help-t"), /Hand over/);
   await p.click("#help .btn.pri"); assert.equal(await p.isHidden("#help"), true);
   // Not again on the next open; Floor is its own walkthrough, the first time Shift opens on that side.
-  await p.reload(); await p.click("#w-ok"); await p.waitForTimeout(700);
+  await p.reload(); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok")); await p.waitForTimeout(700);
   assert.equal(await p.isHidden("#help"), true);
   await p.evaluate(() => setMode("floor")); await p.click("nav.tabs [data-tab=tally]");
   await p.waitForSelector("#help:not([hidden])"); assert.match(await p.textContent("#help-t"), /Your floor shift/);
@@ -51,7 +51,7 @@ test("an older walkthrough never pops up: what's new is a card in the brief, and
   const c = await browser.newContext({ viewport: { width: 375, height: 667 }, isMobile: true });
   await c.addInitScript(() => { if (localStorage.getItem("btbar.walk") == null) { localStorage.setItem("btbar.introSeen", "true"); localStorage.setItem("btbar.walk", JSON.stringify({ bar: 1 })); } });
   const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   // The ring at the top of Needs you now, on a phone that isn't on the team: nothing over the page.
   await p.waitForSelector("#alerts:not([hidden]) [data-story]");
   assert.equal(await p.isHidden("#help"), true);
@@ -64,7 +64,7 @@ test("an older walkthrough never pops up: what's new is a card in the brief, and
   await p.click("#story [data-story-walk]"); assert.match(await p.textContent("#help-t"), /Your bar shift/);
   await p.click("#help .hq-x");
   assert.equal(await p.evaluate(() => walkSeen("bar")), true);
-  await p.reload(); await p.click("#w-ok"); await p.waitForTimeout(3000);
+  await p.reload(); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok")); await p.waitForTimeout(3000);
   assert.equal(await p.isHidden("#alerts"), true); assert.equal(await p.isHidden("#help"), true);
   // More has the Guide; the Guide has both walkthroughs and the full tour.
   await p.click("nav.tabs [data-tab=info]");

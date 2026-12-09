@@ -129,7 +129,7 @@ test("drafts: what's typed survives closing the app, Save draft puts it away, Di
   assert.match(await S.$eval('[data-card="tell"] summary', (e) => e.textContent), /Draft$/);
   // Closing and opening the app: the draft is still there, and the app says so.
   await S.reload();
-  if (await S.locator("#w-ok").isVisible()) await S.click("#w-ok");
+  if (await S.locator("#w-ok").count() && await S.locator("#welcome:not([hidden])").count()) await S.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => S.click("#w-ok"));
   await S.waitForFunction(() => LIVE.ready && LIVE.me);
   await waitToast(S, /^Unfinished draft: App feedback$/);
   await part(S, "tell");

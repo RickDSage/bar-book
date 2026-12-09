@@ -196,7 +196,7 @@ test("Set up codes: one screen for every code, then a check that each one works"
   await waitText(O, box, /2 of 4 done/);
   await O.fill('[data-su-pin="t:harry"]', "6194"); await O.click('[data-su-test="harry"]');
   await waitText(O, box, /Harry 6194|Harry.*Works/);
-  await O.fill('[data-su-pin="t:ilias"]', "1111"); await O.click('[data-su-test="ilias"]');
+  await O.fill('[data-su-pin="t:isla"]', "1111"); await O.click('[data-su-test="isla"]');
   await waitText(O, box, /Doesn't match/);
   // Nothing was counted by the check.
   assert.deepEqual(await O.evaluate(() => LIVE.seniors.map((x) => x.tries)), [0, 0, 0]);

@@ -241,9 +241,9 @@ test("restocking: asked for, given to someone, brought up and confirmed, each st
   await S.click("#rs-go");
   await waitToast(S, /^Asked\. The team can see it now$/);
   await ready(T, "asked");
-  await waitToast(T, /^Sam Staff asked for 2 bags of Limes for the upstairs bar$/);
+  await waitToast(T, /^Sam Staff asked for 2 bags of Limes for the main bar$/);
   const id = await T.evaluate(() => LIVE.restock[0].id);
-  assert.match(await card(T, id), /^Limes · 2 bags for the upstairs bar Waiting Asked by Sam Staff, \d\d:\d\d · For the weekend I'll get it Not in the cellar$/);
+  assert.match(await card(T, id), /^Limes · 2 bags for the main bar Waiting Asked by Sam Staff, \d\d:\d\d · For the weekend I'll get it Not in the cellar$/);
 
   // A manager gives it to someone, who's told. Only they, or a manager, can take it on now.
   await M.selectOption(`[data-give-rs="${id}"]`, tia);

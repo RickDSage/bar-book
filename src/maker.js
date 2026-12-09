@@ -251,7 +251,7 @@ const BT_LINEUP = [
     { k: "captain morgan spiced gold", note: "Spiced rum. With Coke and a lime wedge, or ginger beer." },
     { k: "kraken black spiced", note: "Black spiced rum. With Coke, or ginger beer and lime (Kraken Storm)." },
     { k: "el jimador blanco", note: "House tequila for Margaritas and shots. A shot comes with salt and a lime wedge if asked." },
-    { k: "el jimador reposado", note: "Rested tequila for the signatures. Long with ginger ale and lime." },
+    { k: "el jimador reposado", note: "Rested tequila, as in Slow Burn. Long with ginger ale and lime." },
     { k: "buffalo trace", note: "The house bourbon. Neat, over ice, or with Coke or ginger ale." },
     { k: "bulleit bourbon", note: "Second bourbon, higher rye: Old Fashioned, Whiskey Sour, or with ginger ale." },
     { k: "jack daniel s", note: "Tennessee whiskey. Jack & Coke with a lemon wedge, or Lynchburg Lemonade." },

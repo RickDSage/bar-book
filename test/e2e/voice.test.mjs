@@ -15,7 +15,7 @@ async function open(width = 390) {
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = []; p.on("pageerror", (e) => p.errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 const parse = (p, xs) => p.evaluate((xs) => { LIVE.me = { name: "Test" }; return xs.map((x) => { const h = sdParse(x); return { kind: h.kind, names: h.names, d: h.d?.name, go: h.go, say: h.say, typed: !!h.typed, alts: (h.alts || []).map((a) => a.t) }; }); }, xs);
@@ -87,7 +87,7 @@ test("listening: the phone's guesses come in and the one that makes sense is sho
   });
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => sdVoiceOpen());
   await p.waitForSelector("#sd-voice .sd-heard");
   assert.equal(await p.evaluate(() => window.REC.maxAlternatives), 5);
@@ -106,7 +106,7 @@ test("the 🎤 sits in the top bar, never over the page; it shows the words as i
   });
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   // In the top bar, and on the drink page's: no floating button over the list.
   assert.equal(await p.locator("#sd-mic").count(), 0);
   assert.equal(await p.isVisible(".brandbar [data-sd-mic]"), true);

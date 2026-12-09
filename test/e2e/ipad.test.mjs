@@ -22,7 +22,7 @@ async function open(shared) {
 test("on an iPad the app is one centred column, not a stretched phone", async () => {
   const p = await open(false);
   assert.match(await p.textContent("#w-name"), /Hi Aria/);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   const w = await p.$eval("main", (m) => m.getBoundingClientRect().width);
   assert.ok(w <= 760, `main is ${w}px wide`);
   // Five tabs at most (Apple's guideline): My pay lives in More.
@@ -36,7 +36,7 @@ test("on an iPad the app is one centred column, not a stretched phone", async ()
 test("a shared iPad asks who's using it, hides My pay and locks a senior's code after 5 idle minutes", async () => {
   const p = await open(true);
   assert.match(await p.textContent("#w-name"), /Shared iPad: who's using it\?/);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => show("info"));
   assert.equal(await p.locator('#v-info [data-go="pay"]').count(), 0);
   await p.evaluate(() => show("pay"));
@@ -60,7 +60,7 @@ test("a shared iPad asks who's using it, hides My pay and locks a senior's code 
 test("bar station mode: big search and spec side by side on an iPad, rounds, and a clear way in and out", async () => {
   const p = await open(false);
   await p.setViewportSize({ width: 1180, height: 820 });
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => show("info"));
   assert.match(await p.textContent('[data-go="station"]'), /Turn this iPad into the bar station/);
   await p.click('[data-go="station"]');
@@ -93,7 +93,7 @@ test("bar station mode: big search and spec side by side on an iPad, rounds, and
   assert.equal(await p.isVisible("#sx-back"), true);
   await p.click("#sx-back");
   assert.equal(await p.evaluate(() => cur), "station");
-  await p.reload(); await p.click("#w-ok");
+  await p.reload(); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   assert.equal(await p.evaluate(() => [cur, SX.round.size].join()), "station,2");
   await p.click("[data-sx-exit]");
   assert.equal(await p.evaluate(() => [cur, stationOn, document.body.classList.contains("stmode")].join()), "info,false,false");
@@ -104,7 +104,7 @@ test("bar station mode: big search and spec side by side on an iPad, rounds, and
 test("bar station on a phone: one column, a tap opens the drink page, nothing wider than the screen", async () => {
   const p = await open(false);
   await p.setViewportSize({ width: 390, height: 844 });
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => show("station"));
   assert.equal(await p.isVisible("#sx-spec"), false);
   await p.click("#sx-list [data-sx-id] >> nth=0");
@@ -117,7 +117,7 @@ test("bar station on a phone: one column, a tap opens the drink page, nothing wi
 test("bar station for express service: jugs, alcohol-free swaps, rounds by build, big text, dim and wake, self-refresh", async () => {
   const p = await open(false);
   await p.setViewportSize({ width: 1180, height: 820 });
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => show("station"));
   // A jug: x8 and the total liquid.
   await p.fill("#sx-q", "margarita"); await p.keyboard.press("Enter");
@@ -154,7 +154,7 @@ test("bar station for express service: jugs, alcohol-free swaps, rounds by build
 test("bar station extras: 86 strip, glass and garnish pictures, batches with one-tap labels, quiz, set up, manager lock, back after 2 minutes", async () => {
   const p = await open(true);
   await p.setViewportSize({ width: 1180, height: 820 });
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => show("station"));
   // Glass and garnish pictures next to the words.
   await p.fill("#sx-q", "mojito"); await p.keyboard.press("Enter");
@@ -235,23 +235,23 @@ test("bar station extras: 86 strip, glass and garnish pictures, batches with one
 test("Make it now: a tap on the iPad opens big step cards with the jigger side, Done goes back, the round a drink at a time", async () => {
   const p = await open(false);
   await p.setViewportSize({ width: 1180, height: 820 });
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => { show("station"); SX.mk = true; });
-  // Signatures first: the top drink opens straight into Get ready.
-  await p.fill("#sx-q", "london cosmo"); await p.keyboard.press("Enter");
+  // The top drink opens straight into Get ready.
+  await p.fill("#sx-q", "golden hour"); await p.keyboard.press("Enter");
   assert.equal(await p.isVisible("#sxm"), true);
-  assert.match(await p.textContent("#sxm h2"), /Mes Rêves/);
-  assert.match(await p.$eval("#sxm .sxm-card", (e) => e.innerText), /BEFORE YOU START[\s\S]*Chilled coupe[\s\S]*You need[\s\S]*35 ml\s+Cîroc Red Berry/i);
-  const n = await p.evaluate(() => DATA.guides["Mes Rêves"].steps.length);
+  assert.match(await p.textContent("#sxm h2"), /Golden Hour/);
+  assert.match(await p.$eval("#sxm .sxm-card", (e) => e.innerText), /BEFORE YOU START[\s\S]*Rocks[\s\S]*You need[\s\S]*40 ml\s+aged rum/i);
+  const n = await p.evaluate(() => DATA.guides["Golden Hour"].steps.length);
   assert.equal(await p.locator("#sxm .sxm-rail li").count(), n + 1);
   // A tap on the card ticks it and the next comes up; the pour has each ml and the jigger side.
   await p.click("#sxm .sxm-card"); await p.click("#sxm .sxm-card");
   assert.match(await p.textContent("#sxm .sxm-of"), /Step 2 of/);
-  assert.match(await p.$eval("#sxm .sxm-card", (e) => e.innerText), /25\s*ml\s*lime juice\s*the 25 side/);
+  assert.match(await p.$eval("#sxm .sxm-card", (e) => e.innerText), /25\s*ml\s*passion fruit purée\s*the 25 side/);
   assert.equal(await p.locator("#sxm .sxm-rail .ok").count(), 2);
-  // ×2 scales the card: 50 ml of lime is the 50 side.
+  // ×2 scales the card: 50 ml of purée is the 50 side.
   await p.click('#sxm [data-sxm-n="2"]');
-  assert.match(await p.$eval("#sxm .sxm-card", (e) => e.innerText), /70\s*ml\s*Cîroc Red Berry[\s\S]*50\s*ml\s*lime juice\s*the 50 side/);
+  assert.match(await p.$eval("#sxm .sxm-card", (e) => e.innerText), /80\s*ml\s*aged rum[\s\S]*50\s*ml\s*passion fruit purée\s*the 50 side/);
   assert.deepEqual(await p.evaluate(() => [sxmJig(75), sxmJig(37.5), sxmJig(35), sxmJig(12.5)]), ["50 + 25", "25 + half a 25", "", "half a 25"]);
   // The last card is Done: back to the list, search cleared, the spec still next to it.
   await p.evaluate(() => sxmGo(99));
@@ -259,7 +259,7 @@ test("Make it now: a tap on the iPad opens big step cards with the jigger side, 
   await p.click("#sxm .sxm-card");
   assert.equal(await p.locator("#sxm").count(), 0);
   assert.equal(await p.inputValue("#sx-q"), "");
-  assert.match(await p.textContent("#sx-spec h3"), /Mes Rêves/);
+  assert.match(await p.textContent("#sx-spec h3"), /Golden Hour/);
   // Spec only is one tap: ▶ Make it now on the spec brings the cards back; Esc closes.
   await p.click("#sx-spec [data-sxm]");
   assert.equal(await p.isVisible("#sxm"), true);
@@ -302,7 +302,7 @@ test("Make it now: a tap on the iPad opens big step cards with the jigger side, 
 test("a big ticket: type drinks into the round, numbered in making order, only the next one open, on a phone too", async () => {
   const p = await open(false);
   await p.setViewportSize({ width: 390, height: 844 });
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => { localStorage.removeItem("btbar.sx.prepOpen"); show("station"); });
   // Set up is a cog on a phone, so Round keeps its whole name.
   assert.equal(await p.$eval('[data-sx-view="round"]', (b) => b.scrollWidth <= b.clientWidth), true);

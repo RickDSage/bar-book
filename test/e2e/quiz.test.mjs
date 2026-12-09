@@ -26,7 +26,7 @@ async function open() {
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.clock.setFixedTime(new Date("2026-11-20T20:00:00Z"));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 const practise = async (p) => { await p.click("nav.tabs [data-tab=info]"); await p.click("[data-go=practice]"); };
@@ -73,7 +73,7 @@ test("tonight's quiz is the same ten questions on every phone, shows the right a
   assert.match(await text(B, "#pquiz"), /^QUESTION 2 OF 10 .* Stop the quiz$/);
   await B.click('#pquiz [data-qz="home"]');
   assert.match(await text(B, "#pquiz"), /^TONIGHT'S QUIZ The same 10 questions for everyone tonight\. You stopped at question 2 of 10\. Carry on tonight's quiz PRACTICE QUIZ/);
-  await B.reload(); await B.click("#w-ok"); await practise(B);
+  await B.reload(); await B.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => B.click("#w-ok")); await practise(B);
   assert.match(await text(B, "#pquiz"), /You stopped at question 2 of 10\. Carry on tonight's quiz/);
   await B.click('#pquiz [data-qz="night"]');
   assert.match(await text(B, "#pquiz"), /^QUESTION 2 OF 10 /);
@@ -107,7 +107,7 @@ test("tonight's quiz is the same ten questions on every phone, shows the right a
   for (let i = 0; i < 10; i++) await answer(A, false);
   await A.click('#pquiz [data-qz="home"]');
   assert.match(await text(A, "#pquiz"), /You got 10 out of 10 tonight\. Take it again/);
-  await A.reload(); await A.click("#w-ok"); await practise(A);
+  await A.reload(); await A.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => A.click("#w-ok")); await practise(A);
   assert.match(await text(A, "#pquiz"), /You got 10 out of 10 tonight\./, "the quiz is still picked, with tonight's go");
 
   // A practice quiz comes from the part of the menu picked. The Signatures are fewer than ten, so some come up twice,

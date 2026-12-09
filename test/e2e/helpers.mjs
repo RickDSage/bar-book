@@ -70,14 +70,14 @@ export async function phone(browser, site, { start = "#w-ok", width = 390, leftO
   p.on("pageerror", (e) => p.errs.push(e.message));
   p.on("dialog", (d) => d.accept(p.answer));
   await p.goto(site.url);
-  await p.click(start);
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }); await p.click(start);
   await p.waitForFunction(() => LIVE.ready);
   return p;
 }
 // After a logout or removal the app wipes its saved data and reloads, so the welcome screen comes back.
 export async function afterReload(p) {
-  await p.waitForSelector("#w-ok");
-  await p.click("#w-ok");
+  await p.waitForSelector("#w-ok", { state: "attached" });
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.waitForFunction(() => LIVE.ready && !LIVE.uid);
 }
 export const toastOf = (p) => p.$eval("#toast", (t) => (t.hidden ? "" : t.textContent));

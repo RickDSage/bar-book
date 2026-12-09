@@ -90,16 +90,18 @@ const tap = (p, sel) => p.locator(sel).first().click();
 
 // Joining as the team does: tap your name, type the team code (and a manager's own code), tap Bar or Floor.
 async function joinByTaps(p, name, { pin, start = "#w-ok" } = {}) {
-  await p.waitForSelector("#w-name");
+  await p.waitForSelector("#w-name", { state: "attached" }); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; });
   const chip = p.locator(`#welcome [data-w-name="${name}"]`);
-  if (await chip.count()) await chip.click(); else await p.fill("#w-other", name);
+  if (await chip.count()) await chip.click(); else { await p.fill("#w-other", name); await p.press("#w-other", "Tab"); await p.waitForTimeout(150); }
   // Their language is asked as they pick their name.
   if (await p.isVisible("#langask")) await p.click('#langask [data-la=""]');
   await p.waitForSelector("#w-code");
   await p.fill("#w-code", TEAM_CODE);
   if (pin) { await p.waitForSelector("#w-pin"); await p.fill("#w-pin", String(pin)); }
+  // A typed name (a new team has no names to tap) is taken when the field is left, and the language is asked then.
+  if (await p.isVisible("#langask")) await p.click('#langask [data-la=""]');
   await look(p, `start screen, ${name}`);
-  await p.click(start);
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }); await p.click(start);
   await wait(p, (n) => LIVE.me === n, name);
   if (pin) await wait(p, () => LIVE.role === "manager");
 }
@@ -109,7 +111,7 @@ test("the dry run: a whole night and the morning after, on every kind of screen"
   await resetEmulators();
   // Maintenance on the laptop: logs in, sets Harry's own code.
   const D = await device("laptop");
-  await D.click("#w-ok"); await wait(D, () => LIVE.ready);
+  await D.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => D.click("#w-ok")); await wait(D, () => LIVE.ready);
   await D.evaluate((pw) => LIVE.api.login("olly", pw), OWNER_PW); await wait(D, () => LIVE.owner);
   await D.evaluate((pin) => LIVE.api.setSenior("Harry", String(pin)), SENIOR_PIN);
   await look(D, "laptop logged in");

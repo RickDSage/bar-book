@@ -17,7 +17,7 @@ async function open(hash = "") {
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.goto(site.url + hash);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 const text = (p, sel) => p.$eval(sel, (e) => e.textContent.trim());

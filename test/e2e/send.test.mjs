@@ -17,7 +17,7 @@ async function open() {
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.clock.setFixedTime(new Date("2026-11-20T12:00:00Z"));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   // WhatsApp and Email are links filled in as they're tapped. Opening them is stopped.
   await p.evaluate(() => addEventListener("click", (e) => { if (e.target.closest("a[data-share]")) e.preventDefault(); }, true));
   await p.click("[data-tab=info]"); await p.click('#v-info [data-go="pay"]');

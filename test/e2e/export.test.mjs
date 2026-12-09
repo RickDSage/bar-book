@@ -128,8 +128,10 @@ test("a manager imports a spreadsheet: preview first, saves new and changed line
   await waitText(M, "#tc-export", /Saved 2/);
   await S.waitForFunction(() => LIVE.labels.find((x) => x.item === "Apple juice")?.life === 5 && LIVE.labels.some((x) => x.item === "Mint" && x.station === "Garnish station"));
 
-  // Names: adds and moves, keeps everyone not in the file.
-  assert.deepEqual(await upload(M, "names", "names.csv", "Name,Role\nZoe,Bar\nEmily,Floor\nKadir,Bar\nBob,Chef"), ["new", "change", "same", "skip: Role must be Manager, Bar or Floor"]);
+  // Names: adds and moves, keeps everyone not in the file. A new team starts with none, so the managers' list goes first.
+  await M.evaluate(() => LIVE.api.saveNames({ mgr: ["Harry"], bar: ["Erin", "Kai"], floor: [] }));
+  await M.waitForFunction(() => STAFF.bar.includes("Kai"));
+  assert.deepEqual(await upload(M, "names", "names.csv", "Name,Role\nZoe,Bar\nErin,Floor\nKai,Bar\nBob,Chef"), ["new", "change", "same", "skip: Role must be Manager, Bar or Floor"]);
   await M.click("#tc-export [data-im-save]");
   await S.waitForFunction(() => STAFF.bar.includes("Zoe") && STAFF.floor.includes("Erin") && !STAFF.bar.includes("Erin") && STAFF.mgr.includes("Harry"));
 

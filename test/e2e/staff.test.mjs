@@ -21,7 +21,10 @@ test("joining: a name and the typed team code, no login; a wrong code is refused
   // An old team link no longer joins, and its code is taken out of the address bar.
   await p.goto(`${site.url}#join=${TEAM_CODE}`);
   assert.equal(await p.evaluate(() => location.hash), "");
-  await p.click('[data-w-name="Kai"]');
+  // A new team has no names to tap yet: type yours, and the language is asked as you leave the field.
+  await p.click("#w-team summary");
+  assert.match(await p.textContent("#w-name"), /Your first name/);
+  await p.fill("#w-other", "Kai"); await p.press("#w-other", "Tab");
   await p.click('#langask [data-la=""]');
   await p.click("#w-ok");
   await p.waitForFunction(() => LIVE.ready);
@@ -164,16 +167,16 @@ test("the owner adds up to four seniors with their own codes; a senior unlocks a
   // Arlo's own phone: a wrong code is counted by the server and says how many are left; the right one unlocks.
   await S.waitForFunction(() => LIVE.seniors.length === 3);
   await part(S, "unlock");
-  await S.click('[data-un-id="artur"]');
+  await S.click('[data-un-id="arlo"]');
   await S.fill("#un-pin", "1111");
   await S.click("#un-go");
   await waitToast(S, /^Wrong code. 4 more before it slows down$/);
-  await O.waitForFunction(() => LIVE.seniors.find((x) => x.id === "artur").tries === 1);
-  await S.click('[data-un-id="artur"]');
+  await O.waitForFunction(() => LIVE.seniors.find((x) => x.id === "arlo").tries === 1);
+  await S.click('[data-un-id="arlo"]');
   await S.fill("#un-pin", "7305");
   await S.click("#un-go");
   await S.waitForFunction(() => LIVE.admin && LIVE.role === "manager" && LIVE.me === "Arlo");
-  await O.waitForFunction(() => LIVE.seniors.find((x) => x.id === "artur").tries === 0);
+  await O.waitForFunction(() => LIVE.seniors.find((x) => x.id === "arlo").tries === 0);
   await S.waitForFunction(() => /Manager/.test(document.querySelector("#tm-cards").textContent) && document.querySelector("#tm-lock"));
   // Lock: back to the team's view under the phone's own name.
   await S.click("#tm-lock");
@@ -262,6 +265,8 @@ test("the start screen: pick your name, type the team code and a manager's own c
   await resetEmulators();
   const { O } = await team(browser, site, []);
   await O.evaluate(() => LIVE.api.setSenior("Sami", "6161"));
+  // A new Bar Book starts with no names: the team's own list comes from the managers.
+  await O.evaluate(() => LIVE.api.saveNames({ mgr: ["Sami"], bar: ["Simon"], floor: ["Maya"] }));
   const fresh = async () => {
     const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
     await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
@@ -269,28 +274,31 @@ test("the start screen: pick your name, type the team code and a manager's own c
     await p.goto(site.url); await p.waitForFunction(() => LIVE.ready && LIVE.api);
     return p;
   };
-  // Managers, bar and floor, no kitchen; Rapid fire and Drinks go straight in with no code.
+  // A brand-new phone hasn't seen the team's names: it asks for a first name, and an optional manager's code.
+  // Drinks go straight in with no code.
   const D = await fresh();
-  assert.match(flat(await D.$eval("#w-name", (e) => e.innerText)), /Managers .*Sami.* Bar .*Simon.* Floor .*Maya/i);
+  await D.click("#w-team summary");
+  assert.match(flat(await D.$eval("#w-name", (e) => e.innerText)), /Who are you\? Your first name/i);
   await D.click("#w-drinks");
   await D.waitForFunction(() => !document.querySelector("#welcome") && !document.querySelector("#v-drinks").hidden);
   assert.equal(await D.evaluate(() => LIVE.me), null);
-  // A bartender: name, team code, Bar.
+  const typeName = async (p, n) => { await p.click("#w-team summary"); await p.fill("#w-other", n); await p.press("#w-other", "Tab"); await p.click('#langask [data-la=""]'); };
+  // A bartender: name, team code, Bar, the own-code field left empty.
   const B = await fresh();
-  await B.click('[data-w-name="Simon"]');
-  await B.click('#langask [data-la=""]');
-  assert.equal(await B.$$eval("#w-pin", (x) => x.length), 0);
+  await typeName(B, "Simon");
+  assert.match(await B.getAttribute("#w-pin", "placeholder"), /Managers only/);
   await B.fill("#w-code", TEAM_CODE);
   await B.click("#w-ok");
   await B.waitForFunction(() => LIVE.me === "Simon" && LIVE.role === "staff");
   // A manager: name, team code and their own code, Floor: on the team and unlocked in one go.
   const M = await fresh();
-  await M.click('[data-w-name="Sami"]');
-  await M.click('#langask [data-la=""]');
+  await typeName(M, "Sami");
   await M.fill("#w-code", TEAM_CODE);
   await M.fill("#w-pin", "6161");
   await M.click("#w-floor");
   await M.waitForFunction(() => LIVE.role === "manager" && LIVE.me === "Sami", null, { timeout: 15000 });
+  // Once on the team, the phone has the managers' names list.
+  await B.waitForFunction(() => STAFF.mgr.includes("Sami") && STAFF.floor.includes("Maya"));
   // The managers keep the names: taking one off and adding one shows on the next start screen.
   await part(M, "names");
   await M.fill('[data-nm-new="bar"]', "Zed");

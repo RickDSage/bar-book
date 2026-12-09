@@ -46,7 +46,7 @@ function logRender() {
   $("#logit .help-in").innerHTML = `${head}
     <p class="lead">Anything you see, find, do, are told or tell a manager. One line is enough: it saves with your name and the time.</p>
     <div class="lg-kinds" role="group" aria-label="What is it?">${LOG_KINDS.map(([id, t]) => `<button class="chip" data-lg-kind="${id}" aria-pressed="${id === lg.what}">${t}</button>`).join("")}</div>
-    ${lg.what === "told" ? `<div class="mini">Who did you tell?</div><div class="recent" translate="no">${STAFF.mgr.map((n) => `<button class="chip" data-lg-told="${esc(n)}" aria-pressed="${lg.told === n}">${esc(n)}</button>`).join("")}</div>` : ""}
+    ${lg.what === "told" ? `<div class="mini">Who did you tell?</div><div class="recent" translate="no">${[...new Set([...STAFF.mgr, ...LIVE.seniors.filter((x) => x.id !== "owner").map((x) => x.name)])].map((n) => `<button class="chip" data-lg-told="${esc(n)}" aria-pressed="${lg.told === n}">${esc(n)}</button>`).join("")}</div>` : ""}
     ${lg.what === "out" ? pkBtn("Search or pick what ran out (several at once is fine)", "data-lg-pk86") : lg.what === "low" ? pkBtn("Pick from the list", "data-lg-pklow") : ""}
     <label class="fld">${lg.what === "out" ? "Or type what ran out" : lg.what === "low" ? "What's running low?" : "What happened?"}<textarea id="lg-text" rows="2" maxlength="${LOG_MAX - 30}" placeholder="${esc(ph)}">${esc(lg.text)}</textarea></label>
     <div class="lg-side"><span>For</span><div class="seg" role="group" aria-label="Bar or floor">${Object.keys(MODE_LISTS).map((m) => `<button data-lg-side="${m}" aria-pressed="${m === lg.side}">${sideName(m)}</button>`).join("")}</div></div>

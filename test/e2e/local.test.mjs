@@ -18,7 +18,7 @@ async function open({ start = "#w-ok", at, width = 390, recent } = {}) {
   if (at) await p.clock.setFixedTime(new Date(at));
   if (recent) await p.addInitScript((r) => localStorage.setItem("btbar.recent", r), recent);
   await p.goto(site.url);
-  await p.click(start);
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }); await p.click(start);
   return p;
 }
 
@@ -130,7 +130,7 @@ test("light, dark or the phone's own setting, remembered on this phone", async (
     return out;
   });
   assert.deepEqual(low, [], "light colours below 4.5:1");
-  await p.reload(); await p.click("#w-ok").catch(() => {});
+  await p.reload(); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok")).catch(() => {});
   assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), "light", "kept after a reload");
   // Auto follows the phone: switch the phone to light and back.
   await p.click("[data-tab=info]"); await p.click("[data-theme-pick=auto]");

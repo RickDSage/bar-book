@@ -28,7 +28,8 @@ const CREATIONS = "Derek's Creations";
 const drinks = [...src.drinks.filter((d) => !DROP.has(d.name) && noShake(d)), ...extras.map((x) => x.drink)].map(unpair)
   .sort((a, b) => (b.section === CREATIONS) - (a.section === CREATIONS)).map((d) => ({ ...d, spec: d.spec.map(clean) })).map(fixDrink).map(({ price, ...d }, i) => ({
   // No prices in the app
-  id: i, ...d, spec: d.spec.map(clean),
+  // official: the house's own drinks, which lead the maker's line-up and the "goes with" picks.
+  id: i, ...d, spec: d.spec.map(clean), ...(d.section === CREATIONS ? { official: true } : {}),
   g: icons.glassKind(d.glass.replace(/spritz/i, "wine")),
   c: icons.colourFor(d),
 }));

@@ -16,7 +16,7 @@ async function open({ width = 390, ai = false } = {}) {
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   if (ai) await p.evaluate(() => { LIVE.api = { aiOn: () => true, aiStart: () => true, translate: async (xs, to) => xs.map((x) => `[${to}] ${x}`) }; });
   return p;
 }

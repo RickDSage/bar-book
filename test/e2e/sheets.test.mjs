@@ -16,7 +16,7 @@ async function open() {
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 

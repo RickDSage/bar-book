@@ -16,7 +16,7 @@ async function open(width = 390) {
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.click("nav.tabs [data-tab=drinks]"); await p.click("#subnav [data-tab=make]");
   return p;
 }
@@ -67,7 +67,7 @@ test("an order nothing in the book has gets the closest drinks and a make-your-o
   await p.evaluate(() => { mk.pick = [{ k: "vodka" }]; mkRedraw(); });
   const r = await p.evaluate(() => Object.fromEntries(mkOrder().all.map((x) => [x.d.name, x.cover])));
   assert.equal(r["Moscow Mule"], 1);
-  assert.equal(r["Mes Rêves"], 0.7, "Cîroc Red Berry is a flavoured vodka");
+  assert.equal(r["Gummy Bear"], 0.7, "Cîroc Red Berry is a flavoured vodka");
   assert.deepEqual(p.errs, []);
 });
 
@@ -79,7 +79,7 @@ test("My bar is kept on the phone and drives the matches", async () => {
   assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem("btbar.mk.bar"))), ["aperol", "prosecco"]);
   await p.click("[data-mk=frombar] >> nth=0");
   assert.match(await out(p), /From My bar[\s\S]*MAKE IT NOW[\s\S]*Aperol Spritz/i);
-  await p.reload(); await p.click("#w-ok"); await p.click("nav.tabs [data-tab=drinks]"); await p.click("#subnav [data-tab=make]");
+  await p.reload(); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok")); await p.click("nav.tabs [data-tab=drinks]"); await p.click("#subnav [data-tab=make]");
   assert.deepEqual(await p.evaluate(() => mk.bar), ["aperol", "prosecco"], "still there after a reload");
   await p.click("[data-mk=frombar]");
   assert.match(await out(p), /Aperol Spritz/);

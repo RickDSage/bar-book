@@ -14,7 +14,7 @@ async function open() {
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = []; p.on("pageerror", (e) => p.errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 const menu = async (p, q) => { await p.fill("#q", q); return p.$$eval("#list .row .n", (xs) => xs.map((x) => x.textContent)); };
@@ -103,7 +103,7 @@ test("every message ends with a link back to the same thing, and the link opens 
   await q.route("**/live.js", (r) => r.abort());
   const r = await q.newPage();
   await r.goto(link.replace("Open in Bar Book: ", ""));
-  await r.click("#w-ok");
+  await r.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => r.click("#w-ok"));
   await r.waitForFunction(() => !document.querySelector("#sheet").hidden);
   assert.match(await r.$eval("#sheet", (e) => e.innerText), /Espresso Martini/);
   assert.equal(await r.evaluate(() => location.hash), "");

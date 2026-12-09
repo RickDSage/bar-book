@@ -338,7 +338,7 @@ const AL_FIND = [[/gluten|barley|wheat/i, "gluten"], [/milk|dairy|cream|lactose/
   [/almond/i, "almond"], [/\bnut/i, "nuts"], [/sesame/i, "sesame"], [/soy/i, "soya"], [/sulph|sulfit/i, "sulphites"], [/celery/i, "celery"], [/mustard/i, "mustard"],
   [/fish|anchov|worcester/i, "fish"], [/crustacean|prawn|shrimp|crab|lobster/i, "crustaceans"], [/mollus|mussel|oyster|squid/i, "molluscs"], [/lupin/i, "lupin"], [/\boat/i, "oats"]];
 
-// Nepali and Twi (Asante Twi), added 18 Nov 2026 for the team (Anup, Derek). Twi needs Derek's proofread.
+// Nepali and Twi (Asante Twi), added 18 Nov 2026. Twi wants a native speaker's proofread.
 const TK_MORE = {
   learns: { ne: ["माफ गर्नुहोस्, म अझै नेपाली सिक्दै छु!", "MAAF gar-NU-hos, ma AJ-hai ne-PAA-lee SIK-dai chhu"], tw: ["Kafra, meda so resua Twi!", "KAH-fra, meh-DAH so reh-SOO-ah CHWEE"] },
   greets: { ne: ["नमस्ते! तपाईंलाई के ल्याइदिऊँ?", "na-MAS-tay! ta-PAAI-laai KAY lyaa-ee-DI-oon"], tw: ["Akwaaba! Dɛn na wopɛ?", "ah-KWAH-bah! DEN nah woh-PEH"] },

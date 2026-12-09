@@ -49,7 +49,7 @@ test("Rapid fire is one tap from the start page and lists the house cocktails fi
 
 test("the house bar line-up: serve cards, classics, the shelf and My bar", async () => {
   const p = await open();
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.click("nav.tabs [data-tab=drinks]"); await p.click("#subnav [data-tab=make]");
   // The shelf opens on the line-up.
   const shelf = await p.$$eval(".mk-shelf .chip", (x) => x.map((c) => c.textContent));
@@ -95,7 +95,7 @@ test("the house bar line-up: serve cards, classics, the shelf and My bar", async
 
 test("several specs go out as one WhatsApp message, a tick box each", async () => {
   const p = await open();
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   // Each section heading sends that section's specs.
   await p.click("#list .sec .ssend >> nth=0");
   const boxes = await p.$$eval("#send [data-send-part]", (x) => x.map((b) => b.checked));

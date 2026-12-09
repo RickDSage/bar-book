@@ -20,9 +20,12 @@ const logIt = async (p, kind, text, { side, told } = {}) => {
 test("Log it: each kind goes where it belongs, with the name and time, into the handover, tonight's report and the morning", async () => {
   await resetEmulators();
   const { O, K, E } = await team(browser, site, [["K", "Kai"], ["E", "Erin"]]);
+  // A new team has no names list: a manager with their own code is someone to have told.
+  await O.evaluate(() => LIVE.api.setSenior("Harry", "5937"));
+  await K.waitForFunction(() => LIVE.seniors.some((x) => x.name === "Harry"));
   await K.click("nav.tabs [data-tab=tally]"); await K.evaluate(() => setMode("bar"));
   await logIt(K, "note", "Found a broken glass under the well");
-  await logIt(K, "told", "Two kegs of Peroni left", { told: await K.evaluate(() => STAFF.mgr[0]) });
+  await logIt(K, "told", "Two kegs of Peroni left", { told: "Harry" });
   await logIt(K, "low", "Limes");
   await logIt(K, "next", "Change the CO2 first thing");
   await logIt(K, "out", "Prosecco");

@@ -27,7 +27,7 @@ const doc = `<!doctype html><meta charset="utf-8"><style>@page{size:A4;margin:0}
   // Stop if any spec or method runs past its row, so nothing is cut off on the laminate.
   const over = await p.$$eval(".cs-row", (rows) => rows.filter((r) => { const end = r.getBoundingClientRect().bottom + 0.5; return [...r.querySelectorAll("h3, li, p")].some((x) => x.getBoundingClientRect().bottom > end); }).map((r) => r.querySelector("h3").textContent + " (" + [...r.querySelectorAll("h3, li, p")].filter((x) => x.getBoundingClientRect().bottom > r.getBoundingClientRect().bottom + 0.5).map((x) => x.closest("div").className + " " + Math.round(x.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) + "px").join(" ") + ")"));
   if (over.length && !process.env.CS_FORCE) { await b.close(); throw new Error("Text runs past its row: " + over.join(", ")); }
-  await p.pdf({ path: path.join(out, "Black-Tap-Soho-Cheat-Sheets-A4.pdf"), format: "A4", printBackground: true, preferCSSPageSize: true });
+  await p.pdf({ path: path.join(out, "Bar-Book-Cheat-Sheets-A4.pdf"), format: "A4", printBackground: true, preferCSSPageSize: true });
   const pages = await p.$$(".cs-page");
   for (let i = 0; i < pages.length; i++) {
     await pages[i].screenshot({ path: path.join(out, `cheat-${String(i + 1).padStart(2, "0")}-${CHEAT.SHEETS[i].id}.jpg`), type: "jpeg", quality: 90 });
