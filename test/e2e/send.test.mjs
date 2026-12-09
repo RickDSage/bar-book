@@ -10,14 +10,14 @@ after(async () => { await browser.close(); site.close(); });
 
 async function open() {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, timezoneId: "Europe/London", colorScheme: "dark" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.clock.setFixedTime(new Date("2026-11-20T12:00:00Z"));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   // WhatsApp and Email are links filled in as they're tapped. Opening them is stopped.
   await p.evaluate(() => addEventListener("click", (e) => { if (e.target.closest("a[data-share]")) e.preventDefault(); }, true));
   await p.click("[data-tab=info]"); await p.click('#v-info [data-go="pay"]');

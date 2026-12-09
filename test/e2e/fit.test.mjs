@@ -35,9 +35,9 @@ async function crawl(p, who, width) {
 }
 test("every page fits a phone and reads cleanly", async () => {
   await resetEmulators();
-  const { O, A, M } = await team(browser, site, [["A", "Angel"], ["M", "Mounika"]]);
+  const { O, A, M } = await team(browser, site, [["A", "Aria"], ["M", "Maya"]]);
   const all = [];
-  for (const [p, who] of [[O, "owner"], [A, "Angel"], [M, "Mounika"]]) for (const w of [414, 320]) all.push(...await crawl(p, who, w));
+  for (const [p, who] of [[O, "owner"], [A, "Aria"], [M, "Maya"]]) for (const w of [414, 320]) all.push(...await crawl(p, who, w));
   // A phone not on the team
   const X = await phone(browser, site);
   all.push(...await crawl(X, "visitor", 414));

@@ -1,6 +1,6 @@
-// Bar Book offline support. Version 2026-11-19T04:10
-const CACHE = "bar-book-2026-11-19T04:10";
-const CORE = ["./", "live.js", "manifest.webmanifest", "fonts/atkinson-400-italic.woff2", "fonts/atkinson-400.woff2", "fonts/atkinson-700.woff2", "fonts/big-shoulders-display.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+// Bar Book offline support. Version 2026-12-09T04:58
+const CACHE = "bar-book-2026-12-09T04:58";
+const CORE = ["./", "manifest.webmanifest", "fonts/atkinson-400-italic.woff2", "fonts/atkinson-400.woff2", "fonts/atkinson-700.woff2", "fonts/big-shoulders-display.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 // Safari refuses to show a page from a response that was redirected, so store a clean copy.
 const clean = (res) => (res.redirected ? res.blob().then((b) => new Response(b, { status: 200, headers: res.headers })) : Promise.resolve(res));
 self.addEventListener("install", (e) => {

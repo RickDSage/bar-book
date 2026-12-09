@@ -1,7 +1,7 @@
 {
   "name": "bar-book",
   "private": true,
-  "description": "Black Tap Bar Book: phone web app for the Black Tap Soho bar, floor and kitchen team",
+  "description": "Bar Book: a free cocktail app with UK specs, step-by-step guides and a shift kit for bar teams",
   "scripts": {
     "build": "cd src && node build.js && node site.js ..",
     "build:emu": "cd src && node build.js && node site.js ../.emusite --emu",

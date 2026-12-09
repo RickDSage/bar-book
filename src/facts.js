@@ -219,7 +219,7 @@ function factKeep(name) { const f = factOf(name); return f?.open ? { ...f.open, 
    More details, then where each fact came from. Anything with no facts yet still gets a card with what Bar Book knows
    (where it's counted, its date label), and says what's still to find, so a manager can read it off the pack. */
 const FX_OFF = new Set(["Bar supplies", "Floor supplies"]);
-// Everything we stock or date, once: the stock list, the line-up, Black Tap's date label list and the team's adds.
+// Everything we stock or date, once: the stock list, the line-up, the starter date label list and the team's adds.
 function fxAll() {
   const seen = new Map(), add = (n, g) => { const k = itNorm(n); if (!seen.has(k)) seen.set(k, { n, g }); else if (g && !seen.get(k).g) seen.get(k).g = g; };
   for (const [g, xs] of Object.entries(stockGroups())) if (!FX_OFF.has(g)) xs.forEach((n) => add(n, g));
@@ -227,19 +227,19 @@ function fxAll() {
   for (const side of Object.keys(LABEL_IDEAS)) for (const [g, xs] of LABEL_IDEAS[side]) xs.forEach(([n]) => add(n, g));
   return [...seen.values()];
 }
-// How long it keeps once opened, the venue's own days first: a date label already set up, then Black Tap's list, then
+// How long it keeps once opened, the venue's own days first: a date label already set up, then the starter list, then
 // the maker, then what that kind of thing typically keeps.
 function fxDays(name) {
   const lb = (LIVE.labels || []).find((x) => itNorm(x.item) === itNorm(name));
   if (lb?.life) return { d: lb.life, from: "venue", t: `Set on Labels (${lower(sideName(lb.side))})`, on: lb.on };
-  for (const side of Object.keys(LABEL_IDEAS)) for (const [, xs] of LABEL_IDEAS[side]) { const x = xs.find(([n]) => itNorm(n) === itNorm(name)); if (x?.[1]) return { d: x[1], from: "venue", t: "Black Tap's own rule", on: true }; }
+  for (const side of Object.keys(LABEL_IDEAS)) for (const [, xs] of LABEL_IDEAS[side]) { const x = xs.find(([n]) => itNorm(n) === itNorm(name)); if (x?.[1]) return { d: x[1], from: "venue", t: "the starter list's rule", on: true }; }
   const mk = factKeep(name);
   if (mk?.d) return { d: mk.d, from: "maker", t: mk.t, s: mk.s, on: fxNeedsLabel(name) };
   const k = itKeep(name);
   if (k?.days) return { d: k.days, from: "typical", t: k.say, on: fxNeedsLabel(name) };
   return mk ? { d: 0, from: "maker", t: mk.t, s: mk.s, on: fxNeedsLabel(name) } : k ? { d: 0, from: "typical", t: k.say, on: fxNeedsLabel(name) } : null;
 }
-// On Black Tap's date label list, or on Labels already.
+// On the starter date label list, or on Labels already.
 function fxNeedsLabel(name) {
   const n = itNorm(name);
   if ((LIVE.labels || []).some((x) => itNorm(x.item) === n)) return (LIVE.labels || []).find((x) => itNorm(x.item) === n).on;

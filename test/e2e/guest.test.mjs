@@ -16,7 +16,7 @@ async function open({ width = 390, ai = false } = {}) {
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   if (ai) await p.evaluate(() => { LIVE.api = { aiOn: () => true, aiStart: () => true, translate: async (xs, to) => xs.map((x) => `[${to}] ${x}`) }; });
   return p;
 }
@@ -27,26 +27,22 @@ test("🌍 at the top opens the guest hub: welcome by hand, menus, phrases and q
   await p.click(".brandbar [data-guest-open]");
   await p.fill("#g-q", "espa");
   await p.click('[data-g-lang="es"]');
-  assert.match(await p.textContent(".g-hello"), /¡Hola y bienvenidos a Black Tap!/);
+  assert.match(await p.textContent(".g-hello"), /¡Hola y bienvenidos!/);
   assert.match(await p.textContent(".g-hello"), /Aquí tienes nuestra carta\. Perdona, no hablo bien tu idioma/);
   await p.click('[data-g-step="main"]');
   assert.match(await p.textContent(".g-tabs"), /Hablar.*Carta.*Alergias/);
-  // Use my language opens the menu; Food lists the website's menu with Spanish section names.
-  await p.click('[data-g-menu="food"]');
-  assert.ok((await p.$$(".g-food")).length > 40);
-  assert.match(await p.textContent("#g-body"), /Hamburguesas/);
-  // Tick what they'd like: ＋ twice on one, once on another, − takes one off; My choices shows staff the list in English.
-  await p.click('.g-food [data-g-want]');
-  await p.click('.g-food [data-g-want]');
-  await p.locator('.g-food [data-g-want]').nth(1).click();
-  await p.click('.g-food [data-g-less]');
-  assert.match(await p.textContent(".g-facts"), /pollo es halal/);
+  // Use my language opens the menu: the drinks, no food menu and no prices. Tick what they'd like: ＋ twice on one, once
+  // on another, − takes one off; My choices shows staff the list in English.
+  assert.equal(await p.$$eval("[data-g-menu], .g-pr", (x) => x.length), 0);
+  await p.locator('.g-row [data-g-want]').first().click();
+  await p.locator('.g-row [data-g-want]').first().click();
+  await p.locator('.g-row [data-g-want]').nth(1).click();
+  await p.locator('.g-row [data-g-less]').first().click();
   await p.click('[data-g-mine]');
   const mine = await p.textContent(".g-mine");
   assert.match(mine, /Enséñaselo al personal/);
-  // Hot fried pickles £7.50 + Fried mozzarella £12 = £19.50, optional 13.5% service £2.63, about £22.13.
-  assert.match(mine, /1 × Hot fried pickles £7\.50/);
-  assert.match(mine, /Servicio opcional/); assert.match(mine, /£2\.63/); assert.match(mine, /£22\.13/);
+  assert.match(mine, /1 × Mes Rêves/);
+  assert.doesNotMatch(mine, /£/);
   assert.equal(await p.$$eval(".g-mine .g-food", (x) => x.length), 2);
   await p.click("[data-g-mine-clear]");
   assert.equal(await p.evaluate(() => Object.keys(GUEST.want).length), 0);

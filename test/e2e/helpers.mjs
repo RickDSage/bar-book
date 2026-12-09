@@ -64,20 +64,20 @@ export async function phone(browser, site, { start = "#w-ok", width = 390, leftO
   // morning.test.mjs tests it on.
   if (!leftOnly) await c.addInitScript(() => { try { if (localStorage.getItem("btbar.leftOnly") == null) localStorage.setItem("btbar.leftOnly", "false"); } catch {} });
   // The first-open tour would sit over the app: tests start past it (help.test.mjs checks it).
-  await c.addInitScript(() => { try { if (localStorage.getItem("btbar.introSeen") == null) (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.ctHow", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))); } catch {} });
+  await c.addInitScript(() => { try { if (localStorage.getItem("btbar.introSeen") == null) (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.ctHow", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))); } catch {} });
   const p = await c.newPage();
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   p.on("dialog", (d) => d.accept(p.answer));
   await p.goto(site.url);
-  await p.click(start);
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }); await p.click(start);
   await p.waitForFunction(() => LIVE.ready);
   return p;
 }
 // After a logout or removal the app wipes its saved data and reloads, so the welcome screen comes back.
 export async function afterReload(p) {
-  await p.waitForSelector("#w-ok");
-  await p.click("#w-ok");
+  await p.waitForSelector("#w-ok", { state: "attached" });
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.waitForFunction(() => LIVE.ready && !LIVE.uid);
 }
 export const toastOf = (p) => p.$eval("#toast", (t) => (t.hidden ? "" : t.textContent));

@@ -78,7 +78,7 @@ const me = () => ({ uid: auth.currentUser.uid, name: LIVE.me, at: serverTimestam
    keeps it. The app saves every answer on the phone, so a line is translated once per phone and works offline after.
    Allergy wording never comes from here: the guest screen's allergy card is written by hand. */
 const AI_MODEL = "gemini-3.5-flash-lite";
-const AI_RULES = `You translate for Black Tap Craft Burgers & Beer, a burger, craft beer and cocktail bar in Soho, London.
+const AI_RULES = `You translate for a busy bar and restaurant in the UK that serves cocktails, beer and food.
 Translate every string in the list from the source language into the target language, as a friendly native speaker who works in hospitality would say it: natural, polite, short and exact. Never add, explain or leave anything out.
 Keep exactly as written: drink and cocktail names, brand and product names, people's names, numbers, units (ml, cl, g, kg, L, %), emoji, arrows and symbols, and placeholders like {1}, {2}, {a}, {b}, {d}.
 "86" means sold out or taken off: keep the number 86 and translate the rest.
@@ -399,6 +399,19 @@ LIVE.api = {
     await joinTeam(code, name).catch(joinErr);
   },
   gateWait,
+  // Setting up a new team: only on a project with no owner and no team code yet. This phone becomes the owner
+  // (maintenance) with its own code, and the team code is set, in one write. The rules refuse it once a team exists.
+  async createTeam(name, code, pin) {
+    if (!TEAM_CODE_RE.test(code)) err("The team code is 4 to 8 numbers");
+    if (!/^[0-9]{4}$/.test(pin)) err("Your own code is 4 numbers");
+    if (!auth.currentUser) await signInAnonymously(auth).catch(joinErr);
+    const uid = auth.currentUser.uid, salt = hex(crypto.getRandomValues(new Uint8Array(16)).buffer), b = writeBatch(db);
+    b.set(doc(db, "config", "team"), { code });
+    b.set(doc(db, "seniors", OWNER_ID), { name, tries: 0, lastTry: serverTimestamp() });
+    b.set(doc(db, "pins", OWNER_ID), { salt, hash: await hashPin(pin, salt) });
+    b.set(doc(db, "staff", uid), { name, role: "owner", code, at: serverTimestamp(), pin: OWNER_ID });
+    await b.commit().catch((e) => err(e.code === "permission-denied" ? "This Bar Book already has a team. Ask its maintenance person for the team code" : "Couldn't set up the team. Check your signal and try again"));
+  },
   // The owner unlocks joining after too many wrong team codes, or gives the team a new code. A new code takes every
   // phone off the team, this one too unless it's the password login.
   unlockJoining: () => setDoc(doc(db, "gate", "team"), { tries: 0, lastTry: serverTimestamp() }),

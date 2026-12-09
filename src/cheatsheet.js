@@ -1,11 +1,11 @@
 /* Cheat sheets: A4 pages to print and laminate, eight drinks a page (twelve for shots), 23 pages to print double-sided on 12 sheets, drawn from the same specs as the app.
    The app's Cheat sheets view and the JPEG/PDF generator both use this file, so the paper always matches the phone. */
 const CHEAT = (() => {
-  // Families of the most ordered drinks (bestseller lists from Drinks International and UK bar sales), with Black Tap's own first.
+  // Families of the most ordered drinks (bestseller lists from Drinks International and UK bar sales), with Derek's Creations first.
   const SHEETS = [
     // 16 Nov 2026, Derek: the drinks made most come first, on one page. A best guess from the house serves and UK bestsellers; change the names here.
-    { id: "most", t: "Most Made", sub: "The eight we make every shift", names: ["Pornstar Martini", "Espresso Martini", "Aperol Spritz", "Old Fashioned", "Mojito", "Margarita", "Negroni", "London Cosmo"] },
-    { id: "signatures", t: "Black Tap Signatures", sub: "Our house cocktails", names: ["London Cosmo", "Uptown Hustle", "Salted Caramel Buzz", "Cali Heatwave", "West Coast Love", "The Paddington", "Marshmallow Boulevard", "The Rockefeller"] },
+    { id: "most", t: "Most Made", sub: "The eight we make every shift", names: ["Pornstar Martini", "Espresso Martini", "Aperol Spritz", "Old Fashioned", "Mojito", "Margarita", "Negroni", "Cosmopolitan"] },
+    { id: "signatures", t: "Derek's Creations", sub: "Original house cocktails", names: ["Mes Rêves", "Charles Street Sour", "Golden Hour", "Slow Burn", "Midnight Shift", "Last Orders", "Coastline", "First Light"] },
     { id: "martinis", t: "Martinis", sub: "Chilled martini glass, served up", names: ["Espresso Martini", "Pornstar Martini", "Dry Martini", "Dirty Martini", "French Martini", "Lemon Drop Martini", "Cosmopolitan", "Breakfast Martini"] },
     { id: "spritz", t: "Spritz & Sparkling", sub: "Spritz: glass full of ice, Prosecco first, gentle lift", names: ["Aperol Spritz", "Hugo Spritz", "Limoncello Spritz", "French 75", "Campari Spritz", "Mimosa", "Negroni Sbagliato", "Bellini"] },
     { id: "stirred", t: "Stirred & Strong", sub: "Stir cold, never shake", names: ["Old Fashioned", "Negroni", "Manhattan", "Boulevardier", "Mezcal Negroni", "Rum Old Fashioned", "Godfather", "Rob Roy"] },
@@ -60,7 +60,7 @@ const CHEAT = (() => {
   const page = (sh, i, byName, art, when) => {
     const ds = sh.names.map((n) => byName.get(n)).filter(Boolean);
     return `<section class="cs-page${ds.length > 8 ? " cs-dense" : ""}" data-sheet="${sh.id}" translate="no">
-<div class="cs-brand">${ends}<span>Black Tap Soho &middot; Cheat sheet ${i + 1} of ${SHEETS.length}</span>${ends}</div>
+<div class="cs-brand">${ends}<span>Bar Book &middot; Cheat sheet ${i + 1} of ${SHEETS.length}</span>${ends}</div>
 <h2 class="cs-title">${esc(sh.t)}</h2>
 <div class="cs-sub">${esc(sh.sub)}</div>
 <div class="cs-head"><span></span><span>Spec (ml)</span><span>Glass</span><span>Method</span><span>Garnish</span></div>

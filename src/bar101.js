@@ -1,7 +1,7 @@
 /* ---------- Bar 101: what to say when a guest asks ----------
    Short cards for training only (Practise > Bar 101): why one bottle costs more and what it changes in a drink, the
    differences between styles, picking a whisky for someone, beer basics, and how to suggest something better. Only
-   bottles from the Soho back bar. Each card says where its facts come from: the legal definitions, or the maker's own
+   bottles a well-stocked back bar carries. Each card says where its facts come from: the legal definitions, or the maker's own
    page. Nothing here goes on the specs, the menus or the bar station. Every card makes one quiz question. */
 const B101 = [
   // ---- Why it costs more ----
@@ -158,7 +158,7 @@ const B101 = [
     q: "The best moment to offer a better spirit?", a: "A short, spirit-led drink", w: ["A vodka and cola", "A pint of lager", "A soft drink"] },
   { g: "Selling it", n: "Beer drinker? Offer one cocktail",
     gist: "Most guests don't know we make cocktails. To someone on beer, suggest one signature in one line that sounds like something they'd like: fresh and citrus, or sweet and fun.",
-    say: "Have you tried our signatures? The London Cosmo's fresh and easy if you fancy a change.",
+    say: "Have you tried one of Derek's Creations? Golden Hour is fresh and easy if you fancy a change.",
     src: "",
     q: "A guest on their second lager. What do you do?", a: "Suggest one signature in a line", w: ["Read out the whole menu", "Say nothing", "Offer a shot for everyone"] },
 ];

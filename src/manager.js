@@ -63,7 +63,7 @@ function weekHtml() {
 SHARE.week = () => {
   const w = MG.week; if (!w || w.busy || w.err) return null;
   const overdue = labelsDue(LB_SIDES).filter((x) => labelDue(x) === "overdue");
-  return { what: "Weekly summary", title: `Black Tap Soho · week to ${dayName(shiftDay())}`,
+  return { what: "Weekly summary", title: `Bar Book · week to ${dayName(shiftDay())}`,
     head: [`🚫 ${w.outs} 86s · ${w.missed.length ? `⚠️ ${plural(w.missed.length, "close")} not fully done` : "✅ every close done"} · 🏷️ ${plural(w.late.length + overdue.length, "label")} late${w.quiz ? ` · 🧠 quiz ${Math.round(w.quiz.avg * 10)}/10` : ""}`],
     parts: [
       { id: "top86", label: "Most 86'd", lines: w.top86.slice(0, 10).map(([n, c]) => `${n} × ${c}`) },
@@ -157,7 +157,7 @@ function pilotHtml() {
 }
 SHARE.pilot = () => {
   const p = MG.pilot; if (!p || p.busy || p.err) return null;
-  return { what: "Pilot results", title: `Black Tap Soho · Bar Book pilot · ${piRange(p)}`, head: [piHead(p).map(([k, v]) => `${k}: ${v}`).join(" · ")],
+  return { what: "Pilot results", title: `Bar Book pilot · ${piRange(p)}`, head: [piHead(p).map(([k, v]) => `${k}: ${v}`).join(" · ")],
     parts: PI_ROWS.map((r) => ({ id: r[0], label: r[1], one: true, lines: [p.weeks.map((w) => `${piWeek(w)} ${r[3](w)}`).join(" · ")] })) };
 };
 const piCsv = (p) => toCsv(["Week to", ...PI_ROWS.map((r) => r[1])], p.weeks.map((w) => [piWeek(w), ...PI_ROWS.map((r) => r[3](w))]));
@@ -169,7 +169,7 @@ async function mgPilotImage() {
   c.width = W; c.height = H;
   const g = c.getContext("2d"), F = (w, s) => `${w} ${s}px "Atkinson Hyperlegible", system-ui, sans-serif`;
   g.fillStyle = v("--bg"); g.fillRect(0, 0, W, H);
-  g.fillStyle = v("--brass"); g.font = F(700, 30); g.fillText("BLACK TAP SOHO · BAR BOOK PILOT", pad, 92);
+  g.fillStyle = v("--brass"); g.font = F(700, 30); g.fillText("BAR BOOK PILOT", pad, 92);
   g.fillStyle = v("--fg"); g.font = F(700, 52); g.fillText("How the pilot is going", pad, 156);
   g.fillStyle = v("--muted"); g.font = F(400, 30); g.fillText(`${piRange(p)} · ${piLong(p)} · no names`, pad, 202);
   const hd = piHead(p), tw = (W - 2 * pad - 3 * 20) / 4;
@@ -218,7 +218,7 @@ const toCsv = (head, rows) => "﻿" + [head, ...rows].map((r) => r.map(csvCell).
 SHARE.lblog = () => {
   const xs = mgLbRows(); if (!xs.length) return null;
   const days = [...new Set(xs.map((e) => e.day))];
-  return { what: "Date label record", title: `Black Tap Soho · date label record · last ${MG.lb.days} days${MG.lb.side === "all" ? "" : `, ${lower(sideName(MG.lb.side))}`}`,
+  return { what: "Date label record", title: `Bar Book · date label record · last ${MG.lb.days} days${MG.lb.side === "all" ? "" : `, ${lower(sideName(MG.lb.side))}`}`,
     head: [`${plural(xs.length, "entry", "entries")}, each saved with the name and time`],
     parts: days.map((d) => ({ id: d, label: dayName(d), one: true, lines: xs.filter((e) => e.day === d).map((e) => `${hhmm(new Date(ms(e.at)))} ${e.name}: ${labelText(e, null, false)}`) })) };
 };
@@ -276,7 +276,7 @@ SHARE.training = () => {
   const ppl = trPeople().map((n) => [n, trOf(n)]), sig = trSig().length;
   const quizTop = ppl.filter(([, t]) => t.night.length >= 3).sort((a, b) => b[1].avg - a[1].avg).slice(0, 5);
   const fast = ppl.filter(([, t]) => t.best && t.best.score === t.best.of).sort((a, b) => a[1].best.secs - b[1].best.secs).slice(0, 5);
-  return { what: "Training leaderboard", title: "🏆 Black Tap Soho · training leaderboard", head: [`Last ${TR_DAYS} days. Practise > Quiz, Speed and Bar 101 in Bar Book`],
+  return { what: "Training leaderboard", title: "🏆 Bar Book · training leaderboard", head: [`Last ${TR_DAYS} days. Practise > Quiz, Speed and Bar 101 in Bar Book`],
     parts: [
       { id: "quiz", label: "Tonight's quiz", lines: quizTop.map(([n, t], i) => `${i + 1}. ${n}: ${Math.round(t.avg * 100)}% over ${t.night.length} nights`) },
       { id: "speed", label: "Fastest perfect speed drill", lines: fast.map(([n, t], i) => `${i + 1}. ${n}: ${t.best.secs} s`) },
@@ -346,7 +346,7 @@ async function mgBackup(btn) {
   btn.disabled = true; const was = btn.textContent; btn.textContent = "Reading everything…";
   try {
     const data = await A_().backup(), day = shiftDay();
-    await mgSaveFile(`bar-book-backup-${day}.json`, "application/json", mgJson({ app: "Black Tap Bar Book", kind: "backup", version: BUILD, made: new Date().toISOString(), by: LIVE.me, data }));
+    await mgSaveFile(`bar-book-backup-${day}.json`, "application/json", mgJson({ app: "Bar Book", kind: "backup", version: BUILD, made: new Date().toISOString(), by: LIVE.me, data }));
     store.set("lastBackup", Date.now()); toast("Backup ready");
   } catch { toast("Couldn't read everything. Check your signal"); }
   btn.disabled = false; btn.textContent = was; renderCard("backup");
@@ -516,7 +516,7 @@ function seenHtml() {
 }
 SHARE.brief = () => {
   const ps = briefParts().filter((p) => p.lines.length);
-  return { what: "Pre-shift brief", title: `Black Tap Soho · ${sideName(mode)} pre-shift · ${dayName(shiftDay())}`, head: [ps.length ? "" : "✅ Nothing 86'd, no labels due, no open faults"].filter(Boolean),
+  return { what: "Pre-shift brief", title: `Bar Book · ${sideName(mode)} pre-shift · ${dayName(shiftDay())}`, head: [ps.length ? "" : "✅ Nothing 86'd, no labels due, no open faults"].filter(Boolean),
     parts: [...ps.map((p) => ({ id: p.id, label: p.label, lines: p.lines.map(lineText) })), { id: "quiz", label: "Tonight's quiz", one: true, lines: ["Practise > Quiz in Bar Book: 10 questions, first go counts"] }] };
 };
 LINKS.brief = () => "#at=morning"; LINKS.week = () => "#at=week"; LINKS.lblog = () => "#at=lblog"; LINKS.training = () => "#at=tab:practice";

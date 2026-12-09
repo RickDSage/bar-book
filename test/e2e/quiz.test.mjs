@@ -19,14 +19,14 @@ const waitToast = (p, re) => p.waitForFunction((s) => new RegExp(s).test(documen
 // A phone logged out, with live.js stopped, on a Friday evening.
 async function open() {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, timezoneId: "Europe/London" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.clock.setFixedTime(new Date("2026-11-20T20:00:00Z"));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 const practise = async (p) => { await p.click("nav.tabs [data-tab=info]"); await p.click("[data-go=practice]"); };
@@ -48,7 +48,7 @@ test("tonight's quiz is the same ten questions on every phone, shows the right a
     assert.equal(await text(p, "#plead"), "Ten questions from our own specs.");
     assert.deepEqual(await p.evaluate(() => [$("#pcard").hidden, $("#ppool").hidden, $("#pquiz").hidden]), [true, true, false]);
     assert.equal(await text(p, "#pquiz"), "TONIGHT'S QUIZ The same 10 questions for everyone tonight. Start tonight's quiz "
-      + "PRACTICE QUIZ Ten questions from one part of the menu. Signatures Classics Shots & bombs Everything Start a practice quiz");
+      + "PRACTICE QUIZ Ten questions from one part of the menu. Creations Classics Shots & bombs Everything Start a practice quiz");
     await p.click('#pquiz [data-qz="night"]');
   }
   const qs = await questions(A);
@@ -73,7 +73,7 @@ test("tonight's quiz is the same ten questions on every phone, shows the right a
   assert.match(await text(B, "#pquiz"), /^QUESTION 2 OF 10 .* Stop the quiz$/);
   await B.click('#pquiz [data-qz="home"]');
   assert.match(await text(B, "#pquiz"), /^TONIGHT'S QUIZ The same 10 questions for everyone tonight\. You stopped at question 2 of 10\. Carry on tonight's quiz PRACTICE QUIZ/);
-  await B.reload(); await B.click("#w-ok"); await practise(B);
+  await B.reload(); await B.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => B.click("#w-ok")); await practise(B);
   assert.match(await text(B, "#pquiz"), /You stopped at question 2 of 10\. Carry on tonight's quiz/);
   await B.click('#pquiz [data-qz="night"]');
   assert.match(await text(B, "#pquiz"), /^QUESTION 2 OF 10 /);
@@ -107,7 +107,7 @@ test("tonight's quiz is the same ten questions on every phone, shows the right a
   for (let i = 0; i < 10; i++) await answer(A, false);
   await A.click('#pquiz [data-qz="home"]');
   assert.match(await text(A, "#pquiz"), /You got 10 out of 10 tonight\. Take it again/);
-  await A.reload(); await A.click("#w-ok"); await practise(A);
+  await A.reload(); await A.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => A.click("#w-ok")); await practise(A);
   assert.match(await text(A, "#pquiz"), /You got 10 out of 10 tonight\./, "the quiz is still picked, with tonight's go");
 
   // A practice quiz comes from the part of the menu picked. The Signatures are fewer than ten, so some come up twice,
@@ -117,9 +117,9 @@ test("tonight's quiz is the same ten questions on every phone, shows the right a
   await B.click('#pquiz [data-qz="practice"]');
   assert.equal(await B.evaluate(() => qz.qs.length === 10 && qz.qs.every((q) => POOLS["Shots & bombs"](D.find((d) => d.id === q.id)))), true);
   await B.click('#pquiz [data-qz="home"]');
-  await B.click('#pquiz [data-pool="Signatures"]');
+  await B.click('#pquiz [data-pool="Creations"]');
   await B.click('#pquiz [data-qz="practice"]');
-  assert.deepEqual(await B.evaluate(() => [qz.qs.length, new Set(qz.qs.map((q) => `${q.id} ${q.kind}`)).size, qz.qs.every((q) => POOLS.Signatures(D.find((d) => d.id === q.id)))]), [10, 10, true]);
+  assert.deepEqual(await B.evaluate(() => [qz.qs.length, new Set(qz.qs.map((q) => `${q.id} ${q.kind}`)).size, qz.qs.every((q) => POOLS.Creations(D.find((d) => d.id === q.id)))]), [10, 10, true]);
   for (const p of [A, B]) assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390, "nothing wider than the screen");
   assert.deepEqual([A.errs, B.errs], [[], []]);
 });

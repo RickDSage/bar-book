@@ -15,7 +15,7 @@ async function open(width = 390) {
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = []; p.on("pageerror", (e) => p.errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 const parse = (p, xs) => p.evaluate((xs) => { LIVE.me = { name: "Test" }; return xs.map((x) => { const h = sdParse(x); return { kind: h.kind, names: h.names, d: h.d?.name, go: h.go, say: h.say, typed: !!h.typed, alts: (h.alts || []).map((a) => a.t) }; }); }, xs);
@@ -23,7 +23,7 @@ const parse = (p, xs) => p.evaluate((xs) => { LIVE.me = { name: "Test" }; return
 test("key words in loose speech: 86, back in, specs, count, pages", async () => {
   const p = await open();
   const [a, b, c, d, e, f, g, h, i, j, k, l, m, n, o] = await parse(p, ["can you 86 the Corona please", "we've run out of limes", "eighty six tanker ray", "the corona is out", "86 limes and mint",
-    "limes are back", "yeah can I get the marshmallow boulevard spec real quick", "marsh mellow boulevard", "um what's in an espresso martini", "count tonic 12", "what's 86'd",
+    "limes are back", "yeah can I get the charles street sour spec real quick", "charls street sower", "um what's in an espresso martini", "count tonic 12", "what's 86'd",
     "86 the burger sauce", "86 san miguel zero", "open closing", "86"]);
   assert.deepEqual([a.kind, a.names], ["86", ["Corona"]]);
   assert.deepEqual(b.names, ["Limes"]);
@@ -31,8 +31,8 @@ test("key words in loose speech: 86, back in, specs, count, pages", async () => 
   assert.deepEqual([d.kind, d.names], ["86", ["Corona"]]);
   assert.deepEqual(e.names, ["Limes", "Mint"]); assert.match(e.say, /86 Limes and Mint for everyone\?/);
   assert.deepEqual([f.kind, f.names], ["back", ["Limes"]]);
-  assert.deepEqual([g.kind, g.d], ["drink", "Marshmallow Boulevard"]);
-  assert.equal(h.d, "Marshmallow Boulevard", "split words, misheard");
+  assert.deepEqual([g.kind, g.d], ["drink", "Charles Street Sour"]);
+  assert.equal(h.d, "Charles Street Sour", "misheard");
   assert.equal(i.d, "Espresso Martini");
   assert.equal(j.kind, "count"); assert.match(j.say, /^Count Tonic: 12/);
   assert.deepEqual([k.kind, k.go], ["go", "stock"]);
@@ -87,7 +87,7 @@ test("listening: the phone's guesses come in and the one that makes sense is sho
   });
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   await p.evaluate(() => sdVoiceOpen());
   await p.waitForSelector("#sd-voice .sd-heard");
   assert.equal(await p.evaluate(() => window.REC.maxAlternatives), 5);
@@ -106,7 +106,7 @@ test("the 🎤 sits in the top bar, never over the page; it shows the words as i
   });
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   // In the top bar, and on the drink page's: no floating button over the list.
   assert.equal(await p.locator("#sd-mic").count(), 0);
   assert.equal(await p.isVisible(".brandbar [data-sd-mic]"), true);

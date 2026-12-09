@@ -70,11 +70,11 @@ test("two managers changing the same list: the second is told before saving over
 
   // Refused (here, by a stand-in for the rules): the editor comes back with the changes in it.
   await M.click("[data-le-open=close]");
-  await M.fill('[data-le-t="2"]', "Milkshake bar closed and wiped");
+  await M.fill('[data-le-t="2"]', "Dessert station closed and wiped");
   await M.evaluate(() => { LIVE.api.saveList = () => Promise.reject(Object.assign(new Error("refused"), { code: "permission-denied" })); });
   await M.click("[data-le-save]");
   await waitToast(M, /^Not saved\. Your changes are still there$/);
-  assert.equal(await M.inputValue('[data-le-t="2"]'), "Milkshake bar closed and wiped");
+  assert.equal(await M.inputValue('[data-le-t="2"]'), "Dessert station closed and wiped");
 
   // Nothing changed means nothing is saved.
   await O.click("[data-le-open=close]");

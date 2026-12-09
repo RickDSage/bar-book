@@ -97,12 +97,12 @@ test("tonight's quiz, speed drills and the starter test reach Training; managers
   assert.match(t, /Quiz 70% \(1\)/);
   assert.match(t, /Speed 10\/10 in \d+ s/);
   assert.match(t, /0 of 8 signed off/);
-  await M.click('[data-tr-sign="Sam Staff|London Cosmo"]');
-  await S.waitForFunction(() => LIVE.signoffs.some((x) => x.drink === "London Cosmo"));
+  await M.click('[data-tr-sign="Sam Staff|Mes Rêves"]');
+  await S.waitForFunction(() => LIVE.signoffs.some((x) => x.drink === "Mes Rêves"));
   await S.click('#pmode [data-pmode="starter"]');
   assert.match(await text(S, "#pstart"), /Signed off by a manager .* 1 of 8 so far/i);
-  assert.match(await text(S, "#pstart"), /✅ London Cosmo/);
-  assert.equal(await attempt(S, () => LIVE.api.signOff("Sam Staff", "Uptown Hustle")), "permission-denied");
+  assert.match(await text(S, "#pstart"), /✅ Mes Rêves/);
+  assert.equal(await attempt(S, () => LIVE.api.signOff("Sam Staff", "Golden Hour")), "permission-denied");
   // Fastest perfect drill on the leaderboard.
   await M.click('[data-mg-reload="tr"]');
   await waitText(M, box, /🥇 Sam Staff \d+ s/);
@@ -184,19 +184,19 @@ test("health check, the pre-shift brief and Bar 101", async () => {
 test("Set up codes: one screen for every code, then a check that each one works", async () => {
   await resetEmulators();
   const { O } = await team(browser, site);
-  await O.evaluate(() => { const n = { mgr: ["Hassan", "Ilias"], bar: ["Emily"], floor: ["Pema"] }; return LIVE.api.saveNames(n).then(() => Object.assign(STAFF, n)); });
+  await O.evaluate(() => { const n = { mgr: ["Harry", "Isla"], bar: ["Erin"], floor: ["Priya"] }; return LIVE.api.saveNames(n).then(() => Object.assign(STAFF, n)); });
   const box = await card(O, "setup");
   assert.match(await text(O, box), /0 of 4 done/i);
-  await O.fill('[data-su-pin="owner"]', "4821"); await O.fill('[data-su-pin="m:Hassan"]', "4821"); await O.fill('[data-su-pin="m:Ilias"]', "7305");
+  await O.fill('[data-su-pin="owner"]', "4821"); await O.fill('[data-su-pin="m:Harry"]', "4821"); await O.fill('[data-su-pin="m:Isla"]', "7305");
   await O.click("[data-su-save]");
   assert.equal(await O.evaluate(() => $("#toast").textContent), "Two of those are the same. Each one must be different");
-  await O.fill('[data-su-pin="m:Hassan"]', "6194");
+  await O.fill('[data-su-pin="m:Harry"]', "6194");
   await O.click("[data-su-save]");
   await O.waitForFunction(() => LIVE.seniors.length === 3);
   await waitText(O, box, /2 of 4 done/);
-  await O.fill('[data-su-pin="t:hassan"]', "6194"); await O.click('[data-su-test="hassan"]');
-  await waitText(O, box, /Hassan 6194|Hassan.*Works/);
-  await O.fill('[data-su-pin="t:ilias"]', "1111"); await O.click('[data-su-test="ilias"]');
+  await O.fill('[data-su-pin="t:harry"]', "6194"); await O.click('[data-su-test="harry"]');
+  await waitText(O, box, /Harry 6194|Harry.*Works/);
+  await O.fill('[data-su-pin="t:isla"]', "1111"); await O.click('[data-su-test="isla"]');
   await waitText(O, box, /Doesn't match/);
   // Nothing was counted by the check.
   assert.deepEqual(await O.evaluate(() => LIVE.seniors.map((x) => x.tries)), [0, 0, 0]);

@@ -68,6 +68,45 @@ const shotShake = (sp) => [S.tin(pick(sp, ALL)), S.shake("Fill the tin with ice.
 const fizzUp = (sp, g) => [S.glass(pick(sp, /^\d/), "Measure with the jigger and pour into the coupe."), S.top(pick(sp, TOPS), "Tilt the glass and top up slowly so it doesn't foam over."), S.garnish(g)];
 
 const X = [
+  // ---------- Derek's Creations ----------
+  // Derek's own house cocktails (9 Dec 2026): original recipes, each built on a proven balance (about 25 ml of citrus to
+  // 20 to 25 ml of sweet in the sours, 2 to 1 or richer spirit to modifier in the stirred drinks), in UK 25 and 50 ml
+  // jigger steps. They stand at the top of the menu as their own section.
+  { section: "Derek's Creations", name: "Mes Rêves", tags: ["Floral", "Fruity", "Silky"], blurb: "gin, raspberry and elderflower with lemon and a silky foam", glass: "Chilled coupe", ice: "None (served up)", colour: "#e2557a",
+    desc: "Named after Derek's own label: \"my dreams\" in French. London dry gin, ripe raspberry and elderflower, kept bright with fresh lemon and finished with a soft, silky foam.",
+    method: "Dry shake, shake with ice, double strain", spec: ["40 ml gin", "15 ml St-Germain", "20 ml raspberry purée", "20 ml lemon juice", "5 ml sugar syrup", "2 drops foamer"], garnish: "Lemon twist",
+    steps: (sp) => foamUp(sp, "Lemon twist") },
+  { section: "Derek's Creations", name: "Charles Street Sour", tags: ["Sour", "Smooth", "Nutty"], blurb: "bourbon, amaretto, honey and lemon with a bitters-dotted foam", glass: "Rocks", ice: "1 large cube", colour: "#e0a24a",
+    desc: "A warm, rounded sour: bourbon and amaretto sweetened with honey, sharpened with lemon, served over one big cube with Angostura dotted across the foam.",
+    method: "Dry shake, shake with ice, double strain over a large cube, dot the bitters on the foam", spec: ["40 ml bourbon", "20 ml amaretto", "25 ml lemon juice", "10 ml honey syrup (2:1)", "2 drops foamer", "2 dashes Angostura"], allergens: "Almond flavour (amaretto), ask about nut allergies", garnish: "Angostura dots on the foam, orange zest",
+    steps: (sp) => [S.ice("large", "rocks glass"), S.tin(pick(sp, /ml|drops/)), S.dry(), S.shakeAgain(), S.strain("Hawthorne strainer on the tin, fine strainer over the glass. Strain over the large cube.", true),
+      S.garnish("Dot 2 dashes of Angostura across the foam, then squeeze the orange zest over the top")] },
+  { section: "Derek's Creations", name: "Golden Hour", tags: ["Tropical", "Bittersweet"], blurb: "aged rum, Aperol and passion fruit with lime", glass: "Rocks", ice: "Cubed", colour: "#f29a3a",
+    desc: "Sunset in a glass. Aged rum and passion fruit, with a bittersweet orange edge from Aperol and enough lime to keep it bright and dangerously easy.",
+    method: "Shake, strain over fresh ice", spec: ["40 ml aged rum", "15 ml Aperol", "25 ml passion fruit purée", "20 ml lime juice", "10 ml sugar syrup"], garnish: "Orange wheel",
+    steps: (sp) => [S.ice("cubed", "rocks glass"), S.tin(pick(sp, ALL)), S.shake(), S.strain("Hawthorne strainer on the tin, fine strainer over the glass, so no seeds get through. Strain over the ice.", true), S.garnish("Orange wheel")] },
+  { section: "Derek's Creations", name: "Slow Burn", tags: ["Spicy", "Smoky", "Tropical"], blurb: "reposado and mezcal with chilli liqueur, pineapple and lime", glass: "Rocks", ice: "1 large cube", colour: "#e8a63a",
+    desc: "Tequila with a little smoke from mezcal, juicy pineapple up front and a gentle chilli warmth from Ancho Reyes that builds sip by sip, never burns.",
+    method: "Shake, double strain over a large cube", spec: ["35 ml reposado tequila", "15 ml mezcal", "15 ml Ancho Reyes", "50 ml pineapple juice", "15 ml lime juice", "10 ml agave syrup"], garnish: "Pineapple wedge",
+    steps: (sp) => [S.ice("large", "rocks glass"), S.tin(pick(sp, ALL)), S.shake(), S.strain("Hawthorne strainer on the tin, fine strainer over the glass. Strain over the large cube.", true), S.garnish("Pineapple wedge on the rim")] },
+  { section: "Derek's Creations", name: "Midnight Shift", tags: ["Coffee", "Rich"], blurb: "cognac, espresso, coffee and hazelnut with a pinch of salt", glass: "Chilled coupe", ice: "None (served up)", colour: "#3a2418",
+    desc: "The after-close coffee cocktail. Cognac instead of vodka gives it depth, hazelnut rounds it out and a pinch of salt lifts the coffee. Shaken hard for a thick crema.",
+    method: "Shake very hard, double strain", spec: ["35 ml cognac", "15 ml coffee liqueur", "10 ml Frangelico", "35 ml fresh espresso", "10 ml demerara syrup", "Pinch of salt"], allergens: "Hazelnut (Frangelico)", garnish: "3 coffee beans",
+    steps: (sp) => [S.chill("coupe"), S.tin(pick(sp, ALL)), S.shake("Fill the tin with ice. Seal it and shake very hard for 15 seconds to build the crema."), S.strain(UP, true), S.garnish("3 coffee beans floated on the crema")] },
+  { section: "Derek's Creations", name: "Last Orders", tags: ["Strong", "Smoky"], blurb: "rye, a touch of peated Scotch, honey and two bitters, stirred", glass: "Rocks", ice: "1 large cube", colour: "#a8642a",
+    desc: "A slow, end-of-the-night sipper. Spicy rye stirred with honey and cocoa bitters, with a whisper of peated Scotch for a campfire finish.",
+    method: "Stir 30 seconds, strain over a large cube", spec: ["40 ml rye whiskey", "10 ml peated Scotch", "10 ml honey syrup (2:1)", "2 dashes chocolate bitters", "1 dash orange bitters"], garnish: "Orange zest",
+    steps: (sp) => [S.ice("large", "rocks glass"), S.mix(pick(sp, ALL)), S.stir(30), S.strainMix("Strain over the large cube in the rocks glass."), S.garnish("Orange zest", "Squeeze the zest over the drink so the oils land on top, then drop it in.")] },
+  { section: "Derek's Creations", name: "Coastline", tags: ["Savoury", "Strong", "Dry"], blurb: "gin and fino sherry, a dash of olive brine, stirred ice-cold", glass: "Chilled coupe", ice: "None (served up)", colour: "#e6ecd0",
+    desc: "A bone-dry, sea-breeze martini. Gin and fino sherry with a little dry vermouth, a dash of olive brine for salinity and orange bitters to tie it together.",
+    method: "Stir 30 seconds, strain into a chilled coupe", spec: ["40 ml gin", "20 ml fino sherry", "10 ml dry vermouth", "5 ml olive brine", "1 dash orange bitters"], allergens: "Sulphites (sherry and vermouth)", garnish: "Green olive and a lemon twist",
+    steps: (sp) => upStir(sp, "Green olive on a pick and a lemon twist") },
+  { section: "Derek's Creations", name: "First Light", tags: ["Fresh", "Fizzy"], blurb: "calvados, vodka, apple and ginger, topped with Prosecco", glass: "Coupe or flute", ice: "None", colour: "#f0e2a0",
+    desc: "Crisp and celebratory. Calvados and vodka shaken with apple, ginger and lemon, then lengthened with cold Prosecco for a dry, sparkling finish.",
+    method: "Shake, double strain, top with Prosecco", spec: ["25 ml calvados", "25 ml vodka", "25 ml apple juice", "15 ml ginger syrup", "15 ml lemon juice", "Top 50 ml Prosecco"], garnish: "Thin apple slice",
+    steps: (sp) => [S.chill("coupe"), S.tin(pick(sp, /^\d/)), S.shake(), S.strain("Hawthorne strainer on the tin, fine strainer over the glass. Strain into the chilled glass, leaving room at the top.", true),
+      S.top(pick(sp, TOPS), "Tilt the glass and top with Prosecco slowly so it doesn't foam over."), S.garnish("Thin apple slice on the rim")] },
+
   // ---------- Cocktails ----------
   { section: "Long & Refreshing", name: "Bloody Mary", price: 14, tags: ["Savoury", "Spicy"], blurb: "tomato, spice and a squeeze of lemon", glass: "Highball", ice: "Cubed", colour: "#b3261e",
     method: "Roll between two tins with ice, strain over fresh ice", spec: ["50 ml Smirnoff", "100 ml tomato juice", "15 ml lemon juice", "2 dashes Worcestershire sauce", "2 dashes Tabasco", "Pinch of celery salt and black pepper"], garnish: "Celery stick, lemon wedge", allergens: "Celery, Fish (Worcestershire sauce)",

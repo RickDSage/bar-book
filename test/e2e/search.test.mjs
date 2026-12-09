@@ -10,11 +10,11 @@ after(async () => { await browser.close(); site.close(); });
 
 async function open() {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, timezoneId: "Europe/London" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = []; p.on("pageerror", (e) => p.errs.push(e.message));
-  await p.goto(site.url); await p.click("#w-ok");
+  await p.goto(site.url); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 const menu = async (p, q) => { await p.fill("#q", q); return p.$$eval("#list .row .n", (xs) => xs.map((x) => x.textContent)); };
@@ -99,11 +99,11 @@ test("every message ends with a link back to the same thing, and the link opens 
   assert.doesNotMatch(await p.evaluate(() => shareText("pars")), /join=/);
   // Opening it: the start screen, then straight to the spec.
   const q = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
-  await q.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await q.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await q.route("**/live.js", (r) => r.abort());
   const r = await q.newPage();
   await r.goto(link.replace("Open in Bar Book: ", ""));
-  await r.click("#w-ok");
+  await r.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => r.click("#w-ok"));
   await r.waitForFunction(() => !document.querySelector("#sheet").hidden);
   assert.match(await r.$eval("#sheet", (e) => e.innerText), /Espresso Martini/);
   assert.equal(await r.evaluate(() => location.hash), "");

@@ -1,6 +1,6 @@
 /* ---------- Export ----------
    Everything the team logs in Bar Book, in one place for the managers: pick the dates, the side, a person and which
-   logs, then open it as an Excel workbook (one tab per log), CSV files (for Nory or anything else that imports a
+   logs, then open it as an Excel workbook (one tab per log), CSV files (for anything that imports a
    spreadsheet), a printable table, or copy it straight into a spreadsheet. It reads the shared database, so any
    manager can run it on their own phone, the bar iPad or a laptop, whoever logged it and wherever. Nothing is written.
    No library: the workbook is a few XML files in a plain zip, built here. */
@@ -102,10 +102,10 @@ function exOutHtml() {
   const none = T.some((x) => x.rows.length) ? "Tick a log with lines in it." : "Nothing logged for these filters. Try more nights, both sides or everyone.";
   return `${filters}
     ${n ? `<div class="actions"><button class="btn pri" data-ex-go="xlsx">Excel workbook</button><button class="btn" data-ex-go="csv">CSV files</button><button class="btn" data-ex-go="docx">Word document</button>${EX.pics?.key === exPicKey() ? (EX.pics.files ? `<button class="btn pri" data-ex-go="jpeg">Share ${plural(EX.pics.files.length, "picture")}</button>` : `<button class="btn" disabled>Making the pictures…</button>`) : `<button class="btn" data-ex-go="jpeg">Pictures (JPEG)</button>`}<button class="btn" data-ex-go="print">Print</button><button class="btn" data-ex-go="copy">Copy</button></div>
-      <p class="note">${plural(n, "line")} from ${plural(picked.length, "log")}. <b>Excel workbook</b>: one file, a tab for each log, opens in Excel, Numbers and Google Sheets. <b>CSV files</b>: one for each log, for Nory or any system that imports a spreadsheet. <b>Pictures</b>: each log as JPEG images, for WhatsApp or a phone that can't open a spreadsheet. <b>Word document</b>: the tables, ready for a report, opens in Word, Pages and Google Docs. <b>Copy</b> pastes as a table into Word or Docs, and as columns into a spreadsheet. On a phone or the iPad the file goes to the share sheet: Mail, Save to Files, AirDrop or WhatsApp.</p>` : `<p class="note">${none}</p>`}
+      <p class="note">${plural(n, "line")} from ${plural(picked.length, "log")}. <b>Excel workbook</b>: one file, a tab for each log, opens in Excel, Numbers and Google Sheets. <b>CSV files</b>: one for each log, for any stock, till or rota system that imports a spreadsheet. <b>Pictures</b>: each log as JPEG images, for WhatsApp or a phone that can't open a spreadsheet. <b>Word document</b>: the tables, ready for a report, opens in Word, Pages and Google Docs. <b>Copy</b> pastes as a table into Word or Docs, and as columns into a spreadsheet. On a phone or the iPad the file goes to the share sheet: Mail, Save to Files, AirDrop or WhatsApp.</p>` : `<p class="note">${none}</p>`}
     ${logs}
     ${n ? `<div class="mini">See it here</div>${picked.map((x) => `<details class="ex-prev"><summary>${x.L.n} <span class="s">${plural(x.rows.length, "line")}</span></summary><div class="ex-scroll">${exTableHtml(x, 60)}</div>${x.rows.length > 60 ? `<p class="note">First 60 lines here. The file has all ${x.rows.length}.</p>` : ""}</details>`).join("")}` : ""}
-    <p class="note">Bar Book can't send to Nory by itself: Nory doesn't offer a link for other apps to send to. Import the CSV in Nory, if your account takes a spreadsheet import, or attach it to an email.</p>`;
+    <p class="note">Bar Book never sends to another system by itself. Import the CSV there, or attach it to an email.</p>`;
 }
 // One card, both ways: Export (what the team logged, out to a file) and Import (a spreadsheet in, src/import.js).
 function exportHtml() {
@@ -132,7 +132,7 @@ function exGo(how) {
     const key = exPicKey();
     if (EX.pics?.key === key) return exSaveFiles(EX.pics.files);
     EX.pics = { key, files: null }; renderCard("export");
-    return Promise.all(xs.map((x) => msgCards(`Black Tap Soho · ${x.L.n}`, per(x)))).then((fss) => {
+    return Promise.all(xs.map((x) => msgCards(`Bar Book · ${x.L.n}`, per(x)))).then((fss) => {
       if (EX.pics?.key !== key) return;
       EX.pics.files = fss.flat().map((f, i) => new File([f], exName(`${i + 1}.jpg`), { type: "image/jpeg" })); renderCard("export");
     }, () => { EX.pics = null; renderCard("export"); toast("Couldn't make the pictures. Try Excel or Print"); });
@@ -150,7 +150,7 @@ function exGo(how) {
     const st = document.createElement("style");
     st.textContent = "@page{size:A4 landscape;margin:10mm}#print h2{font-size:13pt;margin:10pt 0 4pt}#print table{border-collapse:collapse;width:100%;font-size:8pt;margin-bottom:10pt}#print th,#print td{border:1px solid #999;padding:2pt 4pt;text-align:left;vertical-align:top}#print th{background:#eee}#print tr{break-inside:avoid}#print td.nw{white-space:nowrap}";
     document.head.append(st);
-    $("#print").innerHTML = `<h1 style="font-size:15pt;margin:0">Black Tap Soho · Bar Book export</h1><p>${exAbout().slice(0, 5).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" · ")}</p>${xs.map((x) => `<h2>${esc(x.L.n)}</h2>${exTableHtml(x)}`).join("")}`;
+    $("#print").innerHTML = `<h1 style="font-size:15pt;margin:0">Bar Book export</h1><p>${exAbout().slice(0, 5).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" · ")}</p>${xs.map((x) => `<h2>${esc(x.L.n)}</h2>${exTableHtml(x)}`).join("")}`;
     addEventListener("afterprint", () => { st.remove(); $("#print").innerHTML = ""; }, { once: true });
     window.print();
   }
@@ -193,7 +193,7 @@ function exDocx(xs) {
   const B = ["top", "left", "bottom", "right", "insideH", "insideV"].map((k) => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join("");
   const table = (x) => `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${B}</w:tblBorders><w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${x.head.map(() => `<w:gridCol w:w="${Math.floor(15398 / x.head.length)}"/>`).join("")}</w:tblGrid>`
     + `<w:tr><w:trPr><w:tblHeader/></w:trPr>${x.head.map((h) => cell(h, true)).join("")}</w:tr>${x.rows.map((r) => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map((v, i) => cell(i === 0 ? dayName(v) : v ?? "")).join("")}</w:tr>`).join("")}</w:tbl>`;
-  const body = para("Black Tap Soho · Bar Book export", true, 32) + para(exAbout().slice(0, 5).map(([k, v]) => `${k}: ${v}`).join(" · "), false, 18)
+  const body = para("Bar Book export", true, 32) + para(exAbout().slice(0, 5).map(([k, v]) => `${k}: ${v}`).join(" · "), false, 18)
     + xs.map((x) => para(x.L.n, true, 26) + table(x) + para("", false, 10)).join("")
     + '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>';
   return new Blob([exZip([
@@ -256,5 +256,5 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 /* ---- Where it goes ---- */
 TC_SUB.export = "Every log out as Excel, CSV, pictures, Word, print or copy, and spreadsheets in";
 FEATURES.push({ g: "Team", k: "export", adm: 1, n: "Export and import", go: "export", team: 1, what: "Every log in Bar Book out to a file: closing ticks and who did each section, take overs, handovers, 86s, Log it, date labels, restock, stock counts, deliveries, issues, training and everything sent. And spreadsheets in: date labels, items, names, the stock setup with bottle sizes and weights, a past count and deliveries.",
-  mgr: "Export: pick the nights, side, person and logs, then Excel, CSV (for Nory or any import), Pictures (JPEG, for WhatsApp), Word, Print or Copy. Recommended ticks the logs most nights need. Import: get the template, fill it in, choose the file, check every line, then save. Nothing is ever deleted." });
+  mgr: "Export: pick the nights, side, person and logs, then Excel, CSV (for any import), Pictures (JPEG, for WhatsApp), Word, Print or Copy. Recommended ticks the logs most nights need. Import: get the template, fill it in, choose the file, check every line, then save. Nothing is ever deleted." });
 PLACE_KW.export = "export import upload word docx template excel spreadsheet csv xlsx download nory laptop print copy file data logs records numbers sheets";

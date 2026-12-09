@@ -41,7 +41,7 @@ test("the next shift sees the last handover, the send page lists what's left, an
   await resetEmulators();
   const { O, S } = await team(browser, site, people);
   const sam = await S.evaluate(() => LIVE.uid);
-  const text = "Black Tap Soho bar shift, Sat 24 Oct 2026, 02:10\nRun by: Sam Staff\nClosing manager: (not picked)\n\nClosing checklist: 19 of 21 done\nNot done:\n- Ice well emptied, cleaned and dried\nBlocked:\n- Glass washer drained and cleaned (Part on order)\n\n86'd: nothing\n\nNote for handover:\nIce machine slow, engineer booked\n\nSigned off by: ____________";
+  const text = "Bar Book bar shift, Sat 24 Oct 2026, 02:10\nRun by: Sam Staff\nClosing manager: (not picked)\n\nClosing checklist: 19 of 21 done\nNot done:\n- Ice well emptied, cleaned and dried\nBlocked:\n- Glass washer drained and cleaned (Part on order)\n\n86'd: nothing\n\nNote for handover:\nIce machine slow, engineer booked\n\nSigned off by: ____________";
   // Sent 30 hours ago, so always from an earlier shift.
   await adminWrite("reports/old", { side: { stringValue: "bar" }, text: { stringValue: text }, summary: { stringValue: "Bar · test" }, photos: { integerValue: "0" },
     uid: { stringValue: sam }, name: { stringValue: "Sam Staff" }, at: { timestampValue: new Date(Date.now() - 30 * 36e5).toISOString() } });
@@ -65,7 +65,7 @@ test("the next shift sees the last handover, the send page lists what's left, an
   await O.click('[data-jump="close"][data-jump-i="1"]');
   assert.equal(await O.evaluate(() => pane), "close");
 
-  await S.click(".ptabs [data-pane=send]"); await S.fill("#ho-issues", "Ice machine slow"); await S.click('[data-closer="Emily"]');
+  await S.click(".ptabs [data-pane=send]"); await S.fill("#ho-issues", "Ice machine slow"); await S.click('[data-closer="Mia Manager"]');
   await S.evaluate(() => renderTally());
   assert.equal(await S.$eval("#ho-issues", (e) => e.value), "Ice machine slow", "kept through the night");
   await S.evaluate(() => { store.set("noteDay", "2000-01-01"); renderTally(); });
@@ -114,7 +114,7 @@ test("the handover covers the four closing points and needs photos or a reason",
   const msg = await S.evaluate(() => shareText("shift"));
   assert.match(msg, /📷 No closing photos: Phone camera broken/);
   // What's missing never stops it: it goes at the top of the message, and on the Send page.
-  assert.match(msg, /^\*Black Tap Soho · Bar shift · [^*]+\*\n⚠️ Missing: Nobody picked under Closed by\n/);
+  assert.match(msg, /^\*Bar Book · Bar shift · [^*]+\*\n⚠️ Missing: Nobody picked under Closed by\n/);
   await S.evaluate(() => openSend("shift"));
   assert.match(await S.innerText(".sendgap"), /Check before it goes\s*Nobody picked under Closed by[\s\S]*It still sends as it is/);
   await S.evaluate(() => closeSheet());

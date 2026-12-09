@@ -24,7 +24,7 @@ async function open({ width = 390, height = 844, init } = {}) {
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 const games = async (p) => { await p.click("nav.tabs [data-tab=info]"); await p.click('[data-go="fun"]'); };
@@ -157,7 +157,7 @@ test("since you were last in: a changed spec is a card in the brief, not a pop-u
   await p.click("#story [data-story-x]");
   assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem("btbar.lastIn")).day), await p.evaluate(() => shiftDay()));
   assert.equal(await p.evaluate(() => specNews().changed.length), 0);
-  await p.reload(); await p.click("#w-ok"); await p.waitForTimeout(3000);
+  await p.reload(); await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok")); await p.waitForTimeout(3000);
   assert.equal(await p.isHidden("#alerts"), true);
   assert.deepEqual(p.errs, []);
 });

@@ -3,7 +3,7 @@
    Wikipedia (free, no key, no account) to see what kind of thing it is, and fills in where it's kept, whether it needs a
    date label and what happens to it at close. The person adding it checks that and changes anything that's wrong.
    Maintenance's own go on every list straight away; everyone else's wait for Maintenance to check them. Once it's on,
-   it's on the 86 list and restocking under its group, on the date labels (with its days, or on Black Tap's list for a
+   it's on the 86 list and restocking under its group, on the date labels (with its days, or on the starter list for a
    manager to fill them in from the pack), and on the side's closing page under what to do with it at close. It never
    makes a second copy of anything: a name already on the stock list, the drinks or the added items is refused.
    Days are only filled in where the venue's own rule gives them (desserts, opened today plus 2): everything else waits
@@ -264,7 +264,7 @@ function putAwayHtml(side) {
   return `<details class="setup" id="it-close"><summary>Putting away: ${plural(xs.length, "added item")}</summary>
     ${by.map(([c, ys]) => `<div class="mini">${esc(IT_CLOSE[c])}</div>${ys.map((x) => `<div class="s it-pa"><b>${esc(x.item)}</b> · ${esc(IT_STORE[x.store])}${x.label ? " · date label" : ""}${IT_KINDS[x.kind].tip ? ` · ${esc(IT_KINDS[x.kind].tip)}` : ""}</div>`).join("")}`).join("")}</details>`;
 }
-// Black Tap's date label list also holds the added items that need a label and have no days yet, for a manager to fill
+// The starter date label list also holds the added items that need a label and have no days yet, for a manager to fill
 // in from the pack.
 function itLabelIdeas(side) { const xs = itLive(side).filter((x) => x.label && !x.life).map((x) => [x.item]); return xs.length ? [["Added by the team", xs]] : []; }
 // What Open Food Facts calls a barcode's product (free, no key): { name, cats, qty }, null when it isn't listed. Throws

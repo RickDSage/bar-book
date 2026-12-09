@@ -82,8 +82,8 @@ test("a phone photo is shrunk, noted, sent with the report and locked once sent"
   const sh = await S.evaluate(() => window.shared);
   assert.equal(sh.text, undefined, "no words with the files: an iPhone would drop the photos");
   assert.deepEqual(sh.files.at(-1), ["photo-1.jpg", "image/jpeg", true], "the photo goes after the words as a picture");
-  assert.match(sh.files[0][0], /^Black-Tap-Soho-Bar-shift/);
-  assert.match(await S.evaluate(() => window.copied), /^\*Black Tap Soho · Bar shift · /, "the words are copied for the caption");
+  assert.match(sh.files[0][0], /^Bar-Book-Bar-shift/);
+  assert.match(await S.evaluate(() => window.copied), /^\*Bar Book · Bar shift · /, "the words are copied for the caption");
   await S.evaluate(() => closeSheet());
 
   assert.equal(await attempt(S, (id) => LIVE.api.notePhoto(id, "Changed later"), mine), "permission-denied");
@@ -134,7 +134,7 @@ test("photos older than 30 days are cleared when a manager opens the app", async
   const old = new Date(Date.now() - 40 * 864e5).toISOString(), recent = new Date(Date.now() - 5 * 864e5).toISOString();
   const photo = (at) => ({ data: { stringValue: "data:image/jpeg;base64,AAAA" }, note: { stringValue: "" }, report: { stringValue: "abcdefghijklmnopqrst" }, uid: { stringValue: "someone" }, name: { stringValue: "Sam Staff" }, at: { timestampValue: at } });
   await adminWrite("photos/old1", photo(old)); await adminWrite("photos/new1", photo(recent));
-  await O.reload(); await O.click("#w-ok");
+  await O.reload(); await O.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => O.click("#w-ok"));
   await O.waitForFunction(() => LIVE.owner);
   for (let i = 0; i < 40 && (await adminGet("photos/old1")).status !== 404; i++) await O.waitForTimeout(250);
   assert.equal((await adminGet("photos/old1")).status, 404, "the 40-day-old photo is gone");

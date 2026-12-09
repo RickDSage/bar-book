@@ -14,7 +14,7 @@ test("an 86 made with no signal survives closing the app, is sent when the signa
   const ctx = S.context();
   // A second tab of the app on the same device (a laptop) shares the offline copy instead of failing.
   const T = await ctx.newPage(); const terrs = []; T.on("pageerror", (e) => terrs.push(e.message));
-  await T.goto(site.url); await T.click("#w-ok").catch(() => {});
+  await T.goto(site.url); await T.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => T.click("#w-ok")).catch(() => {});
   await T.waitForFunction(() => LIVE.me === "Sam Staff", null, { timeout: 20000 });
   await T.close();
 
@@ -29,7 +29,7 @@ test("an 86 made with no signal survives closing the app, is sent when the signa
 
   await ctx.setOffline(false);
   const S2 = await ctx.newPage(); const errs = []; S2.on("pageerror", (e) => errs.push(e.message));
-  await S2.goto(site.url); await S2.click("#w-ok").catch(() => {});
+  await S2.goto(site.url); await S2.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => S2.click("#w-ok")).catch(() => {});
   await S2.waitForFunction(() => LIVE.me === "Sam Staff", null, { timeout: 20000 });
   await O.waitForFunction(() => LIVE.out.has("Limes"), null, { timeout: 20000 });
   await S2.waitForFunction(() => document.querySelector("#net").hidden);

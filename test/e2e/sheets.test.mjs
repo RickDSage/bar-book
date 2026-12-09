@@ -10,13 +10,13 @@ after(async () => { await browser.close(); site.close(); });
 
 async function open() {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, timezoneId: "Europe/London" });
-  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Angel": 99, "floor:Angel": 99 }))));
+  await c.addInitScript(() => (localStorage.setItem("btbar.introSeen", "true"), localStorage.setItem("btbar.walk", JSON.stringify({ bar: 99, floor: 99, "bar:Aria": 99, "floor:Aria": 99 }))));
   await c.route("**/live.js", (r) => r.abort());
   const p = await c.newPage();
   p.errs = [];
   p.on("pageerror", (e) => p.errs.push(e.message));
   await p.goto(site.url);
-  await p.click("#w-ok");
+  await p.evaluate(() => { const t = document.querySelector("#w-team"); if (t) t.open = true; }).then(() => p.click("#w-ok"));
   return p;
 }
 
@@ -70,7 +70,7 @@ test("Cheat sheets: a sheet sends to WhatsApp as a phone-size picture with the w
   await p.click('#v-sheets [data-send="sheet"]');
   await p.waitForFunction(() => snd && snd.photos.length === 1);
   const words = await p.evaluate(() => shareText("sheet", true, "0"));
-  assert.match(words, /^\*Most Made · Black Tap Soho\*/);
+  assert.match(words, /^\*Most Made · Bar Book\*/);
   assert.match(words, /No Passoa tonight/);
   assert.match(words, /Old Fashioned/);
   assert.deepEqual(p.errs, []);

@@ -146,7 +146,7 @@ function gPickHtml() {
 }
 // The hello: a warm welcome in their language, then the line that says we'll use the app to talk. Staff can write
 // their own second line (shown in the guest's language by hand where it's the usual one, live otherwise).
-const G_WELCOME = "Hello, and welcome to Black Tap!", G_FOLLOW = "Here's our menu. Sorry, I don't speak your language well, but this app can help us talk.";
+const G_WELCOME = "Hello, and welcome!", G_FOLLOW = "Here's our menu. Sorry, I don't speak your language well, but this app can help us talk.";
 const gHelloEn = () => store.get("guest.hello", "") || G_FOLLOW;
 const gHelloSay = () => [G_WELCOME, gHelloEn()].map((en) => gLook(en)).filter(Boolean).join(" ");
 function gHelloHtml() {
@@ -285,52 +285,30 @@ function gMenuHtml() {
   const q = GUEST.mq.trim().toLowerCase(), hit = (s) => !q || s.toLowerCase().includes(q);
   if (GUEST.mine) return gMineHtml();
   if (GUEST.open != null) return gDrinkHtml(D[GUEST.open]);
-  const sw = `<div class="seg g-menu-sw" role="group"><button data-g-menu="drinks" aria-pressed="${GUEST.menu !== "food"}">🍸 ${gT_("Drinks")}</button><button data-g-menu="food" aria-pressed="${GUEST.menu === "food"}">🍔 ${gT_("Food")}</button></div>`;
-  if (GUEST.menu === "food") return sw + gFoodHtml(hit) + gMineBar();
   const secs = SECTIONS.map((s) => [s, D.filter((d) => d.section === s && !outNow().has(d.name) && (hit(d.name) || hit(blurb(d))))]).filter(([, xs]) => xs.length);
   const more = G_MORE.map(([k, en]) => [en, pkPool().filter((x) => x.c === k && !outNow().has(x.n) && hit(x.n))]).filter(([, xs]) => xs.length);
-  return `${sw}<div class="search"><input id="g-mq" type="search" placeholder="🔍" value="${esc(GUEST.mq)}" autocomplete="off" spellcheck="false" translate="no" aria-label="Search"></div>
-    ${secs.map(([s, xs]) => `<div class="g-sec">${gT_(s)}</div>${xs.map((d) => `<div class="g-row"><button class="g-drink" data-g-drink="${d.id}"><span class="g-gl" aria-hidden="true">${glass(d)}</span><span><b translate="no">${esc(d.name)}${gPr(d.name)}</b>${gT_(blurb(d).replace(/^[^·]*·\s*/, ""), "small")}</span></button>${gWantBtn(d.name)}</div>`).join("")}`).join("")}
-    ${more.map(([en, xs]) => `<div class="g-sec">${gT_(en)}</div><div class="g-names" translate="no">${xs.map((x) => `<button class="chip" data-g-want="${esc(x.n)}" aria-pressed="${!!GUEST.want[x.n]}">${GUEST.want[x.n] ? `${GUEST.want[x.n]} × ` : ""}${esc(x.n)}${gPr(x.n)}</button>`).join("")}</div>`).join("")}
+  return `<div class="search"><input id="g-mq" type="search" placeholder="🔍" value="${esc(GUEST.mq)}" autocomplete="off" spellcheck="false" translate="no" aria-label="Search"></div>
+    ${secs.map(([s, xs]) => `<div class="g-sec">${gT_(s)}</div>${xs.map((d) => `<div class="g-row"><button class="g-drink" data-g-drink="${d.id}"><span class="g-gl" aria-hidden="true">${glass(d)}</span><span><b translate="no">${esc(d.name)}</b>${gT_(blurb(d).replace(/^[^·]*·\s*/, ""), "small")}</span></button>${gWantBtn(d.name)}</div>`).join("")}`).join("")}
+    ${more.map(([en, xs]) => `<div class="g-sec">${gT_(en)}</div><div class="g-names" translate="no">${xs.map((x) => `<button class="chip" data-g-want="${esc(x.n)}" aria-pressed="${!!GUEST.want[x.n]}">${GUEST.want[x.n] ? `${GUEST.want[x.n]} × ` : ""}${esc(x.n)}</button>`).join("")}</div>`).join("")}
     <p class="note">${gT_("Ask us about anything you don't see. Some things sell out on the night.")}</p>${gMineBar()}`;
 }
 // Ticking what they'd like: ＋ adds one, the count shows on the row, − takes one off. It is only a list to point at:
 // nothing is ordered or sent, and staff key it into the till as usual. New guest clears it.
-const gPr = (n) => gPrice(n) != null ? ` <span class="g-pr">${gMoney(gPrice(n))}</span>` : "";
 const gWantN = () => Object.values(GUEST.want).reduce((a, b) => a + b, 0);
 const gWantBtn = (n) => GUEST.want[n] ? `<span class="g-qty" translate="no"><button class="btn" data-g-less="${esc(n)}" aria-label="One less">−</button><b>${GUEST.want[n]}</b><button class="btn" data-g-want="${esc(n)}" aria-label="One more">＋</button></span>` : `<button class="btn g-want" data-g-want="${esc(n)}" aria-label="I'd like this one" translate="no">＋</button>`;
 const gMineBar = () => gWantN() ? `<button class="btn pri wide g-minebar" data-g-mine="1">🧾 ${gT_("My choices")} (${gWantN()}) · ${gT_("Show this to staff")}</button>` : "";
-// Adds up what has a price; anything without one is counted and left to the till.
-function gSumHtml(xs) {
-  const sub = xs.reduce((a, [n, q]) => a + q * (gPrice(n) ?? 0), 0), svc = Math.round(sub * SERVICE_PC) / 100, nop = xs.filter(([n]) => gPrice(n) == null).length;
-  // Labels in the guest's words with the English under them, so both can read it.
-  const row = (en, v, b) => `<div class="g-sum${b ? " g-tot" : ""}"><span>${gT_(en)}${GUEST.c ? ` <small translate="no">${esc(en)}</small>` : ""}</span><span translate="no">${v}</span></div>`;
-  return `<div class="g-sums">${row("Subtotal", gMoney(sub))}${row("Optional service", `${SERVICE_PC}% · ${gMoney(svc)}`)}${row("Estimated total", gMoney(sub + svc), true)}
-    ${gT_("This is an estimate: your bill is final.", "p", "note")}${nop ? `<p class="note" translate="no">${plural(nop, "item")} with no price here: the till adds it.</p>` : ""}</div>`;
-}
 // The list for staff, in English (names as on the menu), with the guest's words above it.
 function gMineHtml() {
   const xs = Object.entries(GUEST.want);
   return `<div><button class="btn" data-g-mine="">‹ ${gT_("Menu")}</button></div>
     <div class="card g-mine"><p class="g-mine-h">${gT_("Show this to staff")}</p><h2 translate="no">For staff</h2>
-      ${xs.length ? xs.map(([n, q]) => `<div class="g-food"><b translate="no">${q} × ${esc(n)}${gPrice(n) != null ? ` <span class="g-pr">${gMoney(q * gPrice(n))}</span>` : ""}</b>${gWantBtn(n)}</div>`).join("") + gSumHtml(xs) : `<p class="note" translate="no">Nothing ticked yet.</p>`}
-      <p class="note" translate="no">Only a list to point at: nothing is ordered, charged or sent. Key it into the till as usual, and check allergies with the guest. Prices from blacktap.com, ${PRICE_AS_OF}: the till is always right.</p>
+      ${xs.length ? xs.map(([n, q]) => `<div class="g-food"><b translate="no">${q} × ${esc(n)}</b>${gWantBtn(n)}</div>`).join("") : `<p class="note" translate="no">Nothing ticked yet.</p>`}
+      <p class="note" translate="no">Only a list to point at: nothing is ordered, charged or sent. Key it into the till as usual, and check allergies with the guest.</p>
       ${xs.length ? `<div class="actions"><button class="btn" data-g-mine-clear translate="no">Clear the list</button></div>` : ""}</div>`;
-}
-// The food menu (food.js): names stay as on the printed menu, what's in them in the guest's language. No allergen
-// claims here: the allergy card and a manager with the kitchen's chart answer those.
-function gFoodHtml(hit) {
-  const secs = FOOD.map(([s, xs]) => [s, xs.filter(([n, w]) => hit(n) || hit(w))]).filter(([, xs]) => xs.length);
-  return `<div class="search"><input id="g-mq" type="search" placeholder="🔍" value="${esc(GUEST.mq)}" autocomplete="off" spellcheck="false" translate="no" aria-label="Search"></div>
-    <p class="g-alnote"><button class="chip" data-g-tab="allergy">⚠️ ${gT_("I have an allergy")}</button></p>
-    <div class="g-facts">${gT_("Our chicken is halal. Our beef is not halal.", "p")}${gT_("Any burger can have a gluten-free or vegan bun.", "p")}</div>
-    ${secs.map(([s, xs]) => `<div class="g-sec">${G_UI[s] ? gT_(s) : `<span translate="no">${esc(s)}</span>`}</div>${xs.map(([n, w]) => `<div class="g-food"><b translate="no">${esc(n)}${gPr(n)}</b>${w ? gT_(w, "small") : ""}${gWantBtn(n)}</div>`).join("")}`).join("")}
-    ${gT_(FOOD_NOTE, "p", "note")}
-    <p class="note">${gT_("Ask us about anything you don't see. Some things sell out on the night.")}</p>`;
 }
 function gDrinkHtml(d) {
   return `<button class="btn" data-g-drink="" translate="no">‹</button>
-    <div class="card g-card"><span class="g" aria-hidden="true">${glass(d)}</span><h2 translate="no">${esc(d.name)}${gPr(d.name)}</h2>
+    <div class="card g-card"><span class="g" aria-hidden="true">${glass(d)}</span><h2 translate="no">${esc(d.name)}</h2>
       ${gT_(d.desc || blurb(d), "p", "g-desc")}${gAlHtml(d)}
       <button class="btn pri wide" data-g-want="${esc(d.name)}">${GUEST.want[d.name] ? `✓ ${GUEST.want[d.name]} · ` : ""}${gT_("I'd like this one")}</button></div>${gMineBar()}`;
 }
@@ -370,7 +348,6 @@ document.addEventListener("click", (e) => {
   }
   if (b("[data-g-hello-say]")) return sayIn(gHelloSay(), GUEST.c);
   if (b("[data-g-new]")) { haptic(); gReset(); return gRender(); }
-  if ((x = b("[data-g-menu]"))) { haptic(); GUEST.menu = x.dataset.gMenu; GUEST.mq = ""; GUEST.open = null; GUEST.mine = false; return gRender(); }
   if ((x = b(".gw"))) return gGloss(x);
   if ((x = b("[data-g-step]"))) { haptic(); GUEST.step = x.dataset.gStep; if (x.dataset.gTo) GUEST.tab = x.dataset.gTo; GUEST.open = null; return gRender(); }
   if ((x = b("[data-g-tab]"))) { haptic(); GUEST.tab = x.dataset.gTab; GUEST.open = null; GUEST.mine = false; return gRender(); }
@@ -407,7 +384,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .g-sec{font-family:var(--display);font-size:20px;color:var(--brass);text-transform:uppercase;margin:18px 0 6px}
 .g-hello{margin:auto 0;padding:10px 0}.g-big{font-size:26px;line-height:1.3;margin:0 0 10px}
 .g-edit{margin-top:16px}.g-edit textarea{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
-.guest .seg.g-tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:8px}.guest .seg.g-menu-sw{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 8px}
+.guest .seg.g-tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:8px}
 .guest .g-chips.g-secs{margin:4px 0 0;padding:4px 0}.guest .g-secs .chip{font-size:13px;padding:6px 10px}.guest .g-secs .chip[aria-pressed="true"]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 22%,var(--surface));font-weight:700}
 .guest .g-chips.g-wrap{flex-wrap:wrap;overflow:visible}.guest .g-wrap .chip{white-space:normal;text-align:start;max-width:100%}.g-livec{border-style:dashed}
 .g-bar-r{display:flex;gap:6px}.g-bar .btn{white-space:nowrap;padding:8px 12px;min-height:44px}.guest .seg.g-tabs button{white-space:nowrap;padding-inline:4px}@media (max-width:400px){.guest .seg.g-tabs button{font-size:14px}}.g-wel{font-family:var(--display);font-size:30px;line-height:1.15;margin:0 0 10px;color:var(--brass)}
