@@ -353,7 +353,7 @@ function plPrintCard(d) {
   const st = methodLines(d.method).map((s) => `<li>${esc(s)}</li>`).join("");
   w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(d.name)}</title><style>@page{size:A6;margin:8mm}body{font:12pt system-ui,sans-serif;margin:0;color:#111}h1{font:700 22pt Impact,'Arial Narrow',sans-serif;margin:0 0 2mm;text-transform:uppercase}p{margin:0 0 3mm;color:#444}table{border-collapse:collapse;width:100%;margin-bottom:3mm}td{padding:1.2mm 0;border-bottom:.2mm solid #ccc}td:first-child{font-weight:700;white-space:nowrap;padding-right:4mm}ol{padding-left:5mm;margin:0 0 3mm}small{color:#666}</style>
     <h1>${esc(d.name)}</h1><p>${esc(d.glass)} · Ice: ${esc(d.ice)} · Garnish: ${esc(d.garnish)}</p>${plOutLines(d).map((l) => `<p><b>${esc(l)}</b></p>`).join("")}
-    <table>${d.spec.map((l) => { const m = l.match(QTY); return `<tr><td>${esc(m ? plOz(m[1]) : "")}</td><td>${esc(m ? m[2] : l)}</td></tr>`; }).join("")}</table><ol>${st}</ol>${d.allergens && d.allergens !== "None" ? `<p><b>Allergens:</b> ${esc(d.allergens)}</p>` : ""}<small>Black Tap Bar Book</small><script>onload=()=>{print()}<\/script>`);
+    <table>${d.spec.map((l) => { const m = l.match(QTY); return `<tr><td>${esc(m ? plOz(m[1]) : "")}</td><td>${esc(m ? m[2] : l)}</td></tr>`; }).join("")}</table><ol>${st}</ol><p><b>Allergens:</b> ${esc(d.allergens && d.allergens !== "None" ? d.allergens : AL_UNCHECKED)}</p><small>Black Tap Bar Book</small><script>onload=()=>{print()}<\/script>`);
   w.document.close();
 }
 

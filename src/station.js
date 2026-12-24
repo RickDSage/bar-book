@@ -94,7 +94,7 @@ function sxSpecHtml(d) {
   return `<div class="sx-hero"><span class="g" aria-hidden="true">${heroArt(d)}</span><div><h3 translate="no">${esc(d.name)}</h3><div class="sub">${esc(d.section)} · ${esc(blurb(d))}</div></div></div>
     ${out ? `<div class="outbar on"><span><b>86'd tonight.</b> ${outBy(d.name) ? `By ${outBy(d.name)}. ` : ""}Offer something else.</span>${LIVE.me ? `<button class="btn" data-sx-86="${esc(d.name)}">Back in stock</button>` : ""}</div>
       ${alts.length ? `<div class="pl-alts">Offer instead: ${alts.map((x) => `<button class="chip" data-sx-id="${x.id}" translate="no">${esc(x.name)}</button>`).join("")}</div>` : ""}` : plOutBanner(d)}
-    ${al ? `<div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al)}</span></div>` : ""}
+    <div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al || AL_UNCHECKED)}</span></div>
     ${sxmOk(d) ? `<button class="btn pri sx-mkgo" data-sxm="${d.id}">\u25b6 Make it now${SX.x > 1 ? ` \u00d7${SX.x}` : ""}</button>` : ""}
     <div class="sx-gig" translate="no"><div><i class="pic" aria-hidden="true">${glass(d)}</i><p><span>Glass</span><b>${esc(d.glass)}</b></p></div><div><p><span>Ice</span><b>${esc(d.ice)}</b></p></div>
       <div>${ART.garnish(d.garnish) ? `<i class="pic gar" aria-hidden="true">${ART.garnish(d.garnish)}</i>` : ""}<p><span>Garnish</span><b>${esc(d.garnish)}</b></p></div></div>
