@@ -1853,7 +1853,7 @@ SHARE.drink = (id) => {
   const d = D[+id]; if (!d) return null;
   const m = mediaOf(d), al = d.allergens && d.allergens !== "None" ? d.allergens : "";
   return { what: d.name, title: `${d.name} · Black Tap Soho`, asOf: "Spec as of",
-    head: [`Glass: ${d.glass}`, `Ice: ${d.ice}`, `Garnish: ${d.garnish}`, ...(al ? [`Allergens: ${al}`] : [])],
+    head: [`Glass: ${d.glass}`, `Ice: ${d.ice}`, `Garnish: ${d.garnish}`, `Allergens: ${al || AL_UNCHECKED}`],
     parts: [{ id: "spec", label: "Spec", lines: d.spec }, { id: "method", label: "Method", lines: methodLines(d.method) },
       { id: "subs", label: "Out of something?", one: true, lines: d.subs ? d.subs.map((x) => `• ${x}`) : [], opt: true }],
     // The drink's own picture card goes first (it reads well in WhatsApp), then the house photo if there is one.
@@ -1945,7 +1945,7 @@ function openSheet(id, keepScroll) {
     <div class="hero"><span class="g" id="sh-g" aria-hidden="true">${heroArt(d)}</span><div><h2 id="sh-name" translate="no">${esc(d.name)}</h2><div class="sub">${esc(d.section)} · ${esc(blurb(d))}</div>
       <div class="badges" translate="no">${d.tags.map((t) => `<span class="badge">${esc(t)}</span>`).join("")}</div></div></div>
     ${outNow().has(d.name) ? `<div class="outbar on"><span><b>86'd tonight.</b> ${outBy(d.name) ? `By ${outBy(d.name)}. ` : ""}Offer something else.</span><button class="btn" id="sh-86" data-name="${esc(d.name)}">Back in stock</button></div>` : plOutBanner(d)}
-    ${al ? `<div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al)}</span></div>` : ""}
+    <div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al || AL_UNCHECKED)}</span></div>
     ${view === "steps" ? (SAY_OK ? `<div class="actions">${sayBtn(d)}</div>` : "") + howHtml(d) + guideHtml(DATA.guides[d.name], nextName(id)) : `
     ${howHtml(d)}
     <div class="h3 pl-spech">Spec<span class="mult">${plServesHtml()}</span></div>
@@ -2128,7 +2128,9 @@ $("#sheet").addEventListener("touchend", () => {
 });
 
 /* ---------- Allergens ---------- */
-const ALLERGENS = [["Milk", /milk/i], ["Gluten", /gluten/i], ["Peanut", /peanut/i], ["Almond", /almond/i], ["Hazelnut", /hazelnut/i], ["Oats", /oat/i], ["Soya", /soya/i], ["Celery", /celery/i], ["Fish", /fish/i], ["Sulphites", /sulphite/i]];
+const ALLERGENS = [["Milk", /milk/i], ["Gluten", /gluten/i], ["Peanut", /peanut/i], ["Almond", /almond/i], ["Hazelnut", /hazelnut/i], ["Oats", /oat/i], ["Soya", /soya/i], ["Celery", /celery/i], ["Fish", /fish/i], ["Egg", /\begg/i], ["Sulphites", /sulphite/i]];
+// Shown wherever a drink has nothing listed. A blank must never read as safe.
+const AL_UNCHECKED = "Not checked: use the allergen matrix";
 const alHit = (d, re) => re.test(d.allergens || "");
 let alSel = null;
 function renderAllergens() {

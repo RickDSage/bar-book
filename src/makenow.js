@@ -42,7 +42,7 @@ function sxmCardHtml(d, c, n, last) {
     const al = d.allergens && d.allergens !== "None" ? d.allergens : "", gar = ART.garnish(d.garnish);
     return `<div class="sxm-ready">
       ${isOut(d.name) ? `<div class="outbar on"><span><b>86'd tonight.</b> Check with the guest before you make it.</span></div>` : plOutBanner(d)}
-      ${al ? `<div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al)}</span></div>` : ""}
+      <div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al || AL_UNCHECKED)}</span></div>
       <div class="sxm-gig" translate="no"><div><i class="pic" aria-hidden="true">${glass(d)}</i><p><span>Glass</span><b>${esc(d.glass)}</b></p></div>
         <div><p><span>Ice</span><b>${esc(d.ice)}</b></p></div>
         <div>${gar ? `<i class="pic gar" aria-hidden="true">${gar}</i>` : ""}<p><span>Garnish</span><b>${esc(d.garnish)}</b></p></div></div>

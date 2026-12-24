@@ -1930,7 +1930,7 @@ SHARE.drink = (id) => {
   const d = D[+id]; if (!d) return null;
   const m = mediaOf(d), al = d.allergens && d.allergens !== "None" ? d.allergens : "";
   return { what: d.name, title: `${d.name} · Black Tap Soho`, asOf: "Spec as of",
-    head: [`Glass: ${d.glass}`, `Ice: ${d.ice}`, `Garnish: ${d.garnish}`, ...(al ? [`Allergens: ${al}`] : [])],
+    head: [`Glass: ${d.glass}`, `Ice: ${d.ice}`, `Garnish: ${d.garnish}`, `Allergens: ${al || AL_UNCHECKED}`],
     parts: [{ id: "spec", label: "Spec", lines: d.spec }, { id: "method", label: "Method", lines: methodLines(d.method) },
       { id: "subs", label: "Out of something?", one: true, lines: d.subs ? d.subs.map((x) => `• ${x}`) : [], opt: true }],
     // The drink's own picture card goes first (it reads well in WhatsApp), then the house photo if there is one.
@@ -2022,7 +2022,7 @@ function openSheet(id, keepScroll) {
     <div class="hero"><span class="g" id="sh-g" aria-hidden="true">${heroArt(d)}</span><div><h2 id="sh-name" translate="no">${esc(d.name)}</h2><div class="sub">${esc(d.section)} · ${esc(blurb(d))}</div>
       <div class="badges" translate="no">${d.tags.map((t) => `<span class="badge">${esc(t)}</span>`).join("")}</div></div></div>
     ${outNow().has(d.name) ? `<div class="outbar on"><span><b>86'd tonight.</b> ${outBy(d.name) ? `By ${outBy(d.name)}. ` : ""}Offer something else.</span><button class="btn" id="sh-86" data-name="${esc(d.name)}">Back in stock</button></div>` : plOutBanner(d)}
-    ${al ? `<div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al)}</span></div>` : ""}
+    <div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al || AL_UNCHECKED)}</span></div>
     ${view === "steps" ? (SAY_OK ? `<div class="actions">${sayBtn(d)}</div>` : "") + howHtml(d) + guideHtml(DATA.guides[d.name], nextName(id)) : `
     ${howHtml(d)}
     <div class="h3 pl-spech">Spec<span class="mult">${plServesHtml()}</span></div>
@@ -2205,7 +2205,9 @@ $("#sheet").addEventListener("touchend", () => {
 });
 
 /* ---------- Allergens ---------- */
-const ALLERGENS = [["Milk", /milk/i], ["Gluten", /gluten/i], ["Peanut", /peanut/i], ["Almond", /almond/i], ["Hazelnut", /hazelnut/i], ["Oats", /oat/i], ["Soya", /soya/i], ["Celery", /celery/i], ["Fish", /fish/i], ["Sulphites", /sulphite/i]];
+const ALLERGENS = [["Milk", /milk/i], ["Gluten", /gluten/i], ["Peanut", /peanut/i], ["Almond", /almond/i], ["Hazelnut", /hazelnut/i], ["Oats", /oat/i], ["Soya", /soya/i], ["Celery", /celery/i], ["Fish", /fish/i], ["Egg", /\begg/i], ["Sulphites", /sulphite/i]];
+// Shown wherever a drink has nothing listed. A blank must never read as safe.
+const AL_UNCHECKED = "Not checked: use the allergen matrix";
 const alHit = (d, re) => re.test(d.allergens || "");
 let alSel = null;
 function renderAllergens() {
@@ -8128,7 +8130,7 @@ function sxSpecHtml(d) {
   return `<div class="sx-hero"><span class="g" aria-hidden="true">${heroArt(d)}</span><div><h3 translate="no">${esc(d.name)}</h3><div class="sub">${esc(d.section)} · ${esc(blurb(d))}</div></div></div>
     ${out ? `<div class="outbar on"><span><b>86'd tonight.</b> ${outBy(d.name) ? `By ${outBy(d.name)}. ` : ""}Offer something else.</span>${LIVE.me ? `<button class="btn" data-sx-86="${esc(d.name)}">Back in stock</button>` : ""}</div>
       ${alts.length ? `<div class="pl-alts">Offer instead: ${alts.map((x) => `<button class="chip" data-sx-id="${x.id}" translate="no">${esc(x.name)}</button>`).join("")}</div>` : ""}` : plOutBanner(d)}
-    ${al ? `<div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al)}</span></div>` : ""}
+    <div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al || AL_UNCHECKED)}</span></div>
     ${sxmOk(d) ? `<button class="btn pri sx-mkgo" data-sxm="${d.id}">\u25b6 Make it now${SX.x > 1 ? ` \u00d7${SX.x}` : ""}</button>` : ""}
     <div class="sx-gig" translate="no"><div><i class="pic" aria-hidden="true">${glass(d)}</i><p><span>Glass</span><b>${esc(d.glass)}</b></p></div><div><p><span>Ice</span><b>${esc(d.ice)}</b></p></div>
       <div>${ART.garnish(d.garnish) ? `<i class="pic gar" aria-hidden="true">${ART.garnish(d.garnish)}</i>` : ""}<p><span>Garnish</span><b>${esc(d.garnish)}</b></p></div></div>
@@ -8953,7 +8955,7 @@ function sxmCardHtml(d, c, n, last) {
     const al = d.allergens && d.allergens !== "None" ? d.allergens : "", gar = ART.garnish(d.garnish);
     return `<div class="sxm-ready">
       ${isOut(d.name) ? `<div class="outbar on"><span><b>86'd tonight.</b> Check with the guest before you make it.</span></div>` : plOutBanner(d)}
-      ${al ? `<div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al)}</span></div>` : ""}
+      <div class="allergy"><b>Allergens:</b> <span translate="no">${esc(al || AL_UNCHECKED)}</span></div>
       <div class="sxm-gig" translate="no"><div><i class="pic" aria-hidden="true">${glass(d)}</i><p><span>Glass</span><b>${esc(d.glass)}</b></p></div>
         <div><p><span>Ice</span><b>${esc(d.ice)}</b></p></div>
         <div>${gar ? `<i class="pic gar" aria-hidden="true">${gar}</i>` : ""}<p><span>Garnish</span><b>${esc(d.garnish)}</b></p></div></div>
@@ -9590,7 +9592,7 @@ function plPrintCard(d) {
   const st = methodLines(d.method).map((s) => `<li>${esc(s)}</li>`).join("");
   w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(d.name)}</title><style>@page{size:A6;margin:8mm}body{font:12pt system-ui,sans-serif;margin:0;color:#111}h1{font:700 22pt Impact,'Arial Narrow',sans-serif;margin:0 0 2mm;text-transform:uppercase}p{margin:0 0 3mm;color:#444}table{border-collapse:collapse;width:100%;margin-bottom:3mm}td{padding:1.2mm 0;border-bottom:.2mm solid #ccc}td:first-child{font-weight:700;white-space:nowrap;padding-right:4mm}ol{padding-left:5mm;margin:0 0 3mm}small{color:#666}</style>
     <h1>${esc(d.name)}</h1><p>${esc(d.glass)} · Ice: ${esc(d.ice)} · Garnish: ${esc(d.garnish)}</p>${plOutLines(d).map((l) => `<p><b>${esc(l)}</b></p>`).join("")}
-    <table>${d.spec.map((l) => { const m = l.match(QTY); return `<tr><td>${esc(m ? plOz(m[1]) : "")}</td><td>${esc(m ? m[2] : l)}</td></tr>`; }).join("")}</table><ol>${st}</ol>${d.allergens && d.allergens !== "None" ? `<p><b>Allergens:</b> ${esc(d.allergens)}</p>` : ""}<small>Black Tap Bar Book</small><script>onload=()=>{print()}<\/script>`);
+    <table>${d.spec.map((l) => { const m = l.match(QTY); return `<tr><td>${esc(m ? plOz(m[1]) : "")}</td><td>${esc(m ? m[2] : l)}</td></tr>`; }).join("")}</table><ol>${st}</ol><p><b>Allergens:</b> ${esc(d.allergens && d.allergens !== "None" ? d.allergens : AL_UNCHECKED)}</p><small>Black Tap Bar Book</small><script>onload=()=>{print()}<\/script>`);
   w.document.close();
 }
 
@@ -12505,7 +12507,7 @@ function mgItBack(id) {
    A backup is one file with everything Bar Book keeps for the team (photos left out: they're big and kept 30 days).
    Restore puts back what can be changed (checklists, date labels, added items, names and numbers) as new changes,
    never deleting anything. History (reports, the 86 log, the label record) can't be changed, so it isn't restored. */
-const BUILD = "2026-11-19T04:10";
+const BUILD = "2026-12-24T19:40";
 // Times as plain ISO dates. toJSON runs before the replacer, so it reads the original value from the holder.
 const mgJson = (x) => JSON.stringify(x, function (k, v) { const o = this[k]; return o && typeof o.toMillis === "function" ? new Date(o.toMillis()).toISOString() : v; }, 1);
 async function mgBackup(btn) {
